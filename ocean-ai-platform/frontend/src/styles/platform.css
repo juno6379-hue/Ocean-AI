@@ -1,0 +1,33 @@
+/* Shared ocean frame: every route uses the same navigation and surface. */
+.ocean-platform-shell {display:flex;height:100dvh;min-height:0;overflow:hidden;font-family:'Malgun Gothic',Arial,sans-serif;color:#173a68;background:#f5faff}
+.ocean-platform-shell.observations-shell .platform-sidebar {width:194px;height:100%;display:flex;flex-direction:column;flex-shrink:0;border-right:1px solid #183963;background:radial-gradient(ellipse at 0 95%,#0c537c 0,transparent 46%),linear-gradient(155deg,#0a2852,#071f44 56%,#063955)}
+.ocean-platform-shell.observations-shell .platform-sidebar.collapsed {width:80px}
+.ocean-platform-shell .platform-sidebar>div:first-child {flex-shrink:0}
+.ocean-platform-shell .platform-sidebar nav {flex:1;min-height:0;overflow:auto;position:relative;z-index:1}
+.ocean-platform-shell.observations-shell .platform-sidebar nav a {min-height:41px;border-radius:8px;font-size:12px;color:#c1d3ed}
+.ocean-platform-shell.observations-shell .platform-sidebar nav a:hover {background:#ffffff12;color:white}
+.ocean-platform-shell.observations-shell .platform-sidebar nav a[aria-current=page] {background:linear-gradient(115deg,#03a8ff,#0060ff);box-shadow:0 4px 20px #0586ff3f;color:white}
+.ocean-platform-shell>main {display:flex;flex:1;min-width:0;min-height:0;flex-direction:column;width:auto;overflow:hidden;background:#f7fbff}
+.ocean-platform-shell .platform-content {flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse at 90% 0,#eaf6ff,transparent 45%),#f7fbff}
+.platform-masthead {height:58px;min-height:58px;display:flex;align-items:center;gap:22px;padding:8px 22px;border-bottom:1px solid #dcebf9;background:linear-gradient(105deg,#ebf5ff,#def2ff 70%,#f2faff);position:relative;isolation:isolate;overflow:hidden}
+.platform-masthead form {display:flex;align-items:center;gap:9px;width:min(40%,450px);min-width:250px;padding:7px 12px;border:1px solid #deebfa;border-radius:22px;background:white;color:#5478a8;box-shadow:0 2px 9px #3385cf0d;z-index:1}
+.platform-masthead input {flex:1;width:0;min-width:0;outline:none;background:transparent;font-size:11px;color:#315b8b}
+.platform-masthead input::placeholder {color:#809cc0}
+.platform-masthead form button {font-size:10px;color:#658ab8;border-radius:12px;background:#f1f7ff;padding:4px 8px;cursor:pointer}
+.platform-masthead :is(button,input):focus-visible {outline:2px solid #1684ff;outline-offset:3px}
+.platform-seascape {position:absolute;width:40%;height:65px;bottom:-1px;left:38%;z-index:-1;opacity:.8}
+.platform-motto {margin-left:auto;text-align:right;line-height:1.6;font-size:11px;color:#153f6a;white-space:nowrap;z-index:1}
+.platform-motto strong {font-weight:800}
+.platform-access-button {display:flex;align-items:center;gap:8px;border-left:1px solid #bfdaef;padding-left:17px;font-size:11px;font-weight:700;color:#244e7f;cursor:pointer;text-align:left;z-index:1}
+.platform-access-button>svg {width:32px;height:32px;padding:7px;border-radius:50%;color:white;background:linear-gradient(140deg,#2675b6,#113d77)}
+.platform-access-button small {display:block;font-size:9px;font-weight:400;color:#6d90b8;margin-top:2px}
+.platform-masthead-symbol {color:#1684ff}
+.platform-mobile-menu {display:none;cursor:pointer;color:#2a689a}
+.ocean-platform-shell .platform-access-panel {margin:16px 18px;border:1px solid #dceafa;border-radius:9px;background:#fff;color:#6684a8;font-size:11px;overflow:hidden}
+.platform-access-panel>summary {cursor:pointer;padding:12px 14px}
+.platform-access-panel[open]>summary {border-bottom:1px solid #e7effa}
+.platform-access-panel>section {margin:12px}
+@media(min-width:1024px) {.ocean-platform-shell .platform-sidebar {position:relative;translate:0;transform:none}}
+@media(max-width:1100px) {.platform-masthead {gap:12px;padding:8px 16px}.platform-motto {font-size:9px}.platform-access-button small {display:none}.platform-masthead-symbol {display:none}}
+@media(max-width:1023px) {.platform-mobile-menu {display:block}.platform-masthead form {width:auto;flex:1;min-width:0}.platform-motto {display:none}.ocean-platform-shell.observations-shell .platform-sidebar {position:fixed;width:220px;translate:-100% 0}.ocean-platform-shell.observations-shell .platform-sidebar[class~="translate-x-0"] {translate:0}.platform-seascape {left:50%;width:50%}}
+@media(max-width:639px) {.platform-masthead {padding:8px 12px;gap:9px;height:54px;min-height:54px}.platform-masthead input {font-size:10px}.platform-access-button {padding-left:8px;border:0}.platform-access-button>span {display:none}.platform-access-button>svg {height:29px;width:29px}.platform-masthead form {padding:6px 9px}.ocean-platform-shell .platform-access-panel {margin:12px}}

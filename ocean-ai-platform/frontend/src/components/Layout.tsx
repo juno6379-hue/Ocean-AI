@@ -1,5 +1,5 @@
 // 파일 역할: 업무 메뉴와 화면 공통 배치를 제공합니다.
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import {
   Waves, LayoutDashboard, Activity, CheckCircle,
@@ -12,6 +12,9 @@ import WorkflowStatus from './WorkflowStatus';
 import MenuPurpose from './MenuPurpose';
 import { menuPurposeFor } from '../data/menuPurposes';
 import { workspaceDataMode,workspaceMenuQuery } from '../data/workspaceMode';
+import PlatformMasthead from './PlatformMasthead';
+import '../styles/observations.css';
+import '../styles/platform.css';
 
 const Layout: React.FC = () => {
   const location = useLocation();
@@ -22,6 +25,8 @@ const Layout: React.FC = () => {
   const compactWorkspace=path==='/observations'||path==='/qc'||path==='/qc/sample'||path==='/copilot'||(path==='/ai-insights'&&sampleMode);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const accessPanel=useRef<HTMLDetailsElement>(null);
+  const showAccess=()=>{if(accessPanel.current){accessPanel.current.open=true;accessPanel.current.scrollIntoView({behavior:'smooth',block:'nearest'});}};
 
   const navItems = [
     { name: '종합 대시보드', path: '/', icon: LayoutDashboard },
@@ -39,7 +44,7 @@ const Layout: React.FC = () => {
   ];
 
   return (
-    <div className={'flex h-screen bg-slate-50 text-slate-900 font-sans overflow-hidden relative '+(compactWorkspace?'observations-shell':'')}>
+    <div className="flex h-screen bg-slate-50 text-slate-900 font-sans overflow-hidden relative observations-shell ocean-platform-shell">
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div
@@ -49,7 +54,7 @@ const Layout: React.FC = () => {
       )}
 
       {/* Left Sidebar (Dark Theme) */}
-      <aside className={`platform-sidebar fixed lg:static inset-y-0 left-0 z-50 bg-[#0F172A] border-r border-slate-800 flex flex-col shrink-0 transform transition-all duration-300 ease-in-out ${isSidebarCollapsed ? 'w-20 collapsed' : 'w-64'} ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+      <aside aria-label="업무 메뉴" className={`platform-sidebar fixed lg:static inset-y-0 left-0 z-50 bg-[#0F172A] border-r border-slate-800 flex flex-col shrink-0 transform transition-all duration-300 ease-in-out ${isSidebarCollapsed ? 'w-20 collapsed' : 'w-64'} ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         <div className="p-5 flex flex-col items-center justify-center border-b border-slate-800 relative h-32">
           <Waves className={`text-blue-400 transition-all ${isSidebarCollapsed ? 'w-8 h-8 mb-0' : 'w-10 h-10 mb-3'}`} />
           {!isSidebarCollapsed && (
@@ -110,9 +115,9 @@ const Layout: React.FC = () => {
 
       {/* Main Content Area (Light Theme) */}
       <main className="flex-1 flex flex-col overflow-hidden bg-[#F8FAFC] w-full">
-        {!compactWorkspace&&<OperatorSession />}
+        {!compactWorkspace&&<PlatformMasthead onMenu={()=>setIsMobileMenuOpen(true)} onAccess={showAccess}/>}
         {/* Mobile Header */}
-        <header className="lg:hidden h-14 bg-white border-b border-slate-200 flex items-center justify-between px-4 shrink-0">
+        {compactWorkspace&&<header className="lg:hidden h-14 bg-white border-b border-slate-200 flex items-center justify-between px-4 shrink-0">
           <div className="flex items-center gap-2">
             <Waves className="w-6 h-6 text-blue-600" />
             <h1 className="font-bold text-slate-800 text-sm">해양관측 플랫폼</h1>
@@ -120,13 +125,11 @@ const Layout: React.FC = () => {
           <button aria-label="메뉴 열기" onClick={() => setIsMobileMenuOpen(true)} className="p-2 -mr-2 text-slate-600">
             <Menu className="w-6 h-6" />
           </button>
-        </header>
+        </header>}
 
         <div className="flex-1 overflow-auto platform-content">
-          {!compactWorkspace&&<WorkflowStatus />}
-          {!compactWorkspace&&<MenuPurpose />}
           <Outlet />
-          {compactWorkspace&&!sampleMode&&<details className="obs-access-panel"><summary>검토 환경·담당자 연결·업무 단계</summary><OperatorSession/><WorkflowStatus/><MenuPurpose/></details>}
+          {!sampleMode&&<details ref={accessPanel} id="platform-access-details" className="obs-access-panel platform-access-panel"><summary>검토 환경·담당자 연결·업무 단계</summary><OperatorSession/><WorkflowStatus/><MenuPurpose/></details>}
         </div>
       </main>
 

@@ -12,8 +12,9 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { 
   Building2, Activity, CheckCircle, Bug, AlertTriangle, FileText, 
-  ChevronRight
+  ChevronRight, Sparkles, MapPin, Database
 } from 'lucide-react';
+import '../styles/dashboard.css';
 import { MapContainer, Marker, Popup } from 'react-leaflet';
 import { FACILITY_TYPES, FacilitySymbol, facilityMapIcon } from '../components/FacilityMapSymbol';
 import 'leaflet/dist/leaflet.css';
@@ -161,21 +162,22 @@ const Dashboard: React.FC = () => {
   const metricWaiting = completion.loading ? '조회 중' : completion.error ? '조회 실패' : completion.data?.state==='UNAVAILABLE_PERIOD'?'해당 기간 진단 미등록':'필요입력 없음';
 
   return (
-    <div className="p-4 md:p-6 space-y-5 bg-gradient-to-br from-blue-50/60 via-white to-indigo-50/40 min-h-full">
+    <div className="dashboard-workspace p-4 md:p-6 space-y-5 bg-gradient-to-br from-blue-50/60 via-white to-indigo-50/40 min-h-full">
       {loadError && <p role="alert" className="text-red-700">{loadError}</p>}
-      <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-xs text-slate-700">
-        월별 실측 원천 · {from} ~ {to} · QC 승인 전 · 수집률은 예정 관측건수 확인 후 산정합니다.
-        <Link className="ml-2 font-bold underline" to={`/data-lake?${linkQuery}`}>원천 검증 현황</Link>
-        {summaryData && <p className="mt-1">보유 {summaryData.totals.held_rows.toLocaleString('ko-KR')}행 · {summaryData.totals.held_months}개월 · 원천 시각 {summaryData.totals.first_clock || '미확정'} ~ {summaryData.totals.last_clock || '미확정'} (시간대 미확정)<br/>검증본: {summaryData.snapshot} · {summaryData.legacy_status || summaryData.note}</p>}
-      </div>
       {loading && <p role="status" className="text-sm text-blue-600">실측자료를 조회하고 있습니다…</p>}
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-slate-200 pb-4">
-        <div>
+      <div className="dashboard-heading">
+        <div className="dashboard-title">
+          <span>OCEAN AI PLATFORM</span>
           <h2 className="text-3xl font-extrabold text-slate-900">종합 대시보드</h2>
-          <p className="text-sm text-slate-500 mt-1">해양관측 전체 현황을 한눈에 확인하세요.</p>
+          <p className="text-sm text-slate-500 mt-1">관측 현황부터 품질 검토, 분석 근거까지 한눈에 확인하세요.</p>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs">
+        <Link className="dashboard-ai-entry" to={`/ai-insights?${linkQuery}`}>
+          <span className="dashboard-ai-symbol">AI</span>
+          <span><strong>관측에서 인사이트로</strong><small>{monitor ? `선택 기간의 문서 검토 후보 ${monitor.events.length}건을 확인하세요.` : '관측자료와 문서 근거를 함께 살펴보세요.'}</small></span>
+          <ChevronRight size={18}/>
+        </Link>
+        <div className="dashboard-period flex flex-wrap items-center gap-3 text-xs">
           <span className="text-slate-500 hidden sm:inline-block font-mono tracking-tight">{formatTime(currentTime)}</span>
           <div className="flex flex-wrap gap-2">
             <DatasetSourceSelect source={source}/>
@@ -190,11 +192,9 @@ const Dashboard: React.FC = () => {
         </div>
       </div>
 
-    <StationClassifications/>
-      <MonthlyReportComparison source={source} from={from} to={to}/>
-      <MetricCompletionPanel {...completion}/>
+      <details className="dashboard-filter-panel"><summary>관측망·해역 필터{network||search.get('sea') ? ' · 선택 적용 중' : ' · 전체'}</summary><StationClassifications compact/></details>
       {/* Top 6 Summary Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="dashboard-kpis grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
         {[
           { title: '보유 관측소', val: summaryData?.total_stations ?? '—', unit: '개소', icon: Building2, color: 'text-blue-600', bg: 'bg-blue-50', sub1: '보유 기준', sub1V: '', sub2: '운영 상태', sub2V: '미확정' },
           { title: '시간격자 보유율 (참고)', val: completion.data?.raw ? gridPercent(completion.data.raw.grid) : metricWaiting, unit: '', icon: Activity, color: 'text-blue-600', bg: 'bg-blue-50', diffText: '원시 유일 슬롯 · 실제 수집률 아님', diffVal: '', diffColor: 'text-slate-500' },
@@ -203,7 +203,7 @@ const Dashboard: React.FC = () => {
           { title: '문서 검토 후보', val: monitor?.events.length ?? '—', unit: '건', icon: AlertTriangle, color: 'text-amber-500', bg: 'bg-amber-50', diffText: '기간 대응 · 원인 미승인', diffVal: '', diffColor: 'text-slate-600' },
           { title: 'AI 분석 리포트', val: reportCount ?? '—', unit: '건', icon: FileText, color: 'text-purple-500', bg: 'bg-purple-50', diffText: '전체 등록부 · 초안 포함', diffVal: '', diffColor: 'text-slate-600' },
         ].map((card, i) => (
-          <div key={i} className="bg-white border border-blue-100 p-4 rounded-2xl shadow-sm flex flex-col justify-between">
+          <div key={i} className={`dashboard-kpi dashboard-kpi-${i} bg-white border border-blue-100 p-4 rounded-2xl shadow-sm flex flex-col justify-between`}>
             <div className="flex items-center gap-2 mb-2">
               <div className={`${card.bg} p-1.5 rounded-lg`}><card.icon className={`w-5 h-5 ${card.color}`} /></div>
               <p className="text-xs font-bold text-slate-700 truncate">{card.title}</p>
@@ -229,16 +229,16 @@ const Dashboard: React.FC = () => {
       </div>
 
       {/* Main Content Middle Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="dashboard-main-grid grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Map */}
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 flex flex-col h-[520px] lg:h-[540px]">
-          <div className="flex items-center justify-between gap-2 mb-2"><h3 className="text-sm font-bold text-slate-800">관측소 현황 지도</h3><button onClick={() => chooseFacility('')} className="text-xs text-blue-700 rounded focus-visible:ring-2 focus-visible:ring-blue-500">전체 해제</button></div>
-          <div role="group" aria-label="시설 유형 선택 및 기호 범례" className="grid grid-cols-2 xl:grid-cols-3 gap-1 mb-2">
+          <div className="dashboard-panel-heading flex items-center justify-between gap-2 mb-2"><h3 className="text-sm font-bold text-slate-800"><MapPin size={18}/> 관측소 현황 지도</h3><button onClick={() => chooseFacility('')} className="text-xs text-blue-700 rounded focus-visible:ring-2 focus-visible:ring-blue-500">전체 해제</button></div>
+          <details className="dashboard-map-filters"><summary>시설 유형 선택 · {network || '전체'}</summary><div role="group" aria-label="시설 유형 선택 및 기호 범례" className="grid grid-cols-2 xl:grid-cols-3 gap-1 mb-2">
             {[{value:'', label:'전체'}, ...FACILITY_TYPES].map(type => <button key={type.value} type="button" aria-pressed={network === type.value} onClick={() => chooseFacility(type.value)} className={`flex items-center gap-1.5 rounded-lg border px-2 py-2 text-[11px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${network === type.value ? 'border-blue-300 bg-blue-50 text-blue-800 font-semibold' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
               {type.value ? <FacilitySymbol type={type.value} className="w-4 h-4 shrink-0"/> : <Building2 className="w-4 h-4 shrink-0"/>}<span className="flex-1">{type.label}</span><span className="tabular-nums">{facilityCounts ? facilityCounts[type.value] || 0 : '—'}</span>
             </button>)}
-          </div>
-          <div className="text-[10px] text-slate-600 mb-2 space-y-1">
+          </div></details>
+          <details className="dashboard-map-basis"><summary>표 {displayedStations.length}개소 · 지도 {mappedCount}개소 · 분류·상태 근거</summary><div className="text-[10px] text-slate-600 mb-2 space-y-1">
             <p>범례 수: 선택 원천·기간·해역의 자료 보유 시설 · 운영 시설 수 아님</p>
             <p>{julyReference ? '7월 보고서 대조 참조 및 기존 DB 기준정보' : '기존 DB 기준정보 참조'} · 운영 상태 미확정</p>
             <p><span className="inline-block w-2 h-2 rounded-full bg-slate-500 mr-1"/>회색: 운영 미확정 / QC 미승인 · 기호: 시설 유형</p>
@@ -247,9 +247,9 @@ const Dashboard: React.FC = () => {
             <p aria-live="polite">현재 표 {displayedStations.length}개소 · 지도 {mappedCount}개소 · 좌표 없는 시설도 표에 표시</p>
             {metadataError && <p role="alert" className="text-red-700">{metadataError}</p>}
             {!loading && !loadError && displayedStations.length === 0 && <p>선택 원천·기간에 보유 자료 없음 · 운영 시설 0개를 뜻하지 않습니다.</p>}
-          </div>
-          <div className="flex-1 rounded-lg overflow-hidden border border-slate-200 relative z-0">
-            <MapContainer center={[36.5, 127.5]} zoom={6} style={{ height: '100%', width: '100%', background: '#F8FAFC' }} zoomControl={false}>
+          </div></details>
+          <div className="dashboard-map-stage flex-1 rounded-lg overflow-hidden border border-slate-200 relative z-0">
+            <MapContainer center={[36.5, 127.5]} zoom={6} style={{ height: '100%', width: '100%', background: '#e6f2fa' }} zoomControl={true} scrollWheelZoom={true}>
               <OSMBaseLayer/>
               {displayedStations.filter((station: any) => station.latitude != null && station.longitude != null).map((station: any) => (
                 <Marker
@@ -275,14 +275,14 @@ const Dashboard: React.FC = () => {
 
         {/* Table */}
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 flex flex-col h-[520px] lg:h-[540px]">
-          <h3 className="text-sm font-bold text-slate-800 mb-3">해양 관측자료 요약</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2 mb-2">
+          <h3 className="dashboard-panel-heading text-sm font-bold text-slate-800 mb-3"><Database size={18}/> 해양 관측자료 요약</h3>
+          <div className="dashboard-table-filters grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2 mb-2">
             <label className="text-[10px] text-slate-500">시설 유형<select value={network} onChange={e => chooseFacility(e.target.value)} className="block w-full border border-slate-200 rounded-lg p-2 mt-1 text-xs text-slate-700"><option value="">전체 시설 유형</option>{FACILITY_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}<option value="__UNREGISTERED__">기준정보 미등록</option></select></label>
             <label className="text-[10px] text-slate-500">관측소<select value={stationFilter} onChange={e => selectStation(e.target.value)} className="block w-full border border-slate-200 rounded-lg p-2 mt-1 text-xs text-slate-700"><option value="">전체 관측소</option>{(summaryData?.station_summary||[]).map((s:any)=><option key={s.station_id} value={s.station_id}>{s.name} ({s.station_id})</option>)}</select></label>
             <label className="text-[10px] text-slate-500">관측 항목<select disabled={!monitor?.observation_metrics_available} value={itemFilter} onChange={e => setItemFilter(e.target.value)} className="block w-full border border-slate-200 rounded-lg p-2 mt-1 text-xs text-slate-700 disabled:bg-slate-50"><option value="">{monitor?.observation_metrics_available ? '전체 항목' : '항목별 집계 미조회'}</option>{itemOptions.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
             <button onClick={() => {setStationFilter(''); setItemFilter('');}} className="self-end p-2 text-xs text-blue-700 rounded-lg border border-blue-100 hover:bg-blue-50">관측소·항목 해제</button>
           </div>
-          <p className="text-[10px] text-slate-500 mb-2">지도·표에 동일 적용 · 상단 KPI와 QC 집계는 시설 유형·해역 전체 · 표의 격자 참고 값은 선택 관측소·항목 범위</p>
+          <p className="dashboard-table-scope text-[10px] text-slate-500 mb-2">지도·표 동기화 · KPI와 QC 집계는 시설 유형·해역 전체</p>
           <details className="text-[11px] text-slate-600 mb-2 rounded-lg bg-slate-50 p-2"><summary className="cursor-pointer font-medium">실제 수집률 · 산정 근거 미확정</summary><p className="mt-1">{collectionReason}. 보유 행 수는 중복 제거된 관측 건수가 아니므로 수집률의 분자로 사용하지 않습니다.</p><Link className="underline text-blue-700" to={`/data-lake?${detailQuery}`}>월별 원천 검증 보기</Link></details>
           <div className="flex-1 overflow-auto">
             <table className="w-full text-xs text-left min-w-[300px]">
@@ -318,7 +318,7 @@ const Dashboard: React.FC = () => {
 
         {/* Donut Chart */}
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 flex flex-col h-[520px] lg:h-[540px]">
-          <h3 className="text-sm font-bold text-slate-800 mb-3">QC (품질관리) 현황</h3>
+          <h3 className="dashboard-panel-heading text-sm font-bold text-slate-800 mb-3"><CheckCircle size={18}/> QC (품질관리) 현황</h3>
           <div className="flex-1 flex flex-col md:flex-row items-center justify-between">
             <div className="w-full md:w-1/2 h-48 md:h-full relative flex justify-center items-center">
               <ResponsiveContainer width="100%" height="100%">
@@ -354,12 +354,12 @@ const Dashboard: React.FC = () => {
               )})}
             </div>
           </div>
-          <button onClick={() => navigate('/data-lake')} className="w-full text-xs text-blue-600 font-medium hover:underline mt-2 flex justify-center items-center gap-1 pt-3 border-t border-slate-100">품질 현황 상세 보기 <ChevronRight className="w-3 h-3"/></button>
+          <Link to={`/qc?${linkQuery}`} className="dashboard-qc-insight"><Sparkles size={18}/><span><strong>품질 검토로 이어가기</strong><small>원문 QC와 규칙 검사, 검토 근거를 함께 확인하세요.</small></span><ChevronRight size={16}/></Link>
         </div>
       </div>
 
       {/* Bottom Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="dashboard-bottom-grid grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Alerts */}
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 h-[260px] flex flex-col">
           <div className="flex justify-between items-center mb-4">
@@ -444,7 +444,17 @@ const Dashboard: React.FC = () => {
         </div>
       </div>
       {monitorError && <p role="alert" className="text-sm text-red-700">{monitorError}</p>}
-      <EvidenceMonitor monitor={monitor} from={from} to={to}/>
+      <details className="dashboard-evidence-panel">
+        <summary>자료 근거 · 월간보고서 대조 · 기술 검증</summary>
+        <div className="dashboard-source-basis">
+          월별 실측 원천 · {from} ~ {to} · QC 승인 전 · 수집률은 예정 관측건수 확인 후 산정합니다.
+          <Link to={`/data-lake?${linkQuery}`}>원천 검증 현황</Link>
+          {summaryData && <p>보유 {summaryData.totals.held_rows.toLocaleString('ko-KR')}행 · {summaryData.totals.held_months}개월 · 원천 시각 {summaryData.totals.first_clock || '미확정'} ~ {summaryData.totals.last_clock || '미확정'} (시간대 미확정)<br/>검증본: {summaryData.snapshot} · {summaryData.legacy_status || summaryData.note}</p>}
+        </div>
+        <MonthlyReportComparison source={source} from={from} to={to}/>
+        <MetricCompletionPanel {...completion}/>
+        <EvidenceMonitor monitor={monitor} from={from} to={to}/>
+      </details>
     </div>
   );
 };
