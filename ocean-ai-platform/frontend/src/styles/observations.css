@@ -17,6 +17,9 @@
 .obs-global-search {display:flex;gap:10px;align-items:center;background:white;border:1px solid #deebfa;border-radius:18px;padding:8px 12px;box-shadow:0 2px 8px #3385cf0d;z-index:1;width:38%;min-width:275px;color:#5275a6;font-size:12px}
 .obs-global-search input {outline:none;min-width:0;flex:1;background:transparent}
 .obs-global-search input::placeholder,.obs-list-search input::placeholder {color:#8299b8}
+.obs-global-search kbd {font-family:inherit;font-size:9px;white-space:nowrap;padding:3px 6px;border-radius:4px;background:#f3f7fd;color:#7a96b8}
+.obs-facility-icon {width:14px;height:14px;flex:none;display:inline-block;vertical-align:middle}
+.obs-station-table td .obs-facility-cell {display:flex;align-items:center;gap:4px}
 .obs-global-search>span {font-size:9px;white-space:nowrap;background:#f4f8fd;padding:3px 6px;border-radius:4px;color:#86a0c0}
 .obs-masthead-waves {position:absolute;width:45%;height:75px;bottom:-23px;right:175px;opacity:.6}
 .obs-masthead-message {font-size:11px;color:#163f6a;line-height:1.6;margin-left:auto;z-index:1;text-align:right}

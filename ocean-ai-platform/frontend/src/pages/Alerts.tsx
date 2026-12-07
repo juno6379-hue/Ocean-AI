@@ -1,112 +1,56 @@
-// 파일 역할: 이상 알림과 사건 상태를 표시합니다.
-import { API_BASE_URL } from '../api/client';
-import React, { useState, useEffect } from 'react';
-import { apiClient as axios } from '../api/client';
-import { AlertTriangle, Check, X, ClipboardCheck, Clock } from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
+import {Link,useSearchParams} from 'react-router-dom';
+import {isAxiosError} from 'axios';
+import {Bell,Check,X,ClipboardCheck,RefreshCw,ShieldCheck,FileText,BrainCircuit,Layers3} from 'lucide-react';
+import {API_BASE_URL,apiClient} from '../api/client';
+import {OceanPageHeader,OceanStatCard,OceanPanel,OceanEmptyState} from '../components/OceanWorkspace';
+import {observationContext} from '../data/observationPeriod';
+import '../styles/mlopsLakeSupport.css';
 
-interface ApprovalTask {
-  id: string;
-  task_type: string;
-  reference_id: string;
-  content_payload: string;
-  status: string;
-  created_at: string;
+type ApprovalTask={target_type:string;target_id:string;status:string;data:Record<string,any>};
+const labels:Record<string,string>={QC_CHANGE:'QC 변경',AI_LABEL:'AI 라벨',REPORT:'보고서',MODEL_DEPLOY:'모델 배포'};
+export default function Alerts(){
+ const [search,setSearch]=useSearchParams(),context=observationContext(search),contextQuery=context.size?'?'+context.toString():'';
+ const [approvals,setApprovals]=useState<ApprovalTask[]|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[message,setMessage]=useState(''),[revision,setRevision]=useState(0);
+ const [actor,setActor]=useState<{user_id:string;role:string}|null>(null),[busy,setBusy]=useState(''),[comments,setComments]=useState<Record<string,string>>({});
+ const lock=useRef(false),alive=useRef(true),mutation=useRef<AbortController|null>(null);
+ const canReview=actor&&['reviewer','admin'].includes(actor.role);
+ const type=search.get('type')||'',query=(search.get('q')||'').trim().toLowerCase();
+ const update=(key:string,value:string)=>setSearch(previous=>{const next=new URLSearchParams(previous);if(value)next.set(key,value);else next.delete(key);return next;},{replace:true});
+ useEffect(()=>{
+  const control=new AbortController();alive.current=true;setLoading(true);setApprovals(null);setError('');
+  apiClient.get(`${API_BASE_URL}/approvals/pending`,{signal:control.signal}).then(response=>{if(!Array.isArray(response.data.approvals))throw new Error('Invalid pending response');if(!control.signal.aborted)setApprovals(response.data.approvals);}).catch(()=>{if(!control.signal.aborted)setError('검토 대기 목록을 조회하지 못했습니다. 다시 확인해 주세요.');}).finally(()=>{if(!control.signal.aborted)setLoading(false);});
+  apiClient.get(`${API_BASE_URL}/session`,{signal:control.signal}).then(response=>{if(!control.signal.aborted)setActor(response.data);}).catch(()=>{if(!control.signal.aborted)setActor(null);});
+  return()=>{control.abort();alive.current=false;};
+ },[revision]);
+ useEffect(()=>()=>mutation.current?.abort(),[]);
+ const handleAction=async(task:ApprovalTask,action:'approve'|'reject')=>{
+  const id=task.target_type+':'+task.target_id,comment=(comments[id]||'').trim();
+  if(lock.current||!canReview||!comment||!labels[task.target_type])return;
+  lock.current=true;setBusy(id);setError('');setMessage('');const controller=new AbortController();mutation.current=controller;
+  try{
+   await apiClient.post(`${API_BASE_URL}/approvals/${action}`,{target_type:task.target_type,target_id:task.target_id,comment},{signal:controller.signal});
+   if(!alive.current)return;
+   setMessage(`${labels[task.target_type]} ${task.target_id}: ${action==='approve'?'승인':'반려'} 기록이 저장됐습니다.`);setComments(previous=>({...previous,[id]:''}));setRevision(value=>value+1);
+  }catch(reason){
+   if(!alive.current||controller.signal.aborted)return;
+   const status=isAxiosError(reason)?reason.response?.status:null;
+   if(status===401||status===403){setActor(null);setError('검토자 인증이 없거나 권한이 부족합니다. 담당자 연결 후 권한을 다시 확인하세요.');}
+   else if(status===409){setMessage('대상 상태가 변경돼 처리하지 않았습니다. 새 목록과 근거를 다시 확인하세요.');setRevision(value=>value+1);}
+   else setError('처리되지 않았습니다. 서버 연결과 검토 대상의 현재 상태를 확인하세요.');
+  }finally{lock.current=false;if(alive.current)setBusy('');}
+ };
+ const visible=approvals?.filter(task=>(!type||task.target_type===type)&&(!query||`${task.target_id} ${task.target_type} ${labels[task.target_type]||''} ${JSON.stringify(task.data)}`.toLowerCase().includes(query)))||[];
+ return <div className="ocean-page alerts-reference-page">
+  <OceanPageHeader eyebrow="ALERTS & REVIEW" title="알림 & 이슈" description="실제 검토·승인 대기 대상을 확인하고, 근거와 검토 의견을 남깁니다." assistant={{title:'검토가 필요한 대상을 확인하세요',text:'현재 대기함의 건수와 담당자 권한을 확인한 뒤 처리합니다.',href:'/operations-support'+contextQuery}} actions={<><label>대상 검색<input aria-label="검토 대상 검색" value={search.get('q')||''} onChange={event=>update('q',event.target.value)} placeholder="관측소, 대상 ID, 유형…"/></label><button disabled={loading||!!busy} onClick={()=>setRevision(value=>value+1)}><RefreshCw size={13}/>목록·권한 다시 확인</button></>}/>
+  <div className="ocean-kpi-grid five"><OceanStatCard label="현재 검토 대기" value={approvals?approvals.length:null} unit="건" icon={<Bell/>} tone="rose" note="전체 현재 대기함 · 기간 통계 아님"/>{[[ClipboardCheck,'QC_CHANGE'],[BrainCircuit,'AI_LABEL'],[FileText,'REPORT'],[Layers3,'MODEL_DEPLOY']].map(([Icon,key])=>{const Symbol=Icon as typeof Bell;return <OceanStatCard key={String(key)} label={labels[String(key)]+' 대기'} value={approvals?approvals.filter(task=>task.target_type===key).length:null} unit="건" icon={<Symbol/>} note="승인·반려 전 현재 상태"/>;})}</div>
+  <OceanPanel title="검토·승인 대기함" icon={<ClipboardCheck/>} action={<Link to={'/operations-support'+contextQuery}>운영 지원 센터</Link>}>
+   <div className="ocean-toolbar"><label>검토 유형<select aria-label="검토 대상 유형" value={type} onChange={event=>update('type',event.target.value)}><option value="">전체</option>{Object.entries(labels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><span className="ocean-badge">{actor?`${actor.user_id} · ${actor.role}`:'담당자 미연결'}</span><span className="support-note">{canReview?'의견을 작성하면 검토 처리가 가능합니다.':'화면 하단 담당자 연결에서 reviewer/admin 인증 후 권한을 다시 확인하세요.'}</span></div>
+   <p className="support-note">이 대기함은 일반 승인 대상입니다. QC 후보의 stop/resume와 최종 품질 검토는 해당 QC 화면에서 진행합니다. 장애 심각도·SLA 수치는 이 목록에서 산정하지 않습니다.</p>
+   {error&&<p role="alert" className="support-error">{error}</p>}{message&&<p role="status" className="support-note">{message}</p>}
+   {loading?<OceanEmptyState>현재 검토 대기함을 조회하고 있습니다…</OceanEmptyState>:approvals&&visible.length===0?<OceanEmptyState>{approvals.length?'현재 검색·유형에 해당하는 대기 대상이 없습니다.':'현재 대기 중인 검토·승인 대상이 없습니다.'}</OceanEmptyState>:null}
+   <div className="approval-reference-grid">{visible.map(task=>{const id=task.target_type+':'+task.target_id,content=task.data||{};return <article className="approval-card" key={id}><div><span className="ocean-badge">{labels[task.target_type]||task.target_type}</span><span>{task.status}</span></div><h3>{content.title||content.model_name||content.station_id||task.target_id}</h3><small>{task.target_id}</small><div className="approval-content"><p>원인·내용: {content.error_cause||content.quality_label||'대상 상세 근거를 확인하세요.'}</p><p>권고·현재 값: {content.qc_flag_final||content.version||'세부 화면에서 확인'}</p></div><label className="support-note" htmlFor={'review-'+id}>검토 의견</label><textarea id={'review-'+id} aria-label={task.target_id+' 검토 의견'} placeholder="근거를 확인한 내용과 판단 이유를 작성하세요." value={comments[id]||''} onChange={event=>setComments(previous=>({...previous,[id]:event.target.value}))} disabled={!!busy||!canReview}/><div className="approval-actions"><button disabled={!!busy||!canReview||!(comments[id]||'').trim()||!labels[task.target_type]} onClick={()=>void handleAction(task,'approve')}><Check size={14}/>{busy===id?'처리 중…':'승인'}</button><button disabled={!!busy||!canReview||!(comments[id]||'').trim()||!labels[task.target_type]} onClick={()=>void handleAction(task,'reject')}><X size={14}/>반려</button></div><Link className="support-detail-link" to={(task.target_type==='MODEL_DEPLOY'?'/mlops':task.target_type==='REPORT'?'/reports':'/qc')+contextQuery+(context.size?'&':'?')+(task.target_type==='REPORT'?'report='+encodeURIComponent(task.target_id):'data_mode=LIVE')}>관련 업무에서 근거 확인 →</Link></article>;})}</div>
+  </OceanPanel>
+  <p className="support-note"><ShieldCheck size={12}/> 승인 상태는 서버에서 현재 대상을 다시 검증합니다. 권한·대상 충돌은 성공으로 표시하지 않습니다.</p>
+ </div>;
 }
-
-const Alerts: React.FC = () => {
-  const [approvals, setApprovals] = useState<ApprovalTask[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    fetchApprovals();
-  }, []);
-
-  const fetchApprovals = async () => {
-    try {
-      const res = await axios.get(`${API_BASE_URL}/approvals/pending`);
-      setApprovals(res.data.approvals.map((a: any) => ({
-        id: `${a.target_type}:${a.target_id}`, task_type: a.target_type, reference_id: a.target_id,
-        content_payload: JSON.stringify(a.data), status: a.status, created_at: ''
-      })));
-      setError('');
-    } catch (err) {
-      console.error(err);
-      setError('승인 대기 목록을 조회하지 못했습니다.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const parseContent = (payload: string) => {
-    try {
-      return JSON.parse(payload);
-    } catch {
-      return {};
-    }
-  };
-
-  const handleAction = async (id: string, action: 'approve' | 'reject') => {
-    const task = approvals.find(a => a.id === id);
-    if (!task) return;
-    try {
-      await axios.post(`${API_BASE_URL}/approvals/${action}`, { target_type: task.task_type, target_id: task.reference_id, comment: '웹 검토 화면에서 처리' });
-      await fetchApprovals();
-    } catch { setError('처리되지 않았습니다. 검토자 인증과 대상 상태를 확인하세요.'); }
-  };
-
-  return (
-    <div className="p-6 bg-[#F8FAFC] min-h-full">
-      <div className="flex items-center gap-3 mb-6">
-        <ClipboardCheck className="w-8 h-8 text-amber-600" />
-        <h2 className="text-2xl font-bold text-slate-800">검토·승인 대기함</h2>
-      </div>
-
-      {error && <p role="alert" className="text-red-700 mb-4">{error}</p>}
-      {loading ? (
-        <div className="flex justify-center py-10"><Clock className="w-6 h-6 animate-spin text-slate-400" /></div>
-      ) : error ? null : approvals.length === 0 ? (
-        <div className="bg-white p-10 rounded-2xl shadow-sm border border-slate-100 flex flex-col items-center">
-          <AlertTriangle className="w-12 h-12 text-slate-300 mb-4" />
-          <h3 className="text-lg font-medium text-slate-600">현재 대기 중인 결재 건이 없습니다.</h3>
-          <p className="text-slate-400 mt-2">QC 변경·라벨·보고서·모델의 검토 대기 건을 표시합니다.</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {approvals.map(task => {
-            const content = parseContent(task.content_payload);
-            return (
-              <div key={task.id} className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow flex flex-col h-full">
-                <div className="flex justify-between items-start mb-3">
-                  <span className="bg-amber-100 text-amber-700 text-xs font-bold px-2 py-1 rounded">
-                    {task.task_type}
-                  </span>
-                  <span className="text-xs text-slate-400">{task.created_at ? new Date(task.created_at).toLocaleString('ko-KR') : '요청 시각 미확인'}</span>
-                </div>
-                <h4 className="font-bold text-slate-800 mb-2 truncate" title={content.title || task.reference_id}>
-                  {content.title || task.reference_id}
-                </h4>
-                
-                <div className="bg-slate-50 p-3 rounded-lg text-sm text-slate-600 mb-4 flex-1">
-                  <p className="mb-2"><span className="font-semibold text-slate-700">이슈 원인:</span> {content.error_cause || content.quality_label || '미기재'}</p>
-                  <p><span className="font-semibold text-slate-700">권고 조치:</span> {content.qc_flag_final || '검토 필요'}</p>
-                </div>
-
-                <div className="flex gap-2 mt-auto pt-4 border-t border-slate-100">
-                  <button onClick={() => handleAction(task.id, 'approve')} className="flex-1 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 py-2 rounded-lg font-medium flex items-center justify-center gap-1 transition-colors">
-                    <Check className="w-4 h-4" /> 확정 승인
-                  </button>
-                  <button onClick={() => handleAction(task.id, 'reject')} className="flex-1 bg-rose-50 text-rose-600 hover:bg-rose-100 py-2 rounded-lg font-medium flex items-center justify-center gap-1 transition-colors">
-                    <X className="w-4 h-4" /> 반려
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-};
-
-export default Alerts;

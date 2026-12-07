@@ -19,7 +19,7 @@ async function mount(entry){
  await act(async()=>{
   root.render(React.createElement(MemoryRouter,{initialEntries:[entry]},React.createElement(Capture),
    React.createElement(Routes,null,React.createElement(Route,{element:React.createElement(Layout)},
-    ...['/','/data-lake','/observations'].map(path=>React.createElement(Route,{key:path,path,element:React.createElement('h2',null,'Fixture '+path)}))))));
+    ...['/','/data-lake','/observations','/equipment','/reports','/service-monitoring','/mlops','/operations-support'].map(path=>React.createElement(Route,{key:path,path,element:React.createElement('h2',null,'Fixture '+path)}))))));
   await new Promise(resolve=>setTimeout(resolve,15));
  });
 }
@@ -30,7 +30,7 @@ test('Dashboard and Data Lake share the ocean frame and masthead; environment co
   await mount(path);
   assert.ok(container.querySelector('.ocean-platform-shell.observations-shell'));
   assert.ok(container.querySelector('aside[aria-label="업무 메뉴"]'));
-  assert.ok(container.querySelector('.platform-masthead input[aria-label="관측소 검색"]'));
+  assert.ok(container.querySelector('.platform-masthead input[aria-label="'+(path==='/'?'관측소 검색':'원천 코드 검색')+'"]'));
   const details=container.querySelector('#platform-access-details');
   assert.equal(details.open,false);
   assert.ok(details.querySelector('[aria-label="담당자 접근 토큰"]'));
@@ -38,6 +38,19 @@ test('Dashboard and Data Lake share the ocean frame and masthead; environment co
   assert.equal(content.firstElementChild.tagName,'H2');
   assert.ok(content.lastElementChild===details);
   assert.equal(new URL(container.querySelector('aside nav a[aria-current="page"]').getAttribute('href'),'http://localhost').pathname,path);
+ }finally{await dispose();}
+});
+
+test('Header searches stay in their supported document, equipment, service, model and source menus',async()=>{
+ for(const path of ['/reports','/equipment','/service-monitoring','/mlops','/data-lake','/operations-support'])try{
+  await mount(path+'?source=GR_OBS_ST&from=2026-07&to=2026-07&q=old');
+  const input=container.querySelector('.platform-masthead input');
+  assert.equal(input.value,'old');
+  await act(async()=>{Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype,'value').set.call(input,'새 검색');input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));});
+  await act(async()=>container.querySelector('form[role="search"]').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+  assert.equal(route.pathname,path);
+  const params=new URLSearchParams(route.search);
+  assert.equal(params.get('q'),'새 검색');assert.equal(params.get('source'),'GR_OBS_ST');assert.equal(params.get('from'),'2026-07');assert.equal(params.get('to'),'2026-07');
  }finally{await dispose();}
 });
 

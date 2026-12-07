@@ -1,8 +1,10 @@
 # Ocean-AI 현행 문서 안내
 
-기준일: **2026-10-13**. 이 폴더의 01~41 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 10/13에는 [공통 Schema 검토](40_COMMON_OBSERVATION_SCHEMA_REVIEW.md)와 [실제 운영 표준 매핑·시스템 계약·Binding](41_OPERATIONAL_AUTO_MAPPING.md)을 추가했다. 구현 검증, 시스템의 제한된 운영 정책 채택, 실제 원천·QC·학습 승인을 구분한다. 기계 판독용 확인 결과는 [current_status.json](current_status.json)이다.
+기준일: **2026-12-07**. 이 폴더의 01~42 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 12/7에는 참조 화면 10종을 적용한 공통 UI, 시설 기호, 실제 공식 관측소 사진과 메뉴 간 연동을 [42](42_REFERENCE_UI_EXECUTION.md)에 기록했다. 구현 검증, 시스템의 제한된 운영 정책 채택, 실제 원천·QC·학습 승인을 구분한다. 기계 판독용 확인 결과는 [current_status.json](current_status.json)이다.
 
 ## 현재 확인 결과
+
+12/7에는 A/B/C 에이전트의 화면 구현과 상호 검토 후 총괄이 전체 frontend **195건**, 관련 backend **63건**, TypeScript/Vite build와 실제 API 검증을 완료했다. 시설 유형별 기호·색상을 통일하고 관측소 코드와 이미지 바이트를 확인한 실제 공식 사진을 연결했다. 사진 확보 수와 미공개·공유·응답 실패는 [42](42_REFERENCE_UI_EXECUTION.md)를 따른다. 브라우저 자동조작은 현재 URL 검증 안전장치에서 중단되어 최종 화면 캡처·픽셀 대조는 미완료다. 이 작업에서 운영 DB 관측·승인·모델 자료는 변경하지 않았다.
 
 10/13 실제 PostgreSQL에 **시스템 운영 정책 계약·판정 각 3건, 관측 Binding 745,445행, 시스템 승인 이력 6건**을 생성했다. 적재 범위는 7월 9일 15:41:20 KST까지 최근 24시간이며 source 3종과 매핑 가능한 코드만 포함한다. 기존 모든 source/승인/binding 0건 기록은 10/8~10/9 당시의 감사 결과다. 이번 자동 receipt는 운영 표준화만 허용하며 **dataset·학습 이력·model registry 및 최종 QC 승인은 여전히 0건**이다. 실제 사람 계정은 사용자 지시로 업무 수행 시점에 설정한다(DEFERRED_BY_USER). `mdc_sensor_catalog` 운영 테이블은 아직 적용되지 않았다. 최신 실행·검증은 [41](41_OPERATIONAL_AUTO_MAPPING.md)을 따른다.
 
@@ -59,6 +61,7 @@
 | 39 | [샘플 데이터 기반 QC·AI 메뉴 실행](39_SAMPLE_DATA_WORKSPACE_ENTRY.md) | 기본 메뉴 샘플·명시 운영 전환/재조회·기존 조회 문맥 유지·독립/실화면 검증 |
 | 40 | [공통 관측 Schema 구조 검토](40_COMMON_OBSERVATION_SCHEMA_REVIEW.md) | 실제 DuckDB 공통 뷰·원천별 파일 차이·Metadata Contract·API/QC/학습 전환 범위 |
 | 41 | [운영 자동 매핑·실제 Binding](41_OPERATIONAL_AUTO_MAPPING.md) | 공유 표준 코드·시스템 정책 승인·최근 24시간 실제 적재·멱등 재개·원문 전수 대조 |
+| 42 | [참조 이미지 UI·시설 기호·공식 사진](42_REFERENCE_UI_EXECUTION.md) | 10개 화면 역할·교차 검토·시설 기호 통일·공식 사진 식별/해시·연동 검증과 시각 검증 한계 |
 | 85 | [운영·문서 복구](85_OPERATIONS_RECOVERY_REVIEW.md) | backup·resume·dry-run 승격·보호된 rollback |
 
 관측현황의 기본 관측기간은 **2026년7월 단일 월**이다. QC 운영 대시보드는 backend 오늘 기준을 기본으로 구현·검증했고 명시된 과거 native cutoff도 유지한다. [36](36_QC_OPERATIONAL_DASHBOARD_EXECUTION.md)에 역할·19개 요구사항·11개 시험·실제 입력과 성능 한계를 기록했다. 보고서 국가망140개(공개120·제한20),선택 원천 보유코드,과거 누적 보유를 구분한다. 7월Parquet146개 전체hash·행정산은 통과했으나 월말 원천 부족,HF자료 미확인,2차QC통계 차이가 남았다. 판정은 [27](27_JULY_REPORT_PARQUET_MATCH.md)을 따른다.

@@ -93,6 +93,7 @@ def get_mlops_summary(db: Session = Depends(get_db)):
         results.append({
             "model_id": str(m.id),
             "name": m.model_name,
+            "model_type": m.model_type,
             "version": m.model_version,
             "target": m.target_variable,
             "status": m.status,

@@ -2,6 +2,7 @@
 export type MenuPurpose = { name: string; purpose: string; role: string; input: string;
   action: string; output: string; pending: string; next: string[]; basis: 'daily'|'quality'|'product' };
 export const menuPurposes: Record<string, MenuPurpose> = {
+  '/operations-support': {name:'운영 지원 센터',purpose:'조위 기준선·검토 대기·연동 관리의 다음 작업을 연결합니다.',role:'운영·검토 담당 참고',input:'기준선·검토 원장·현재 서비스 연결',action:'요약을 확인하고 해당 업무 화면으로 이동',output:'확인할 업무와 연결된 실행 화면',pending:'사용자 수·SLA·전체 장애 처리율은 별도 운영 원장이 필요합니다.',next:['/forecasting','/alerts','/system'],basis:'product'},
   '/': { name:'종합 대시보드', purpose:'관측망의 자료와 점검 근거를 모아 확인 대상을 찾습니다.', role:'모니터링·총괄 담당 참고',
     input:'원천·기간·관측망·해역과 일일보고 색인', action:'지도·표와 보고서 요약 조회', output:'보유 현황과 상세 확인 대상',
     pending:'수집률 분모·당일 제출상태는 미확정입니다. 대조기 특별점검·조위편차·운영총량의 통합 요약은 아직 미연결입니다.', next:['/observations','/reports','/qc'], basis:'daily' },

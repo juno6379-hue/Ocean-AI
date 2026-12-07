@@ -1,22 +1,25 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {useLocation,useNavigate} from 'react-router-dom';
 import {Menu,Search,ShieldCheck,Waves} from 'lucide-react';
 import {workspaceMenuQuery} from '../data/workspaceMode';
+import {platformSearch} from '../data/platformSearch';
 
 export default function PlatformMasthead({onMenu,onAccess}:{onMenu:()=>void;onAccess:()=>void}) {
   const [query,setQuery]=useState('');
   const location=useLocation(),navigate=useNavigate();
+  const target=platformSearch(location.pathname);
+  useEffect(()=>setQuery(new URLSearchParams(location.search).get('q')||''),[location.pathname,location.search]);
   return <header className="platform-masthead">
     <button className="platform-mobile-menu" type="button" aria-label="메뉴 열기" onClick={onMenu}><Menu size={21}/></button>
     <form role="search" onSubmit={event=>{
       event.preventDefault();
-      const next=new URLSearchParams(workspaceMenuQuery(location.pathname,new URLSearchParams(location.search),'/observations'));
+      const next=new URLSearchParams(workspaceMenuQuery(location.pathname,new URLSearchParams(location.search),target.path));
       if(query.trim())next.set('q',query.trim());else next.delete('q');
-      next.delete('station');next.delete('item');
-      navigate('/observations'+(next.size?'?'+next.toString():''));
+      next.delete('station');next.delete('station_id');next.delete('item');next.delete('variable_code');
+      navigate(target.path+(next.size?'?'+next.toString():''));
     }}>
       <Search size={17} aria-hidden="true"/>
-      <input aria-label="관측소 검색" placeholder="관측소명 또는 관측소 코드를 검색하세요…" value={query} onChange={event=>setQuery(event.target.value)}/>
+      <input aria-label={target.label} placeholder={target.placeholder} value={query} onChange={event=>setQuery(event.target.value)}/>
       <button type="submit">검색</button>
     </form>
     <svg className="platform-seascape" viewBox="0 0 550 80" preserveAspectRatio="none" aria-hidden="true">

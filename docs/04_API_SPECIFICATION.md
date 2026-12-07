@@ -4,7 +4,16 @@
 
 7월 현황 확장: `/api/lake/summary`, `/monitoring`, `/daily-reports`, `/equipment-evidence`, `/stations/{station}`의 기본 월은2026-07이다. `/api/lake/publication-comparison`은 기준월과 원천별 동결 검증 결과·명시적 예외를 제공한다. `/api/stations`와 `/api/stations/catalog/classifications`의 선택 `as_of_month=2026-07`은 승인과 별개인 읽기 전용 문서 참조다. [검증범위·checksum·STALE응답](27_JULY_REPORT_PARQUET_MATCH.md)을 확인한다.
 
-현행화: 2026-10-09. 10/8 읽기 전용 `/openapi.json`의 **154 경로·163 HTTP operation**을 게시된 router/prefix AST와 대조했고, 10/9에는 공식 사진 경로를 추가했다. 코드 기준은 [main.py](../ocean-ai-platform/backend/app/main.py)와 각 행의 router 링크다. 서버가 제공하는 `/docs`와 `/openapi.json`에서 세부 query 타입·enum·response schema를 확인한다. 최신 검증 API 주소는 `http://127.0.0.1:8010`이며 기존 canonical8000을 유지한다.
+현행화: 2026-12-07. 10/8 읽기 전용 `/openapi.json`의 **154 경로·163 HTTP operation**을 게시된 router/prefix AST와 대조했고, 10/9에는 공식 사진 경로를 추가했다. 이 개수는 당시 기록이며 현재 총 경로 수를 재집계한 값은 아니다. 12/7에는 아래 사진·문서 미리보기·모델 유형·조위 기준선 계약을 보완했다. 코드 기준은 [main.py](../ocean-ai-platform/backend/app/main.py)와 각 행의 router 링크다. 서버가 제공하는 `/docs`와 `/openapi.json`에서 세부 query 타입·enum·response schema를 확인한다. 최신 검증 API 주소는 `http://127.0.0.1:8010`이며 기존 canonical8000을 유지한다.
+
+### 12/7 UI 연동 계약 보완
+
+- `GET /api/stations/{station_id}/photograph`: 정확한 공식 관측소 코드와 상세페이지의 반환 코드를 대조한다. 기존 inline 사진 외에 공식 `station-image.do?obsPostId=동일코드`만 허용하고 redirect·다른 코드·다른 호스트를 거부한다. 최대 8 MB raster 바이트의 SHA-256을 검증하고 24시간 파일 캐시를 사용한다. `AVAILABLE`, `NO_PUBLIC_PHOTO`, 조회 오류를 구분한다. 여러 코드에 같은 사진이 확인되면 `NO_PUBLIC_PHOTO`와 `photo_availability_reason=PROVIDER_SHARED_IMAGE`를 반환한다. 촬영일은 미상이며 과거 관측일의 사진으로 간주하지 않는다. [검증 현황](42_REFERENCE_UI_EXECUTION.md).
+- `GET /api/rag/chunks/{document_id}`: `limit` 기본 100·최대 200, `offset` 기본 0·최소 0. 기존 `chunks`와 함께 `total`, `limit`, `offset`을 반환한다. 원본 문서 다운로드가 아니라 저장된 색인 텍스트의 페이지 조회다.
+- `GET /api/mlops/summary`: 각 모델에 실제 ORM `model_type`을 추가한다. 등록되지 않은 유형을 설명 문자열에서 추정하지 않는다.
+- `POST /api/forecasting/baseline`: `as_of_utc`는 선택 항목이며 명시적 offset이 필수다. 실제 Raw와 station/sensor/variable/UTC가 연결된 TIDE만 선택하며 SIMULATED·DEMO·SAMPLE·빈 출처를 제외한다. 범위 내 실제 자료가 없으면 404다. `source_observation`에 원천 코드·단위·실제 UTC·`clock_basis=MATCHED_RAW_UTC`를, 예측 행에 offset을 가진 `predicted_at_utc`를 반환한다. `method=PERSISTENCE_BASELINE`, `trained_model=false`, `simulated_included=false`이며 학습된 운영 모델이나 승인된 최종 QC를 뜻하지 않는다. native 관측 cutoff를 UTC로 추정 변환하지 않는다.
+
+등록 QC의 일시 시간창에서 월별 파일 분석으로 이동할 때 프런트엔드는 `origin_source=REGISTERED`와 실제 QC 시작·종료시각을 보존한다. 명시적인 파일 원천 선택 전 월별 파일 API 조회를 차단하며 월 단위 분석을 동일 일시 cutoff 계산으로 표시하지 않는다.
 
 10/9 관측현황은 `/api/lake/summary`, `/metric-completion`, `/stations/{station}`, `/series`에 선택 query `as_of_day=2026-07-09&as_of_time=15:41:20`을 전달한다. 정확한 원문 관측시각까지 포함하며, 기준일 없이 시각만 전달하거나 offset 시각·기준일 이후 종료월을 요청하면 422다. 기존 월 조회는 두 query를 생략한다. 불변 월 packet을 수정하지 않고 별도 일시 집계를 hash와 source membership으로 검증한다. `/api/stations/{station_id}/photograph`는 실제 공식 사진의 코드·byte SHA·출처와 촬영일 미상을 반환한다. [동일 기준시각·실제 값·사진 검증](32_OBSERVATION_WORKSPACE_ASOF.md)을 따른다.
 

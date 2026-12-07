@@ -90,7 +90,7 @@ test('Standalone sample route still mounts its isolated page without operational
 
 test('Actual Layout retains sample only between QC and AI menus and never mounts operational auth, workflow or RAG in sample mode',async()=>{
  for(const entry of ['/qc?source=SAMPLE','/copilot?source=SAMPLE','/qc/sample','/ai-insights?source=SAMPLE']){
-  try{await mount(apiFixture(),entry,true);const links=[...container.querySelectorAll('nav a')];assert.equal(links.length,12);
+  try{await mount(apiFixture(),entry,true);const links=[...container.querySelectorAll('nav a')];assert.deepEqual(links.map(link=>new URL(link.getAttribute('href'),'http://localhost').pathname).sort(),['/','/observations','/qc','/ai-insights','/equipment','/service-monitoring','/reports','/mlops','/data-lake','/forecasting','/alerts','/system','/operations-support'].sort());
    for(const link of links){const url=new URL(link.getAttribute('href'),'http://localhost');assert.equal(url.search,['/qc','/ai-insights'].includes(url.pathname)?'?source=SAMPLE':'');}
    assert.equal(label('담당자 접근 토큰'),null);assert.equal(container.querySelector('.obs-access-panel'),null);assert.equal(container.querySelector('button[aria-label="AI 챗봇 열기"]'),null);assert.doesNotMatch(container.textContent,/해양관측 지식 검색 AI/);assert.ok(requests.every(r=>r.url.startsWith('/api/qc-sample/')));
    if(entry==='/qc?source=SAMPLE'){

@@ -8,7 +8,7 @@ import { CURRENT_OBSERVATION_MONTH, observationPeriod } from '../data/observatio
 // 파일 역할: 관측 및 품질관리 통합 현황을 표시합니다.
 import { apiFetch } from '../api/client';
 import { API_BASE_URL } from '../api/client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { 
   Building2, Activity, CheckCircle, Bug, AlertTriangle, FileText, 
@@ -16,12 +16,17 @@ import {
 } from 'lucide-react';
 import '../styles/dashboard.css';
 import { MapContainer, Marker, Popup } from 'react-leaflet';
-import { FACILITY_TYPES, FacilitySymbol, facilityMapIcon } from '../components/FacilityMapSymbol';
+import {FacilitySymbol} from '../components/FacilityMapSymbol';
+import {FACILITY_TYPES} from '../data/facilityPresentation';
+import {facilityMapIcon} from '../data/leafletFacilityIcon';
 import 'leaflet/dist/leaflet.css';
 import { 
   LineChart, Line, PieChart, Pie, Cell, 
   XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer
 } from 'recharts';
+
+const reportTypes: Record<string,string> = {weekly:'주간', monthly:'월간', anomaly:'이상', special:'특별', daily:'일일', quality:'품질', technical:'기술', publication:'간행물'};
+const reportStates: Record<string,string> = {DRAFT:'초안', REVIEW:'검토 대기', APPROVED:'승인', PUBLISHED:'게시', REJECTED:'반려'};
 
 const Dashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
@@ -34,8 +39,11 @@ const Dashboard: React.FC = () => {
   const [search, setSearch] = useSearchParams();
   const { source, from, to } = observationPeriod(search);
   const julyReference = from === CURRENT_OBSERVATION_MONTH && to === CURRENT_OBSERVATION_MONTH;
-  const metadataQuery = new URLSearchParams({limit:'10000'});
-  if (julyReference) metadataQuery.set('as_of_month', CURRENT_OBSERVATION_MONTH);
+  const metadataQuery = useMemo(() => {
+    const params = new URLSearchParams({limit:'10000'});
+    if (julyReference) params.set('as_of_month', CURRENT_OBSERVATION_MONTH);
+    return params.toString();
+  }, [julyReference]);
   const query = new URLSearchParams({network:search.get('network')||'',sea:search.get('sea')||'',source, from_month: from, to_month: to}).toString();
   const linkQuery = new URLSearchParams({network:search.get('network')||'',sea:search.get('sea')||'',source, from, to}).toString();
   const [stationFilter, setStationFilter] = useState('');
@@ -52,8 +60,6 @@ const Dashboard: React.FC = () => {
   const [metadataError, setMetadataError] = useState('');
   const [reportError, setReportError] = useState('');
   const [reportCount, setReportCount] = useState<number | null>(null);
-  const reportTypes: Record<string,string> = {weekly:'주간', monthly:'월간', anomaly:'이상', special:'특별', daily:'일일', quality:'품질', technical:'기술', publication:'간행물'};
-  const reportStates: Record<string,string> = {DRAFT:'초안', REVIEW:'검토 대기', APPROVED:'승인', PUBLISHED:'게시', REJECTED:'반려'};
   const update = (values: Record<string, string>) => setSearch({...Object.fromEntries(search), ...values});
 
   // DB Fetched Data
@@ -134,7 +140,7 @@ const Dashboard: React.FC = () => {
     }).catch(error => { if (!control.signal.aborted) setLoadError(`실측자료 조회 실패: ${error.message}`); })
       .finally(() => { if (!control.signal.aborted) setLoading(false); });
     return () => control.abort();
-  }, [query, metadataQuery.toString(), revision]);
+  }, [query, metadataQuery, revision, network, from, to]);
 
   useEffect(() => {
     const control = new AbortController();
@@ -241,7 +247,7 @@ const Dashboard: React.FC = () => {
           <details className="dashboard-map-basis"><summary>표 {displayedStations.length}개소 · 지도 {mappedCount}개소 · 분류·상태 근거</summary><div className="text-[10px] text-slate-600 mb-2 space-y-1">
             <p>범례 수: 선택 원천·기간·해역의 자료 보유 시설 · 운영 시설 수 아님</p>
             <p>{julyReference ? '7월 보고서 대조 참조 및 기존 DB 기준정보' : '기존 DB 기준정보 참조'} · 운영 상태 미확정</p>
-            <p><span className="inline-block w-2 h-2 rounded-full bg-slate-500 mr-1"/>회색: 운영 미확정 / QC 미승인 · 기호: 시설 유형</p>
+            <p>기호·색상: 시설 유형 · 운영상태와 QC 승인 여부는 별도 표시</p>
             {!!facilityCounts?.__UNREGISTERED__ && <button aria-pressed={network === '__UNREGISTERED__'} onClick={() => chooseFacility('__UNREGISTERED__')} className="underline text-blue-700">기준정보 미등록 {facilityCounts.__UNREGISTERED__}개소 포함</button>}
             {!!facilityCounts?.__UNASSIGNED__ && <p>분류 미지정·대응 미확정 {facilityCounts.__UNASSIGNED__}개소 · 전체에서 확인</p>}
             <p aria-live="polite">현재 표 {displayedStations.length}개소 · 지도 {mappedCount}개소 · 좌표 없는 시설도 표에 표시</p>
@@ -299,7 +305,7 @@ const Dashboard: React.FC = () => {
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 {displayedStations.map((row: any, i: number) => (
                   <tr key={i} className="hover:bg-slate-50 transition-colors">
-                    <td className="py-2.5 px-2"><button onClick={() => selectStation(row.station_id)} className="text-blue-700 hover:underline text-left">{row.name}</button><Link aria-label={`${row.name} 상세 보기`} className="block text-blue-700 hover:underline" to={`/profile/${encodeURIComponent(row.station_id)}?${linkQuery}`}><span className="block text-[10px] text-slate-500">{row.station_id} · 상세</span></Link></td>
+                    <td className="py-2.5 px-2"><button onClick={() => selectStation(row.station_id)} className="text-blue-700 hover:underline text-left"><FacilitySymbol type={row.facility_type} className="facility-inline-symbol"/>{row.name}</button><Link aria-label={`${row.name} 상세 보기`} className="block text-blue-700 hover:underline" to={`/profile/${encodeURIComponent(row.station_id)}?${linkQuery}`}><span className="block text-[10px] text-slate-500">{row.station_id} · 상세</span></Link></td>
                     <td className="py-2.5 px-2 font-bold">{row.val}</td>
                     <td className="py-2.5 px-2" title={stationMetrics.get(row.station_id)?.grid.reason}>{tableCompletion.data?.raw?gridPercent(stationMetrics.get(row.station_id)?.grid):tableCompletion.loading?'조회 중':tableCompletion.error?'조회 실패':tableCompletion.data?.state==='UNAVAILABLE_PERIOD'?'해당 기간 진단 미등록':'필요입력 없음'}</td>
                     <td className="py-2.5 px-2" title={collectionReason}>산정 근거 미확정</td>

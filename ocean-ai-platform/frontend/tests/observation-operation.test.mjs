@@ -1,9 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import ts from 'typescript';
-const {outputText}=ts.transpileModule(readFileSync(new URL('../src/data/observationWorkspace.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
-const {validOperationEvidence,operatingState,operationSummary,observedAvailability}=await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+import {resolve} from 'node:path';
+import {compile,frontend} from './qc-sample-workspace-runtime.mjs';
+const {validOperationEvidence,operatingState,operationSummary,observedAvailability}=await import(compile(resolve(frontend,'data/observationWorkspace.ts')));
 const end='2026-07-09 15:41:20';
 const evidence={basis:'OBSERVATION_DIAGNOSTIC',policy_version:'diagnostic-v1',policy_hash:'a'.repeat(64),window_start:'2026-07-08 15:41:20',window_end:end,state:'NORMAL',channels_evaluated:5,channels_total:5,observed_grid_availability_percent:98.7,collection_rate:null,inspection_missing:true,qc_interpretation_missing:true};
 

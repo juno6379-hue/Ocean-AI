@@ -1,9 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import ts from 'typescript';
-const {outputText}=ts.transpileModule(readFileSync(new URL('../src/data/observationWorkspace.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
-const {storedDataState,stationPage,observationTrend}=await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`);
+import {resolve} from 'node:path';
+import {compile,frontend} from './qc-sample-workspace-runtime.mjs';
+const {storedDataState,stationPage,observationTrend}=await import(compile(resolve(frontend,'data/observationWorkspace.ts')));
 test('stored data flags use actual missing/QC counts and never imply operational normality',()=>{
   assert.equal(storedDataState(null).key,'checking');
   assert.equal(storedDataState({held_rows:2,missing_value_rows:1}).key,'missing');

@@ -1,102 +1,91 @@
-import { API_BASE_URL, apiClient } from '../api/client';
-import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { FileText, CheckCircle, Clock, Sparkles, Search, Download, Eye, ArrowRight, RefreshCw } from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
+import type {FormEvent} from 'react';
+import {Link,useSearchParams} from 'react-router-dom';
+import {FileText,CheckCircle,Clock,Sparkles,Search,Download,BookOpen,Layers,RefreshCw,ArrowRight,Send,ShieldCheck} from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import {API_BASE_URL,apiClient} from '../api/client';
+import {OceanPageHeader,OceanStatCard,OceanPanel} from '../components/OceanWorkspace';
+import '../styles/operationsDocuments.css';
 
-const TYPES: Record<string, string> = {weekly:'주간 요약', monthly:'월간 품질', anomaly:'이상 분석', special:'특별 분석', daily:'일일 점검', quality:'품질 검증', technical:'기술문서', publication:'간행물'};
-const STATES: Record<string, string> = {DRAFT:'초안', REVIEW:'검토 대기', APPROVED:'승인 완료', PUBLISHED:'게시 완료', REJECTED:'반려'};
-const typeLabel = (value: string | null) => value ? TYPES[value.toLowerCase()] || value : '유형 미등록';
-const stateLabel = (value: string | null) => value ? STATES[value] || value : '상태 미확정';
-const dateLabel = (value: string | null) => value ? value.replace('T',' ').slice(0,16) : '미등록';
-const stateColor = (value: string) => ['APPROVED','PUBLISHED'].includes(value) ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : value === 'REJECTED' ? 'text-red-700 bg-red-50 border-red-200' : value === 'REVIEW' ? 'text-amber-800 bg-amber-50 border-amber-200' : 'text-slate-600 bg-slate-50 border-slate-200';
-type Report = {report_id:string; report_title:string|null; report_type:string|null; status:string; summary:string|null; created_at:string|null; updated_at:string|null; period_start:string|null; period_end:string|null; created_by:string|null; reviewed_by:string|null; approved_by:string|null};
+const TYPES:Record<string,string>={weekly:'주간 보고',monthly:'월간 보고',anomaly:'이상 분석',special:'특별 분석',daily:'일일 점검',quality:'품질 검증',technical:'기술문서',publication:'간행물'};
+const STATES:Record<string,string>={DRAFT:'초안',REVIEW:'검토 대기',APPROVED:'승인 완료',PUBLISHED:'게시 완료',REJECTED:'반려'};
+const typeLabel=(value:string|null)=>value?TYPES[value.toLowerCase()]||value:'유형 미등록';
+const stateLabel=(value:string|null)=>value?STATES[value]||value:'상태 미등록';
+const dateLabel=(value:string|null)=>value?value.replace('T',' ').slice(0,16):'등록 없음';
+const stateClass=(value:string)=>['APPROVED','PUBLISHED'].includes(value)?'ops-status ops-status-emerald':value==='REJECTED'?'ops-status ops-status-rose':value==='REVIEW'?'ops-status ops-status-amber':'ops-status';
+type Report={report_id:string;report_title:string|null;report_type:string|null;status:string;summary:string|null;created_at:string|null;updated_at:string|null;period_start:string|null;period_end:string|null;created_by:string|null;reviewed_by:string|null;approved_by:string|null};
+type IndexedDocument={document_id:string;document_title:string|null;document_type:string|null};
+type Chunk={chunk_id:string;chunk_text:string|null;page_no:number|null;section_name:string|null;document_date:string|null;document_title?:string|null;embedding_model?:string|null;embedding_version?:string|null};
+type Selection={kind:'REPORT'|'INDEXED';id:string};
+const saveText=(name:string,value:string,type='text/plain;charset=utf-8')=>{const url=URL.createObjectURL(new Blob([value],{type}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),0);};
 
-export default function Reports() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [reports,setReports] = useState<Report[]>([]);
-  const [loading,setLoading] = useState(true);
-  const [error,setError] = useState('');
-  const [revision,setRevision] = useState(0);
-  const [filterType,setFilterType] = useState('');
-  const [filterState,setFilterState] = useState('');
-  const [filterMonth,setFilterMonth] = useState('');
-  const [query,setQuery] = useState('');
-  const [comment,setComment] = useState('');
-  const [actionMessage,setActionMessage] = useState('');
-  const [acting,setActing] = useState(false);
-  const selectedId = searchParams.get('report');
-  const selected = reports.find(r => r.report_id === selectedId);
-  useEffect(() => {
-    const controller = new AbortController();
-    setLoading(true); setError(''); setReports([]);
-    apiClient.get(`${API_BASE_URL}/reports`, {signal:controller.signal}).then(res => {
-      if(!controller.signal.aborted) setReports(res.data.reports);
-    }).catch(() => {if(!controller.signal.aborted) setError('보고서 등록부 조회 실패 · 0건으로 판정하지 않습니다.');})
-      .finally(() => {if(!controller.signal.aborted) setLoading(false);});
-    return () => controller.abort();
-  },[revision]);
-  const filtered = reports.filter(r => (!filterType || r.report_type === filterType) && (!filterState || r.status === filterState) && (!filterMonth || r.created_at?.startsWith(filterMonth)) && `${r.report_title || ''} ${r.created_by || ''} ${r.report_id}`.toLowerCase().includes(query.toLowerCase()));
-  const select = (id:string) => {setSearchParams({...Object.fromEntries(searchParams),report:id});setComment('');setActionMessage('');};
-  const count = (predicate:(r:Report)=>boolean) => loading || error ? '—' : reports.filter(predicate).length;
-  const drafts = reports.filter(r => r.status === 'DRAFT');
-  const reviews = reports.filter(r => r.status === 'REVIEW');
-  const types = [...new Set(reports.map(r => r.report_type).filter((r):r is string => !!r))].sort();
-  const reset = () => {setFilterType('');setFilterState('');setFilterMonth('');setQuery('');};
-  const exportList = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(filtered,null,2)],{type:'application/json;charset=utf-8'}));
-    const link = document.createElement('a');link.href=url;link.download='report-registry.json';link.click();URL.revokeObjectURL(url);
-  };
-  const transition = async (action:'review'|'approve'|'reject') => {
-    if(!selected || acting) return;
-    if(action !== 'review' && !window.confirm(`${selected.report_title || selected.report_id}: ${action === 'approve' ? '승인' : '반려'} 기록을 남기시겠습니까?`)) return;
-    setActing(true);setActionMessage('');
-    try {
-      await apiClient.post(`${API_BASE_URL}/reports/${encodeURIComponent(selected.report_id)}/${action}`, action === 'review' ? undefined : {user_id:'',comment});
-      setActionMessage('처리 완료 · 등록부를 다시 조회합니다.');setRevision(r=>r+1);
-    } catch {setActionMessage('처리 실패 · 로그인한 검토 권한과 보고서 상태를 확인하세요.');}
-    finally {setActing(false);}
-  };
-  const card = 'bg-white border border-slate-200 rounded-xl shadow-sm';
-  const input = 'border border-slate-200 rounded-lg px-3 py-2 text-xs bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500';
-  return <div className="p-4 md:p-6 space-y-5 bg-slate-50 min-h-full">
-    <div className="flex flex-wrap justify-between items-end gap-3 border-b border-slate-200 pb-4">
-      <div><h2 className="text-2xl font-bold text-slate-900">보고서 & 문서</h2><p className="text-sm text-slate-500 mt-1">등록된 보고서를 확인하고 초안 → 검토 → 승인 상태를 구분합니다.</p></div>
-      <button onClick={()=>setRevision(r=>r+1)} className={`${input} flex items-center gap-2`}><RefreshCw size={14}/>새로고침</button>
-    </div>
-    <p className="text-xs text-slate-500">전체 보고서 등록부 · 공통 원천·관측기간 필터와 별도 · 원문 색인 문서 수와 다릅니다. 생성일과 보고 대상 기간을 구분합니다.</p>
-    {error && <p role="alert" className="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-700">{error}</p>}
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      {[{name:'등록 보고서',value:count(()=>true),icon:FileText,color:'text-blue-600 bg-blue-50'}, {name:'작성 초안',value:count(r=>r.status==='DRAFT'),icon:Sparkles,color:'text-slate-600 bg-slate-100'}, {name:'검토 대기',value:count(r=>r.status==='REVIEW'),icon:Clock,color:'text-amber-700 bg-amber-50'}, {name:'승인·게시',value:count(r=>['APPROVED','PUBLISHED'].includes(r.status)),icon:CheckCircle,color:'text-emerald-700 bg-emerald-50'}].map(c=><div key={c.name} className={`${card} p-4`}><div className="flex items-center gap-2 text-xs font-semibold text-slate-600"><span className={`p-2 rounded-lg ${c.color}`}><c.icon size={17}/></span>{c.name}</div><p className="text-2xl font-bold text-slate-900 mt-3">{c.value}<span className="text-xs font-normal text-slate-500 ml-2">건</span></p></div>)}
-    </div>
-    <div className={`${card} p-3 flex flex-wrap items-end gap-3`}>
-      <label className="text-[11px] text-slate-500">제목·작성자·문서 ID<div className="relative mt-1"><Search size={14} className="absolute left-3 top-3 text-slate-400"/><input aria-label="보고서 검색" value={query} onChange={e=>setQuery(e.target.value)} placeholder="등록된 보고서 검색" className={`${input} pl-9`}/></div></label>
-      <label className="text-[11px] text-slate-500">생성월<input aria-label="생성월" type="month" value={filterMonth} onChange={e=>setFilterMonth(e.target.value)} className={`${input} block mt-1`}/></label>
-      <label className="text-[11px] text-slate-500">유형<select value={filterType} onChange={e=>setFilterType(e.target.value)} className={`${input} block mt-1`}><option value="">전체 유형</option>{types.map(t=><option key={t} value={t}>{typeLabel(t)}</option>)}</select></label>
-      <label className="text-[11px] text-slate-500">검토 상태<select value={filterState} onChange={e=>setFilterState(e.target.value)} className={`${input} block mt-1`}><option value="">전체 상태</option>{Object.entries(STATES).map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
-      <button className={`${input} text-blue-700`} onClick={reset}>필터 해제</button><button disabled={loading || !!error || !filtered.length} onClick={exportList} className={`${input} ml-auto flex items-center gap-2 text-blue-700 disabled:opacity-40`}><Download size={14}/>조회 목록 JSON</button>
-    </div>
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
-      <section className={`${card} xl:col-span-2 p-4 flex flex-col h-[490px]`} aria-label="보고서 목록">
-        <div className="flex items-center justify-between mb-3"><h3 className="text-sm font-bold text-slate-800">문서 목록</h3><span aria-live="polite" className="text-xs text-slate-500">{loading ? '조회 중' : error ? '조회 실패' : `${filtered.length} / ${reports.length}건`}</span></div>
-        <div className="overflow-auto flex-1"><table className="w-full min-w-[650px] text-xs text-left"><thead className="sticky top-0 bg-slate-50 text-slate-500"><tr>{['문서명 / ID','유형','보고 대상 기간','상태','생성일'].map(h=><th key={h} className="p-2.5 font-medium">{h}</th>)}</tr></thead><tbody className="divide-y divide-slate-100">{filtered.map(r=><tr key={r.report_id} className={selectedId===r.report_id?'bg-blue-50':'hover:bg-slate-50'}><td className="p-2.5"><button onClick={()=>select(r.report_id)} className="text-left text-blue-700 font-medium focus-visible:ring-2 focus-visible:ring-blue-500 rounded">{r.report_title || '제목 미등록'}<span className="block text-[10px] text-slate-500 mt-1">{r.report_id}</span></button></td><td className="p-2.5 whitespace-nowrap">{typeLabel(r.report_type)}</td><td className="p-2.5 text-slate-500">{r.period_start?.slice(0,10) || '미등록'} ~ {r.period_end?.slice(0,10) || '미등록'}</td><td className="p-2.5"><span className={`text-[10px] whitespace-nowrap rounded border px-2 py-0.5 ${stateColor(r.status)}`}>{stateLabel(r.status)}</span></td><td className="p-2.5 text-slate-500 whitespace-nowrap">{dateLabel(r.created_at)}</td></tr>)}{!filtered.length && <tr><td colSpan={5} className="text-center p-12 text-slate-500">{loading?'보고서를 조회하고 있습니다…':error?'조회 실패 · 새로고침해 주세요.':reports.length?'선택 조건에 해당하는 보고서가 없습니다.':'등록된 AI 보고서가 없습니다. 승인된 근거를 연결한 보고서 생성은 아직 미구현입니다.'}</td></tr>}</tbody></table></div>
-        <p className="text-[10px] text-slate-500 border-t border-slate-100 pt-3 mt-2">날짜는 API 원문 기준 · 시간대 미확정. 관측소 연결·문서 버전 정보는 현재 등록부에 없습니다.</p>
-      </section>
-      <section className={`${card} p-4 flex flex-col h-[490px]`} aria-label="보고서 미리보기">
-        <div className="flex items-center gap-2 mb-3"><Eye size={16} className="text-blue-600"/><h3 className="text-sm font-bold text-slate-800">문서 미리보기</h3><span className="ml-auto text-[10px] text-slate-500">등록 요약</span></div>
-        <div className="overflow-auto flex-1 bg-slate-50 border border-slate-200 rounded-lg p-4 text-sm text-slate-700">
-          {selected ? <><h4 className="font-bold mb-3">{selected.report_title || selected.report_id}</h4>{selected.summary ? <ReactMarkdown remarkPlugins={[remarkGfm]}>{selected.summary}</ReactMarkdown> : <p className="text-xs text-slate-500">등록된 요약이 없습니다. 원문 파일 미리보기는 미연결입니다.</p>}</> : <p className="text-xs text-slate-500 text-center py-12">{selectedId && !loading && !error ? '해당 문서 ID가 등록부에 없습니다.' : '목록에서 보고서를 선택하세요.'}</p>}
-        </div>
-        {selected && <><dl className="grid grid-cols-2 gap-1 text-[10px] text-slate-500 my-3"><dt>문서 ID</dt><dd className="text-right break-all">{selected.report_id}</dd><dt>작성자 / 승인자</dt><dd className="text-right">{selected.created_by || '미등록'} / {selected.approved_by || '미등록'}</dd><dt>수정일</dt><dd className="text-right">{dateLabel(selected.updated_at)}</dd><dt>게시 상태</dt><dd className="text-right">{selected.status==='PUBLISHED'?'게시 완료':'게시 확인 없음'}</dd></dl>
-        {['DRAFT','REVIEW'].includes(selected.status) && <div className="border-t border-slate-100 pt-2 space-y-2">{selected.status==='REVIEW' && <input aria-label="검토 의견" placeholder="검토 의견" value={comment} onChange={e=>setComment(e.target.value)} className={`${input} w-full`}/>}<div className="flex gap-2">{selected.status==='DRAFT'?<button disabled={acting} onClick={()=>transition('review')} className={`${input} text-blue-700`}>검토 단계로 전환</button>:<><button disabled={acting} onClick={()=>transition('approve')} className={`${input} text-emerald-700`}>검토 후 승인</button><button disabled={acting} onClick={()=>transition('reject')} className={`${input} text-red-700`}>반려</button></>}</div><p className="text-[10px] text-slate-500">승인·반려는 로그인한 검토 권한 필요 · 승인은 게시와 별도</p></div>}</>}
-        {actionMessage && <p role="status" className="text-xs text-slate-600 mt-2">{actionMessage}</p>}
-      </section>
-    </div>
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-      {[{title:'보고서 초안 목록',rows:drafts,state:'DRAFT'}, {title:'검토 대기함',rows:reviews,state:'REVIEW'}].map(group=><section key={group.title} className={`${card} p-4 h-56 flex flex-col`}><div className="flex justify-between mb-3"><h3 className="text-sm font-bold text-slate-800">{group.title}</h3><button onClick={()=>{reset();setFilterState(group.state);}} className="text-xs text-blue-700">목록에서 보기</button></div><div className="space-y-2 overflow-auto flex-1">{group.rows.map(r=><button key={r.report_id} onClick={()=>select(r.report_id)} className="block text-left w-full text-xs p-2 rounded-lg hover:bg-blue-50 text-slate-700">{r.report_title || r.report_id}<span className="block text-[10px] text-slate-500 mt-1">생성 {dateLabel(r.created_at)}</span></button>)}{!group.rows.length && <p className="text-xs text-slate-500">{loading?'조회 중…':error?'조회 실패':'해당 상태의 보고서 없음'}</p>}</div></section>)}
-      <section className={`${card} p-4 h-56`}><h3 className="text-sm font-bold text-slate-800 mb-3">문서 유형별 분포</h3><div className="space-y-2 overflow-auto max-h-40">{types.map(t=><div key={t} className="flex justify-between text-xs text-slate-600"><span>{typeLabel(t)}</span><span className="tabular-nums">{reports.filter(r=>r.report_type===t).length}건</span></div>)}{!types.length && <p className="text-xs text-slate-500">{loading?'조회 중…':error?'조회 실패':'등록 유형 없음'}</p>}</div></section>
-      <section className={`${card} p-4 h-56`}><h3 className="text-sm font-bold text-slate-800 mb-3">보고서 작성 준비</h3><p className="text-xs leading-relaxed text-slate-500">일일·주간·월간·이상·특별 보고서의 근거 연결, 양식 및 AI 생성 흐름은 구현 전입니다. 원천자료와 문서 후보를 검토한 뒤 작성으로 연결할 예정입니다.</p><Link to={`/ai-insights?${new URLSearchParams(Object.fromEntries([...searchParams].filter(([k])=>k!=='report')))}`} className="inline-flex items-center gap-1 text-xs text-blue-700 mt-3">분석 근거 검토 <ArrowRight size={13}/></Link></section>
-    </div>
-  </div>;
+export default function Reports(){
+ const [params,setParams]=useSearchParams();
+ const query=params.get('q')||'';
+ const [reports,setReports]=useState<Report[]>([]),[documents,setDocuments]=useState<IndexedDocument[]>([]),[ingestion,setIngestion]=useState<any>(null);
+ const [loading,setLoading]=useState(true),[documentLoading,setDocumentLoading]=useState(true),[error,setError]=useState(''),[documentError,setDocumentError]=useState(''),[revision,setRevision]=useState(0);
+ const [mode,setMode]=useState<'ALL'|'REPORT'|'INDEXED'>('ALL'),[filterType,setFilterType]=useState(''),[filterState,setFilterState]=useState(''),[filterMonth,setFilterMonth]=useState('');
+ const [chunkPacket,setChunkPacket]=useState<{key:string;offset:number;rows:Chunk[];total:number}|null>(null),[chunkOffset,setChunkOffset]=useState(0),[chunkLoading,setChunkLoading]=useState(false),[chunkError,setChunkError]=useState('');
+ const [actor,setActor]=useState<any>(null),[actorMessage,setActorMessage]=useState(''),[comment,setComment]=useState(''),[acting,setActing]=useState(false),[actionMessage,setActionMessage]=useState('');
+ const [ragQuery,setRagQuery]=useState(''),[ragResult,setRagResult]=useState<any>(null),[ragBusy,setRagBusy]=useState(false),[ragError,setRagError]=useState('');
+ const ragController=useRef<AbortController|null>(null),actionLock=useRef(false);
+ const selectedKey=params.get('document')||params.get('report')||'';
+ const selectedKind=params.has('document')?'INDEXED':'REPORT';
+ const selectedReport=selectedKind==='REPORT'?reports.find(r=>r.report_id===selectedKey):undefined;
+ const selectedDocument=selectedKind==='INDEXED'?documents.find(d=>d.document_id===selectedKey):undefined;
+ const chunks=chunkPacket?.key===selectedKey&&chunkPacket.offset===chunkOffset?chunkPacket.rows:[];
+ const chunkTotal=chunkPacket?.key===selectedKey&&chunkPacket.offset===chunkOffset?chunkPacket.total:0;
+ const selectedTitle=selectedReport?.report_title||selectedDocument?.document_title||chunks[0]?.document_title||selectedKey;
+ const updateQuery=(value:string)=>setParams(current=>{const next=new URLSearchParams(current);if(value)next.set('q',value);else next.delete('q');return next;},{replace:true});
+ const select=({kind,id}:Selection)=>{if(actionLock.current)return;setParams(current=>{const next=new URLSearchParams(current);next.delete('report');next.delete('document');next.set(kind==='REPORT'?'report':'document',id);return next;});setChunkOffset(0);setComment('');setActionMessage('');};
+ useEffect(()=>{const c=new AbortController();setLoading(true);setDocumentLoading(true);setError('');setDocumentError('');setReports([]);setDocuments([]);setIngestion(null);
+  apiClient.get(`${API_BASE_URL}/reports`,{signal:c.signal}).then(r=>{if(!c.signal.aborted)setReports(r.data.reports||[]);}).catch(()=>{if(!c.signal.aborted)setError('보고서 등록부 조회 실패');}).finally(()=>{if(!c.signal.aborted)setLoading(false);});
+  apiClient.get(`${API_BASE_URL}/rag/documents?limit=1000`,{signal:c.signal}).then(r=>{if(!c.signal.aborted)setDocuments(r.data.documents||[]);}).catch(()=>{if(!c.signal.aborted)setDocumentError('색인 문서 목록 조회 실패');}).finally(()=>{if(!c.signal.aborted)setDocumentLoading(false);});
+  apiClient.get(`${API_BASE_URL}/rag/ingestion/status`,{signal:c.signal}).then(r=>{if(!c.signal.aborted)setIngestion(r.data);}).catch(()=>{});
+  return()=>c.abort();
+ },[revision]);
+ useEffect(()=>{const c=new AbortController();setChunkPacket(null);setChunkError('');if(selectedKind!=='INDEXED'||!selectedKey){setChunkLoading(false);return()=>c.abort();}setChunkLoading(true);
+  apiClient.get(`${API_BASE_URL}/rag/chunks/${encodeURIComponent(selectedKey)}?limit=100&offset=${chunkOffset}`,{signal:c.signal}).then(r=>{if(c.signal.aborted)return;if(r.data.document_id!==selectedKey)throw new Error('문서 식별자 불일치');setChunkPacket({key:selectedKey,offset:chunkOffset,rows:r.data.chunks||[],total:r.data.total??r.data.chunks?.length??0});}).catch(()=>{if(!c.signal.aborted)setChunkError('선택 문서의 색인 내용을 불러오지 못했습니다.');}).finally(()=>{if(!c.signal.aborted)setChunkLoading(false);});return()=>c.abort();
+ },[selectedKey,selectedKind,chunkOffset,revision]);
+ useEffect(()=>()=>ragController.current?.abort(),[]);
+ const matches=(text:string)=>text.toLowerCase().includes(query.toLowerCase());
+ const filteredReports=reports.filter(r=>(!filterType||r.report_type===filterType)&&(!filterState||r.status===filterState)&&(!filterMonth||r.created_at?.startsWith(filterMonth))&&matches(`${r.report_title||''} ${r.created_by||''} ${r.report_id}`));
+ const filteredDocuments=documents.filter(d=>(!filterType||d.document_type===filterType)&&matches(`${d.document_title||''} ${d.document_type||''} ${d.document_id}`));
+ const rows=[...(mode==='INDEXED'?[]:filteredReports.map(r=>({kind:'REPORT' as const,id:r.report_id,title:r.report_title,type:r.report_type,state:r.status,date:r.created_at}))),...(mode==='REPORT'?[]:filteredDocuments.map(d=>({kind:'INDEXED' as const,id:d.document_id,title:d.document_title,type:d.document_type,state:'INDEXED',date:null})))];
+ const categories=[...new Set([...reports.map(r=>r.report_type),...documents.map(d=>d.document_type)].filter((t):t is string=>!!t))].sort();
+ const reportCount=(predicate:(r:Report)=>boolean)=>loading||error?'—':reports.filter(predicate).length;
+ const reset=()=>{setFilterType('');setFilterState('');setFilterMonth('');updateQuery('');};
+ const checkActor=async()=>{try{const response=await apiClient.get(`${API_BASE_URL}/session`);setActor(response.data);setActorMessage(`${response.data.user_id} · ${response.data.role}`);}catch{setActor(null);setActorMessage('화면 아래 담당자 연결 후 권한을 다시 확인하세요.');}};
+ const reviewer=['reviewer','admin'].includes(actor?.role),operator=reviewer||actor?.role==='operator';
+ const transition=async(action:'review'|'approve'|'reject')=>{if(!selectedReport||actionLock.current||!(action==='review'?operator:reviewer))return;actionLock.current=true;setActing(true);setActionMessage('');try{await apiClient.post(`${API_BASE_URL}/reports/${encodeURIComponent(selectedReport.report_id)}/${action}`,action==='review'?undefined:{user_id:actor.user_id,comment});setActionMessage('처리 완료 · 변경된 등록 상태를 다시 조회합니다.');setRevision(v=>v+1);}catch{setActionMessage('처리 실패 · 담당자 권한과 최신 보고서 상태를 다시 확인하세요.');}finally{actionLock.current=false;setActing(false);}};
+ const searchEvidence=async(event:FormEvent)=>{event.preventDefault();if(!ragQuery.trim())return;ragController.current?.abort();const c=new AbortController();ragController.current=c;setRagBusy(true);setRagError('');setRagResult(null);try{const r=await apiClient.post(`${API_BASE_URL}/rag/hybrid-search`,{query:ragQuery.trim(),top_k:5},{signal:c.signal});if(!c.signal.aborted)setRagResult(r.data);}catch{if(!c.signal.aborted)setRagError('지식 검색에 실패했습니다. 검색 서비스 연결을 확인하고 다시 시도하세요.');}finally{if(!c.signal.aborted)setRagBusy(false);}};
+ const downloadPreview=()=>{if(selectedReport?.summary)saveText(`report-${selectedReport.report_id}.md`,`# ${selectedReport.report_title||selectedReport.report_id}\n\n${selectedReport.summary}`,'text/markdown;charset=utf-8');else if(chunks.length)saveText(`indexed-${selectedKey}-${chunkOffset+1}.txt`,chunks.map(c=>`[page:${c.page_no??'?'} / ${c.section_name||''} / ${c.chunk_id}]\n${c.chunk_text||''}`).join('\n\n'));};
+ const linkParams=new URLSearchParams(params);linkParams.delete('report');linkParams.delete('document');
+ return <div className="ops-page ops-documents">
+  <OceanPageHeader eyebrow="DOCUMENT & REPORT" title="보고서 & 문서" description="보고서와 색인 문서를 한곳에서 찾고, 원문 근거와 검토 상태를 확인하세요." assistant={{title:'문서 지능 검토 지원',text:'등록 요약과 색인 근거를 읽고 RAG 검색으로 관련 문서를 찾습니다. 검색 결과는 최종 승인과 별도입니다.',href:'#report-knowledge'}} actions={<button className="ops-primary-button" onClick={()=>setRevision(v=>v+1)}><RefreshCw size={14}/> 새로고침</button>}/>
+  <div className="ops-kpis ops-kpis-five">
+   <OceanStatCard label="등록 보고서" value={reportCount(()=>true)} unit="건" note="보고서 원장 전체" icon={<FileText size={23}/>} tone="blue"/>
+   <OceanStatCard label="작성 초안" value={reportCount(r=>r.status==='DRAFT')} unit="건" note="자동 생성 완료와 별도" icon={<Sparkles size={23}/>} tone="violet"/>
+   <OceanStatCard label="검토 대기" value={reportCount(r=>r.status==='REVIEW')} unit="건" note="실제 보고서 검토 상태" icon={<Clock size={23}/>} tone="amber"/>
+   <OceanStatCard label="색인 문서 목록" value={documentLoading||documentError?'—':documents.length} unit="건" note="현재 조회 최대 1,000개 · chunk와 별도" icon={<BookOpen size={23}/>} tone="blue"/>
+   <OceanStatCard label="승인·게시 보고서" value={reportCount(r=>['APPROVED','PUBLISHED'].includes(r.status))} unit="건" note="승인과 게시 상태 합계" icon={<CheckCircle size={23}/>} tone="emerald"/>
+  </div>
+  {(error||documentError)&&<p role="alert" className="ops-error">{[error,documentError].filter(Boolean).join(' · ')} · 실패를 0건으로 판정하지 않습니다.</p>}
+  <div className="ops-report-grid">
+   <div className="ops-report-left">
+    <OceanPanel title="문서 검색" icon={<Search size={20}/>}><div className="ops-inline-tabs">{[['ALL','전체'],['REPORT','보고서'],['INDEXED','색인 문서']].map(([value,label])=><button key={value} aria-pressed={mode===value} onClick={()=>{setMode(value as typeof mode);setFilterType('');setFilterState('');setFilterMonth('');}}>{label}</button>)}</div><label className="ops-search-box"><Search size={17}/><input aria-label="보고서·문서 검색" value={query} onChange={e=>updateQuery(e.target.value)} placeholder="문서명, 작성자, 키워드, ID"/></label><p className="ops-panel-note">목록 검색은 제목·작성자·ID 기준입니다. 문서 내용은 오른쪽 RAG 검색을 이용하세요.</p><div className="ops-suggestion-tags">{['관측 정확도','품질관리 기준','장비 점검','월간 보고'].map(tag=><button key={tag} onClick={()=>{setRagQuery(tag);document.getElementById('report-knowledge')?.scrollIntoView({behavior:'smooth',block:'nearest'});}}>#{tag}</button>)}</div></OceanPanel>
+    <OceanPanel title="문서 카테고리" icon={<Layers size={20}/>} action={<button onClick={()=>{reset();setMode('ALL');}}>전체 보기</button>}><div className="ops-category-list"><button aria-pressed={!filterType} onClick={()=>setFilterType('')}><FileText size={22}/><span><strong>전체 유형</strong><small>보고서와 조회된 색인 문서</small></span><b>{reports.length+documents.length}</b></button>{categories.map(type=><button key={type} aria-pressed={filterType===type} onClick={()=>setFilterType(type)}><BookOpen size={22}/><span><strong>{typeLabel(type)}</strong><small>현재 조회 목록 기준</small></span><b>{reports.filter(r=>r.report_type===type).length+documents.filter(d=>d.document_type===type).length}</b></button>)}</div></OceanPanel>
+   </div>
+   <div className="ops-report-center">
+    <OceanPanel title="보고서·색인 문서 목록" icon={<FileText size={20}/>} action={<span className="ops-panel-note">{rows.length}건 표시</span>}><div className="ops-report-filters"><label>생성월<input aria-label="보고서 생성월" type="month" value={filterMonth} disabled={mode==='INDEXED'} onChange={e=>{setMode('REPORT');setFilterMonth(e.target.value);}}/></label><label>검토 상태<select aria-label="보고서 검토 상태" disabled={mode==='INDEXED'} value={filterState} onChange={e=>{setMode('REPORT');setFilterState(e.target.value);}}><option value="">전체</option>{Object.entries(STATES).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><button onClick={reset}>필터 해제</button><button disabled={!rows.length} onClick={()=>saveText('document-registry.json',JSON.stringify(rows,null,2),'application/json;charset=utf-8')}><Download size={13}/> 목록 JSON</button></div><div className="ops-scroll ops-doc-list-scroll"><table className="ops-table"><thead><tr>{['문서 제목','구분·유형','생성일','상태'].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.kind+row.id} className={selectedKey===row.id&&selectedKind===row.kind?'selected':''}><td><button disabled={acting} onClick={()=>select(row)}>{row.title||row.id}</button><small>{row.id}</small></td><td>{row.kind==='INDEXED'?'색인':typeLabel(row.type)}<small>{row.kind==='INDEXED'?typeLabel(row.type):'보고서 원장'}</small></td><td>{dateLabel(row.date)}</td><td><span className={stateClass(row.state)}>{row.kind==='INDEXED'?'내용 조회':stateLabel(row.state)}</span></td></tr>)}{!rows.length&&<tr><td colSpan={4} className="ops-empty">{loading||documentLoading?'등록부 조회 중…':error&&documentError?'조회 실패':query||filterType||filterMonth||filterState?'선택 조건에 맞는 문서가 없습니다.':'등록된 문서가 없습니다.'}</td></tr>}</tbody></table></div></OceanPanel>
+    <OceanPanel title="문서 미리보기" icon={<BookOpen size={20}/>} action={<button disabled={!selectedReport?.summary&&!chunks.length} onClick={downloadPreview}><Download size={13}/> {selectedDocument?'표시 색인 텍스트':'등록 요약'} 저장</button>}><div className="ops-document-preview">{selectedReport?<><span className={stateClass(selectedReport.status)}>{stateLabel(selectedReport.status)}</span><h3>{selectedTitle}</h3>{selectedReport.summary?<ReactMarkdown remarkPlugins={[remarkGfm]}>{selectedReport.summary}</ReactMarkdown>:<p className="ops-empty">등록된 요약이 없습니다. 원문 파일 다운로드는 연결되지 않았습니다.</p>}</>:selectedKind==='INDEXED'&&selectedKey?<><span className="ops-status">색인 텍스트 · 원문 파일과 별도</span><h3>{selectedTitle}</h3>{chunkLoading?<p role="status" className="ops-empty">색인 내용을 불러오는 중…</p>:chunkError?<p role="alert" className="ops-error">{chunkError}</p>:chunks.length?chunks.map(chunk=><article key={chunk.chunk_id}><h4>{chunk.section_name||'색인 구간'} · p.{chunk.page_no??'미등록'}</h4><p>{chunk.chunk_text}</p><small>{chunk.chunk_id}</small></article>):<p className="ops-empty">저장된 색인 텍스트가 없습니다.</p>}{chunkTotal>100&&<nav className="ops-pagination"><button disabled={chunkOffset===0||chunkLoading} onClick={()=>setChunkOffset(v=>Math.max(0,v-100))}>이전</button><span>{chunkOffset+1}–{Math.min(chunkOffset+100,chunkTotal)} / {chunkTotal} chunks</span><button disabled={chunkOffset+100>=chunkTotal||chunkLoading} onClick={()=>setChunkOffset(v=>v+100)}>다음</button></nav>}</>:<div className="ops-document-placeholder"><FileText size={45}/><strong>목록에서 문서를 선택하세요</strong><p>보고서 요약 또는 실제 색인 텍스트를 표시합니다.</p></div>}</div></OceanPanel>
+   </div>
+   <div className="ops-report-right">
+    <OceanPanel title="문서 정보 및 검토" icon={<ShieldCheck size={20}/>}><dl className="ops-document-metadata"><dt>문서명</dt><dd>{selectedTitle||'선택 전'}</dd><dt>문서 유형</dt><dd>{typeLabel(selectedReport?.report_type||selectedDocument?.document_type||null)}</dd><dt>작성자</dt><dd>{selectedReport?.created_by||'등록 없음'}</dd><dt>생성일</dt><dd>{dateLabel(selectedReport?.created_at||null)}</dd><dt>수정일</dt><dd>{dateLabel(selectedReport?.updated_at||null)}</dd><dt>버전</dt><dd>{selectedKind==='INDEXED'?chunks[0]?.embedding_version||'등록 없음':'보고서 버전 원장 미연결'}</dd><dt>보고 대상 기간</dt><dd>{selectedReport?`${selectedReport.period_start?.slice(0,10)||'미등록'} ~ ${selectedReport.period_end?.slice(0,10)||'미등록'}`:'등록 없음'}</dd><dt>승인자</dt><dd>{selectedReport?.approved_by||'승인 기록 없음'}</dd></dl>{selectedReport&&['DRAFT','REVIEW'].includes(selectedReport.status)&&<div className="ops-review-actions"><button className="ops-secondary-button" onClick={checkActor}>검토 권한 확인</button><p className="ops-panel-note">{actorMessage||'담당자 연결과 권한 확인 후 처리할 수 있습니다.'}</p>{selectedReport.status==='REVIEW'&&<label>검토 의견<textarea aria-label="검토 의견" value={comment} onChange={e=>setComment(e.target.value)}/></label>}<div>{selectedReport.status==='DRAFT'?<button disabled={acting||!operator} onClick={()=>transition('review')}>검토 단계로 전환</button>:<><button disabled={acting||!reviewer} onClick={()=>transition('approve')}>검토 후 승인</button><button disabled={acting||!reviewer} onClick={()=>transition('reject')}>반려</button></>}</div><p className="ops-panel-note">승인은 게시와 별도입니다. 실제 인증 계정으로 기록합니다.</p></div>}{actionMessage&&<p role="status" className="ops-panel-note">{actionMessage}</p>}</OceanPanel>
+    <OceanPanel title="지식 검색 AI 어시스턴트" icon={<Sparkles size={20}/>} action={<span className="ops-status">RAG 기반</span>}><div id="report-knowledge"><form className="ops-rag-form" onSubmit={searchEvidence}><input aria-label="RAG 문서 내용 검색" placeholder="관련 근거를 자연어로 검색하세요" value={ragQuery} onChange={e=>setRagQuery(e.target.value)} maxLength={4000}/><button type="submit" disabled={ragBusy||!ragQuery.trim()} aria-label="RAG 검색 실행"><Send size={17}/></button></form>{ragBusy&&<p role="status" className="ops-panel-note">문서 근거를 검색하고 있습니다…</p>}{ragError&&<p role="alert" className="ops-error">{ragError}</p>}{ragResult&&<><p className="ops-panel-note">검색: {ragResult.query} · {ragResult.results?.length||0}개 근거 · Vector {ragResult.vector_status}</p><ol className="ops-rag-results">{(ragResult.results||[]).map((row:any)=><li key={row.chunk_id}><button onClick={()=>select({kind:'INDEXED',id:row.document_id})}><strong>{row.document_name||row.document_id}</strong><small>{row.retrieval_method} · p.{row.page??'미등록'} · {row.section||'구간 미등록'}</small></button><p>{row.chunk}</p></li>)}</ol>{!ragResult.results?.length&&<p className="ops-empty">관련 문서 근거가 없습니다. 표현을 바꿔 다시 검색하세요.</p>}</>}<p className="ops-panel-note">검색 점수는 답변 신뢰도·최종 판단이 아닙니다. 문서를 선택해 원문 근거를 확인하세요.</p></div></OceanPanel>
+   </div>
+  </div>
+  <details className="ops-scope-details"><summary>자료 범위·문서 수·다운로드 안내</summary><p>보고서 등록부, 색인 문서 목록, 원문 수집 원장은 서로 다른 범위입니다. 공통 관측기간과 별도로 조회합니다.</p><p>색인 목록은 최대 1,000개를 조회합니다. 수집 원장 고유 성공 문서 {ingestion?.unique_successful_documents??'조회 근거 없음'}개 · 색인 chunk {ingestion?.indexed_chunks??'조회 근거 없음'}개.</p><p>보고서 다운로드는 등록 요약 Markdown, 색인 다운로드는 현재 페이지의 저장 텍스트입니다. 원본 PDF/Word 파일을 다운로드한 것으로 표시하지 않습니다.</p><Link to={`/ai-insights?${linkParams}`}>분석 근거 검토 <ArrowRight size={13}/></Link></details>
+ </div>;
 }

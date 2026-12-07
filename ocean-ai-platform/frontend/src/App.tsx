@@ -16,6 +16,7 @@ import Forecasting from './pages/Forecasting';
 import Alerts from './pages/Alerts';
 import System from './pages/System';
 import ServiceMonitoring from './pages/ServiceMonitoring';
+import OperationsSupport from './pages/OperationsSupport';
 
 /**
  * React Router�??�용???�체 ?�우???�정 ?�일?�니??
@@ -59,6 +60,7 @@ const App: React.FC = () => {
         {/* ?�림 �??�스???�면 */}
         <Route path="alerts" element={<Alerts />} />
         <Route path="system" element={<System />} />
+        <Route path="operations-support" element={<OperationsSupport />} />
         
         {/* ?�못??경로???�?�보?�로 리다?�렉??*/}
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -4,13 +4,15 @@ import TrainingWorkbench from '../components/TrainingWorkbench';
 import ExperimentalDeploymentPanel from '../components/ExperimentalDeploymentPanel';
 import { observationContext, observationPeriod } from '../data/observationPeriod';
 import React, { useState, useEffect, useRef } from 'react';
-import { useLocation, Link } from 'react-router-dom';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
+import {OceanPageHeader,OceanStatCard,OceanPanel} from '../components/OceanWorkspace';
+import '../styles/mlopsLakeSupport.css';
 import { apiClient as axios } from '../api/client';
 import { 
   Box, CheckCircle, Clock, RefreshCw, Activity,
   Search, ChevronRight,
   Filter, Download, Plus, DownloadCloud, Play, FileText,
-  Info
+  Info, Database, ShieldCheck, Cloud, HeartPulse, TestTube2
 } from 'lucide-react';
 import { 
   PieChart, Pie, Cell, ResponsiveContainer, ComposedChart, Line, XAxis, YAxis, Tooltip as RechartsTooltip, CartesianGrid
@@ -22,7 +24,8 @@ const MLOps: React.FC = () => {
   const context=observationContext(scope);
   const period=observationPeriod(scope);
   const contextQuery=context.size?`?${context}`:'';
-  const [query,setQuery]=useState(''),[targetFilter,setTargetFilter]=useState(''),[statusFilter,setStatusFilter]=useState('');
+  const navigate=useNavigate();
+  const [query,setQuery]=useState(scope.get('q')||''),[typeFilter,setTypeFilter]=useState(''),[targetFilter,setTargetFilter]=useState(''),[statusFilter,setStatusFilter]=useState('');
   const [loading,setLoading]=useState(true),busy=useRef(false);
   const [counts,setCounts]=useState<Record<string,number>|null>(null);
   const [modelList, setModelList] = useState<any[]>([]);
@@ -64,6 +67,8 @@ const MLOps: React.FC = () => {
       const mappedModels = sumRes.data.models.map((m: any) => ({
         id: m.model_id,
         name: m.name,
+        rawModelType:m.model_type,
+        modelType:typeof m.model_type==='string'&&m.model_type.trim()&&!['UNKNOWN','UNREGISTERED','NONE','NULL'].includes(m.model_type.trim().toUpperCase())?m.model_type.trim():'__UNREGISTERED__',
         version: m.version,
         target: m.target,
         registryStatus:m.status,
@@ -97,7 +102,7 @@ const MLOps: React.FC = () => {
         color: colors[i % colors.length]
       })));
       
-    } catch (e) {
+    } catch {
       if(signal.aborted)return;
       setCounts(null);
       setReadiness(null);
@@ -113,10 +118,12 @@ const MLOps: React.FC = () => {
     return () => {abort.abort();busy.current=false;clearInterval(interval);};
   }, []);
 
-  const handleRetrain = () => document.getElementById('training-input-review')?.scrollIntoView({behavior:'smooth',block:'start'});
+  useEffect(()=>{setQuery(new URLSearchParams(search).get('q')||'');},[search]);
+  const updateQuery=(value:string)=>{setQuery(value);const next=new URLSearchParams(search);if(value)next.set('q',value);else next.delete('q');navigate({search:next.toString()},{replace:true});};
+  const handleRetrain=()=>{const panel=document.getElementById('mlops-execution') as HTMLDetailsElement|null;if(panel)panel.open=true;document.getElementById('training-input-review')?.scrollIntoView({behavior:'smooth',block:'start'});};
 
   const mlopsAlerts: any[] = [];
-  const filteredModels=modelList.filter(row=>(!targetFilter||row.target===targetFilter)&&(!statusFilter||row.registryStatus===statusFilter)&&`${row.name} ${row.target} ${row.version}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const filteredModels=modelList.filter(row=>(!typeFilter||row.modelType===typeFilter)&&(!targetFilter||row.target===targetFilter)&&(!statusFilter||row.registryStatus===statusFilter)&&`${row.name} ${row.target} ${row.version} ${row.modelType==='__UNREGISTERED__'?'미등록':row.modelType}`.toLowerCase().includes(query.trim().toLowerCase()));
   const unknown=loadError?'조회 실패':loading?'조회 중':'미확인';
   const execution=readiness?.execution;
   const workerLabels:Record<string,string>={RUNNING:'실행 프로세스 확인',NOT_CONFIGURED:'학습 사용 미설정',STALE_OR_CHANGED:'프로세스·코드 또는 하트비트 재확인 필요',EVIDENCE_INVALID:'프로세스 검증 근거 오류'};
@@ -125,91 +132,25 @@ const MLOps: React.FC = () => {
   const exportRegistry=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({scope:'GLOBAL_REGISTRY',checked_at:checkedAt,models:filteredModels,readiness,adapter_coverage:adapterCoverage},null,2)],{type:'application/json'}));const anchor=document.createElement('a');anchor.href=url;anchor.download='model-registry-review.json';anchor.click();URL.revokeObjectURL(url);};
 
   return (
-    <div className="p-4 md:p-6 space-y-4 bg-[#F8FAFC] min-h-full font-sans overflow-x-hidden">
+    <div className="ocean-page mlops-reference-page">
       {loadError && <p role="alert" className="text-red-700 text-sm">{loadError}</p>}
-      <ExperimentalDeploymentPanel/>
-      <TrainingWorkbench workerConfigured={readiness?.execution?.worker_configured===true} models={modelList}/>
-      {/* Top Header */}
-      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 border-b border-slate-200 pb-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-2xl font-bold text-slate-900">모델 관리 (MLOps)</h2>
-            <span className="text-sm text-slate-500 font-medium ml-2">AI 모델의 학습, 검증, 배포, 성능 모니터링, 재학습 이력을 통합 관리합니다.</span>
-          </div>
-        </div>
-        
-        <div className="flex flex-wrap items-center gap-4 text-sm">
-          <span role="status" className="text-slate-500 font-medium">{loading?(checkedAt?`갱신 중 · 직전 확인 ${checkedAt}`:'조회 중'):loadError?'조회 실패':checkedAt?`조회 확인 ${checkedAt}`:'미조회'}</span>
-          <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input 
-              type="text"
-              aria-label="모델명·항목·버전 검색" value={query} onChange={event=>setQuery(event.target.value)}
-              placeholder="모델명, 대상 항목, 버전 검색" 
-              className="pl-9 pr-4 py-2 border border-slate-200 rounded-md bg-white text-sm w-48 lg:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm"
-            />
-          </div>
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">등록부 조회 · 승인 권한 별도</span>
-        </div>
-      </div>
-
+      <OceanPageHeader eyebrow="OCEAN AI PLATFORM" title="모델 관리 (MLOps)" description="데이터셋부터 학습·평가·승인·배포까지 모델의 생애주기를 연결합니다."
+        assistant={{title:'안정적이고 신뢰할 수 있는 AI 운영',text:'모델 등록 기록과 실제 실행 검증을 나눠 확인하고, 다음에 필요한 근거로 이동합니다.',href:'/data-lake'+contextQuery}}
+        actions={<><label className="mlops-header-search">모델 검색<Search size={13}/><input aria-label="모델명·항목·버전 검색" value={query} onChange={event=>updateQuery(event.target.value)} placeholder="모델명, 항목, 버전 검색"/></label><button type="button" onClick={handleRetrain}><Plus size={13}/> 학습·등록 검토</button><span role="status" className="support-note">{loading?'조회 중':loadError?'조회 실패':checkedAt||'미조회'}</span></>}/>
       <p className="text-xs leading-relaxed text-slate-500">관측 조회 문맥: {period.source} · {period.from} ~ {period.to} · 관측망 {scope.get('network')||'전체'} · 해역 {scope.get('sea')||'전체'}. 아래 모델·평가·승인 건수는 이 필터와 별도의 전체 등록부입니다.</p>
-      <section aria-label="운영 준비 검증" className="bg-white border border-slate-200 rounded-xl p-4 text-sm text-slate-700">
-        <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-slate-800">운영 준비 검증</h3><span className={`rounded-full px-2.5 py-1 text-xs font-medium ${loadError?'bg-red-50 text-red-700':readiness?.operational_model_count>0?'bg-emerald-50 text-emerald-800':readiness?'bg-amber-50 text-amber-800':'bg-slate-100 text-slate-600'}`}>{readiness?deploymentLabel:unknown}</span></div>
-        {readiness && <>
-          <p className="mt-1">등록 모델 {readiness.counts.models}개 · 데이터셋 {readiness.counts.datasets}개 · 승인 상태 데이터셋 {readiness.counts.approved_datasets}개 · 실제 운영 검증 모델 {readiness.operational_model_count}개</p>
-          {execution?<>
-            <p className="mt-1">학습·검증 실행 코드: {execution.code_implemented===true?'구현됨':'미확인'} · 학습 프로세스: {workerLabels[execution.worker_status]??'미확인'}{execution.worker_running===true&&typeof execution.worker_pid==='number'?` (PID ${execution.worker_pid})`:''} · 학습 사용 설정: {execution.worker_configured===true?'설정됨':execution.worker_configured===false?'미설정':'미확인'}</p>
-            <p className="mt-1">승인된 실제 학습 입력: {execution.approved_input_ready===true?'검증 통과':execution.approved_input_ready===false?'승인·입력 검증 필요':'미확인'} · 로컬 서빙 사용 설정: {execution.serving_configured===true?'설정됨':execution.serving_configured===false?'미설정':'미확인'} · 실제 로컬 서빙 검증 모델: {typeof execution.live_local_model_count==='number'?`${execution.live_local_model_count}개`:'미확인'}</p>
-            <p className="mt-1">품질·지연·비용 합격 기준: {readiness.acceptance_criteria_status==='VERIFIED_PER_CANDIDATE'?'후보별 승인 검증 통과':'정의·승인 근거 확인 필요'}. 프로세스 실행과 코드 구현은 원천 승인·업무별 운영 모델 선정을 대신하지 않습니다.</p>
-          </>:<p className="mt-1">현재 응답에 실행 환경 검증이 없습니다. 학습 프로세스의 실행 여부를 추정하지 않습니다.</p>}
-          <details className="mt-2"><summary className="cursor-pointer text-xs font-medium text-blue-700">누락 근거와 모델별 검증 내역</summary><ul className="mt-2 list-disc pl-5">{readiness.blockers.map((item:any)=><li key={item.code}>{item.message}</li>)}</ul>
-          {readiness.models.map((item:any)=><details key={item.model_version} className="mt-2">
-            <summary className="cursor-pointer font-medium">{item.model_version} · 배포 보류 근거 {item.blockers.length}건</summary>
-            <ul className="mt-1 list-disc pl-5">{item.blockers.map((block:any)=><li key={block.code}>{block.message}</li>)}</ul>
-          </details>)}
-          </details><p className="mt-2 text-xs">승인 기록·평가 지표·파일 존재만으로 실제 학습, 배포 또는 운영을 확정하지 않습니다.</p>
-        </>}
-        {!readiness&&!loading&&!loadError&&<p className="mt-2 text-xs">현재 응답에 운영 준비 검증이 없습니다. 운영 모델 수를 0으로 추정하지 않습니다.</p>}
-        {adapterCoverage&&<div className="mt-3 border-t border-slate-100 pt-2">
-          <p>업무별 코드 범위: {adapterCoverage.task_keys}개 업무 키 · {adapterCoverage.code_implementations}개 자료 표현 처리 구현. 각 업무는 아래에 명시한 제한 범위의 기준·후보 알고리즘을 사용합니다.</p>
-          <p className="mt-1 text-xs text-slate-500">실제 승인 원천에서의 비교 완료·운영 선정 여부는 별도 검증합니다. 코드 범위 개수만으로 가이드 전체 항목·전체 HF 유동장·전체 궤적의 운영 완료를 판단하지 않습니다.</p>
-          <details className="mt-2"><summary className="cursor-pointer text-xs font-medium text-blue-700">업무별 표현·현재 학습 상태와 구현 제한</summary>
-            <div className="overflow-auto"><table className="mt-2 w-full text-xs"><thead><tr><th className="text-left p-1">영역·항목</th><th className="text-left p-1">업무·표현</th><th className="text-left p-1">이 코드 범위에 연결된 근거</th></tr></thead><tbody>{adapterCoverage.rows.map((row:any)=><tr key={`${row.domain}/${row.item_id}/${row.task}`} className="border-t border-slate-100"><td className="p-1">{row.domain} · {row.item_id}</td><td className="p-1">{row.task} · {row.quantity_kind}<br/><span className="text-slate-500">{row.supported_scope}</span></td><td className="p-1">{row.training_status==='NOT_EXECUTED_ON_APPROVED_SOURCE'?'승인 원천 학습 근거 미연결':row.training_status}<br/>{row.operating_model_selected===true?'운영 모델 선정 근거 연결됨':'운영 모델 선정 근거 미연결'}</td></tr>)}</tbody></table></div>
-          </details>
-        </div>}
-        {adapterError&&<p role="alert" className="mt-2 text-xs text-red-700">{adapterError}</p>}
-        {!adapterCoverage&&!adapterError&&<p className="mt-2 text-xs text-slate-500">업무별 코드 범위: {loading?'조회 중':'미확인'}</p>}
-      </section>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-        {[
-          { title: '전체 모델 수', val: totalModels?.toString() ?? '—', unit: '개', icon: Box, color: 'text-blue-500', bg: 'bg-blue-50', diff: totalModels==null?unknown:'전체 등록부 기준', diffColor: 'text-slate-500' },
-          { title: '운영 검증 모델', val: readiness?.operational_model_count==null?'—':String(readiness.operational_model_count), unit: '개', icon: Activity, color: 'text-slate-600', bg: 'bg-slate-100', diff: readiness?'실행 근거 기준':unknown, diffColor: 'text-slate-500' },
-          { title: '검증 상태 모델', val: counts?.VALIDATING==null?'—':String(counts.VALIDATING), unit: '개', icon: Clock, color: 'text-amber-500', bg: 'bg-amber-50', diff: '등록 상태 기준', diffColor: 'text-slate-500' },
-          { title: '재학습 필요 모델', val: counts?.RETRAIN_REQUIRED==null?'—':String(counts.RETRAIN_REQUIRED), unit: '개', icon: RefreshCw, color: 'text-amber-600', bg: 'bg-amber-50', diff: '등록 상태 기준', diffColor: 'text-slate-500' },
-          { title: '최근 배포 성공률', val: '필요입력 없음', unit: '', icon: CheckCircle, color: 'text-slate-500', bg: 'bg-slate-100', diff: '기간·시도 ID·실제 완료/실패 receipt 원장 필요', diffColor: 'text-slate-500' },
-          { title: '동일 평가범위 F1 평균', val: totalModels===0?'평가대상 없음':'필요입력 없음', unit: '', icon: Search, color: 'text-slate-600', bg: 'bg-slate-100', diff: '같은 과업·라벨·고정 split·평가 모집단 필요', diffColor: 'text-slate-500' },
-        ].map((card, i) => (
-          <div key={i} className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between">
-            <div className="flex items-center gap-3 mb-2">
-              <div className={`p-2 rounded-full ${card.bg}`}><card.icon className={`w-5 h-5 ${card.color}`} /></div>
-              <span className="text-sm font-bold text-slate-700">{card.title}</span>
-            </div>
-            <div className="mt-2">
-              <p className="text-2xl font-black text-slate-800 text-center">{card.val} <span className="text-sm font-normal text-slate-500">{card.unit}</span></p>
-              <div className="flex justify-between items-center mt-3 pt-2 border-t border-slate-100 text-[10px]">
-                <span className="text-slate-400">집계 기준</span>
-                <span className={`font-bold ${card.diffColor}`}>{card.diff}</span>
-              </div>
-            </div>
-          </div>
-        ))}
+
+      <div className="ocean-kpi-grid mlops-kpis">
+        <OceanStatCard label="운영 검증 모델" value={readiness?.operational_model_count??null} unit="개" icon={<Activity/>} note="실제 실행·serving 검증 기준"/>
+        <OceanStatCard label="등록 모델 버전" value={totalModels} unit="개" icon={<Box/>} note="전체 모델 등록부"/>
+        <OceanStatCard label="학습 실행 이력" value={totalModels===null?null:retrainHistory.length} unit="건" icon={<RefreshCw/>} tone="emerald" note="등록된 실행 기록 · 평가 승인 별도"/>
+        <OceanStatCard label="성능 수용 기준" value={readiness?readiness.acceptance_criteria_status==='VERIFIED_PER_CANDIDATE'?'검증됨':'확인 필요':'—'} icon={<CheckCircle/>} tone="cyan" note="후보별 동일 평가 범위 확인"/>
+        <OceanStatCard label="재학습 필요" value={counts?.RETRAIN_REQUIRED??null} unit="개" icon={<Clock/>} tone="rose" note="등록 상태 기준"/>
+        <OceanStatCard label="배포 승인 대기" value={checkedAt?pendingApprovals.length:null} unit="건" icon={<FileText/>} tone="violet" note="현재 모델 배포 검토 대상"/>
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between bg-white p-3 rounded-lg border border-slate-200 shadow-sm text-xs font-medium text-slate-600 gap-3">
+      <div className="mlops-filter-bar flex flex-wrap items-center justify-between bg-white p-3 rounded-lg border border-slate-200 shadow-sm text-xs font-medium text-slate-600 gap-3">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
             <span>집계 범위</span>
@@ -217,7 +158,7 @@ const MLOps: React.FC = () => {
           </div>
           <div className="flex items-center gap-2">
             <span>모델 유형</span>
-            <span className="text-slate-400">분류 필터 미연결</span>
+            <select aria-label="모델 유형" value={typeFilter} onChange={event=>setTypeFilter(event.target.value)} className="border border-slate-200 px-3 py-1.5 rounded focus-visible:ring-2 focus-visible:ring-blue-500"><option value="">전체</option>{[...new Set(modelList.map(row=>row.modelType))].sort().map(modelType=><option key={modelType} value={modelType}>{modelType==='__UNREGISTERED__'?'미등록':modelType}</option>)}</select>
           </div>
           <div className="flex items-center gap-2">
             <span>대상 관측항목</span>
@@ -233,7 +174,7 @@ const MLOps: React.FC = () => {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={()=>{setQuery('');setTargetFilter('');setStatusFilter('');}} className="flex items-center gap-1.5 text-slate-500 hover:text-slate-800 px-2 py-1.5 mr-2"><Filter className="w-3.5 h-3.5"/> 표 필터 초기화</button>
+          <button onClick={()=>{updateQuery('');setTypeFilter('');setTargetFilter('');setStatusFilter('');}} className="flex items-center gap-1.5 text-slate-500 hover:text-slate-800 px-2 py-1.5 mr-2"><Filter className="w-3.5 h-3.5"/> 표 필터 초기화</button>
           <button onClick={handleRetrain} title="고정 승인 입력 선택·검증으로 이동" className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 text-blue-700 rounded font-bold">
             <Plus className="w-3.5 h-3.5"/> 학습 입력 검토 필요
           </button>
@@ -244,9 +185,20 @@ const MLOps: React.FC = () => {
       </div>
 
       {/* Row 1: 모델 운영 현황, 상태 분포, 원인 분석 */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="mlops-lifecycle-registry">
+        <OceanPanel title="모델 생애주기 (ML Lifecycle)" icon={<Box/>} className="mlops-lifecycle" description="각 단계는 실제 데이터와 검토·실행 기능으로 연결됩니다.">
+          <div className="mlops-lifecycle-steps">
+            <Link to={'/data-lake'+contextQuery}><i><Database size={23}/></i><strong>Dataset</strong><span>데이터셋·원천</span><small>입력과 계보 확인</small><ChevronRight className="mlops-stage-arrow" size={18}/></Link>
+            <button type="button" onClick={handleRetrain}><i><RefreshCw size={23}/></i><strong>Train</strong><span>학습 실행 검토</span><small>승인된 고정 입력</small><ChevronRight className="mlops-stage-arrow" size={18}/></button>
+            <button type="button" onClick={()=>{const panel=document.getElementById('mlops-readiness') as HTMLDetailsElement|null;if(panel){panel.open=true;panel.scrollIntoView({behavior:'smooth',block:'start'});}}}><i><TestTube2 size={23}/></i><strong>Validate</strong><span>동일 범위 평가</span><small>근거와 수용 기준</small><ChevronRight className="mlops-stage-arrow" size={18}/></button>
+            <Link to={'/alerts'+contextQuery}><i><ShieldCheck size={23}/></i><strong>Approve</strong><span>담당자 검토</span><small>실제 reviewer 승인</small><ChevronRight className="mlops-stage-arrow" size={18}/></Link>
+            <button type="button" onClick={handleRetrain}><i><Cloud size={23}/></i><strong>Deploy</strong><span>배포·시험 실행</span><small>승인과 serving 검증</small><ChevronRight className="mlops-stage-arrow" size={18}/></button>
+            <Link to={'/service-monitoring'+contextQuery}><i><HeartPulse size={23}/></i><strong>Monitor</strong><span>상태 모니터링</span><small>실제 연결·요청 기록</small></Link>
+          </div>
+          <p className="mlops-lifecycle-note">{readiness?deploymentLabel:unknown} · 등록 모델과 실제 운영 모델은 별도입니다. 승인·고정 입력·배포 근거가 없는 단계는 실행 기능에서도 차단합니다.</p>
+        </OceanPanel>
         {/* Left: 모델 운영 현황 테이블 */}
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-xl shadow-sm p-4 h-[350px] flex flex-col">
+        <div className="mlops-registry-panel lg:col-span-2 bg-white border border-slate-200 rounded-xl shadow-sm p-4 h-[350px] flex flex-col">
           <div className="flex justify-between items-center mb-3">
             <h3 className="text-base font-bold text-slate-800">모델 등록·운영 검증 현황</h3>
           </div>
@@ -271,7 +223,7 @@ const MLOps: React.FC = () => {
                 {totalModels!=null&&totalModels>0&&!filteredModels.length&&<tr><td colSpan={9} className="py-8 text-slate-500">현재 표 필터에 맞는 모델이 없습니다.</td></tr>}
                 {filteredModels.map((row, i) => (
                   <tr key={i} className="hover:bg-slate-50 transition-colors">
-                    <td className="py-2.5 px-2 text-left font-medium text-slate-800">{row.name}</td>
+                    <td className="py-2.5 px-2 text-left font-medium text-slate-800">{row.name}<small className="block text-slate-500">{row.modelType==='__UNREGISTERED__'?'모델 유형 미등록':row.modelType}</small></td>
                     <td className="py-2.5 px-2 text-slate-500">{row.version}</td>
                     <td className="py-2.5 px-2 text-slate-600">{row.target}</td>
                     <td className="py-2.5 px-2 text-slate-600">{row.range}</td>
@@ -298,7 +250,7 @@ const MLOps: React.FC = () => {
         </div>
 
         {/* Right Stack */}
-        <div className="flex flex-col gap-4 h-[350px]">
+        <div className="mlops-state-stack flex flex-col gap-4 h-[350px]">
           {/* Donut Chart */}
           <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 flex-1 flex flex-col min-h-0">
             <h3 className="text-sm font-bold text-slate-800 mb-1">모델 등록 상태 분포</h3>
@@ -360,7 +312,7 @@ const MLOps: React.FC = () => {
       </div>
 
       {/* Row 2: 4 Columns Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+      <div className="mlops-bottom-grid grid grid-cols-1 lg:grid-cols-4 gap-4">
         {/* 1. 재학습 이력 */}
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 h-[300px] flex flex-col">
           <div className="flex justify-between items-center mb-3">
@@ -481,6 +433,41 @@ const MLOps: React.FC = () => {
           </div>
         </div>
       </div>
+      <details id="mlops-execution" className="support-evidence">
+        <summary>학습 입력·평가·개발용 배포 실행 도구</summary>
+        <p className="support-note">실제 원천·고정 분할·수용 기준·담당자 인증과 배포 gate를 검증한 뒤 실행합니다. 개발용 시험 배포는 운영 배포와 구분합니다.</p>
+        <TrainingWorkbench workerConfigured={readiness?.execution?.worker_configured===true} models={modelList}/>
+        <ExperimentalDeploymentPanel/>
+      </details>
+      <details id="mlops-readiness" className="support-evidence"><summary>운영 준비·실행·업무별 모델 범위 검증 근거</summary>
+      <section aria-label="운영 준비 검증" className="bg-white border border-slate-200 rounded-xl p-4 text-sm text-slate-700">
+        <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold text-slate-800">운영 준비 검증</h3><span className={`rounded-full px-2.5 py-1 text-xs font-medium ${loadError?'bg-red-50 text-red-700':readiness?.operational_model_count>0?'bg-emerald-50 text-emerald-800':readiness?'bg-amber-50 text-amber-800':'bg-slate-100 text-slate-600'}`}>{readiness?deploymentLabel:unknown}</span></div>
+        {readiness && <>
+          <p className="mt-1">등록 모델 {readiness.counts.models}개 · 데이터셋 {readiness.counts.datasets}개 · 승인 상태 데이터셋 {readiness.counts.approved_datasets}개 · 실제 운영 검증 모델 {readiness.operational_model_count}개</p>
+          {execution?<>
+            <p className="mt-1">학습·검증 실행 코드: {execution.code_implemented===true?'구현됨':'미확인'} · 학습 프로세스: {workerLabels[execution.worker_status]??'미확인'}{execution.worker_running===true&&typeof execution.worker_pid==='number'?` (PID ${execution.worker_pid})`:''} · 학습 사용 설정: {execution.worker_configured===true?'설정됨':execution.worker_configured===false?'미설정':'미확인'}</p>
+            <p className="mt-1">승인된 실제 학습 입력: {execution.approved_input_ready===true?'검증 통과':execution.approved_input_ready===false?'승인·입력 검증 필요':'미확인'} · 로컬 서빙 사용 설정: {execution.serving_configured===true?'설정됨':execution.serving_configured===false?'미설정':'미확인'} · 실제 로컬 서빙 검증 모델: {typeof execution.live_local_model_count==='number'?`${execution.live_local_model_count}개`:'미확인'}</p>
+            <p className="mt-1">품질·지연·비용 합격 기준: {readiness.acceptance_criteria_status==='VERIFIED_PER_CANDIDATE'?'후보별 승인 검증 통과':'정의·승인 근거 확인 필요'}. 프로세스 실행과 코드 구현은 원천 승인·업무별 운영 모델 선정을 대신하지 않습니다.</p>
+          </>:<p className="mt-1">현재 응답에 실행 환경 검증이 없습니다. 학습 프로세스의 실행 여부를 추정하지 않습니다.</p>}
+          <details className="mt-2"><summary className="cursor-pointer text-xs font-medium text-blue-700">누락 근거와 모델별 검증 내역</summary><ul className="mt-2 list-disc pl-5">{readiness.blockers.map((item:any)=><li key={item.code}>{item.message}</li>)}</ul>
+          {readiness.models.map((item:any)=><details key={item.model_version} className="mt-2">
+            <summary className="cursor-pointer font-medium">{item.model_version} · 배포 보류 근거 {item.blockers.length}건</summary>
+            <ul className="mt-1 list-disc pl-5">{item.blockers.map((block:any)=><li key={block.code}>{block.message}</li>)}</ul>
+          </details>)}
+          </details><p className="mt-2 text-xs">승인 기록·평가 지표·파일 존재만으로 실제 학습, 배포 또는 운영을 확정하지 않습니다.</p>
+        </>}
+        {!readiness&&!loading&&!loadError&&<p className="mt-2 text-xs">현재 응답에 운영 준비 검증이 없습니다. 운영 모델 수를 0으로 추정하지 않습니다.</p>}
+        {adapterCoverage&&<div className="mt-3 border-t border-slate-100 pt-2">
+          <p>업무별 코드 범위: {adapterCoverage.task_keys}개 업무 키 · {adapterCoverage.code_implementations}개 자료 표현 처리 구현. 각 업무는 아래에 명시한 제한 범위의 기준·후보 알고리즘을 사용합니다.</p>
+          <p className="mt-1 text-xs text-slate-500">실제 승인 원천에서의 비교 완료·운영 선정 여부는 별도 검증합니다. 코드 범위 개수만으로 가이드 전체 항목·전체 HF 유동장·전체 궤적의 운영 완료를 판단하지 않습니다.</p>
+          <details className="mt-2"><summary className="cursor-pointer text-xs font-medium text-blue-700">업무별 표현·현재 학습 상태와 구현 제한</summary>
+            <div className="overflow-auto"><table className="mt-2 w-full text-xs"><thead><tr><th className="text-left p-1">영역·항목</th><th className="text-left p-1">업무·표현</th><th className="text-left p-1">이 코드 범위에 연결된 근거</th></tr></thead><tbody>{adapterCoverage.rows.map((row:any)=><tr key={`${row.domain}/${row.item_id}/${row.task}`} className="border-t border-slate-100"><td className="p-1">{row.domain} · {row.item_id}</td><td className="p-1">{row.task} · {row.quantity_kind}<br/><span className="text-slate-500">{row.supported_scope}</span></td><td className="p-1">{row.training_status==='NOT_EXECUTED_ON_APPROVED_SOURCE'?'승인 원천 학습 근거 미연결':row.training_status}<br/>{row.operating_model_selected===true?'운영 모델 선정 근거 연결됨':'운영 모델 선정 근거 미연결'}</td></tr>)}</tbody></table></div>
+          </details>
+        </div>}
+        {adapterError&&<p role="alert" className="mt-2 text-xs text-red-700">{adapterError}</p>}
+        {!adapterCoverage&&!adapterError&&<p className="mt-2 text-xs text-slate-500">업무별 코드 범위: {loading?'조회 중':'미확인'}</p>}
+      </section>
+      </details>
     </div>
   );
 };

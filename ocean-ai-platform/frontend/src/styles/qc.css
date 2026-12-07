@@ -4,6 +4,7 @@
 .qc-workspace button:disabled {cursor:default;opacity:.48}
 .qc-workspace :is(button,a,input,select,summary):focus-visible {outline:2px solid #1684ff;outline-offset:3px}
 .qc-workspace input,.qc-workspace select {min-width:0;background:white}
+.qc-search-results button[aria-selected=true] {background:#edf5ff;color:#167bfb;outline:1px solid #cce3ff}
 .qc-masthead {height:56px;display:flex;align-items:center;gap:18px;padding:10px 22px;position:relative;border-bottom:1px solid #dcebf9;background:linear-gradient(105deg,#ebf5ff,#def2ff 70%,#f2faff)}
 .qc-global-search {display:flex;gap:9px;align-items:center;background:white;border:1px solid #deebfa;border-radius:18px;padding:8px 12px;box-shadow:0 2px 8px #3385cf0d;z-index:30;width:34%;min-width:270px;color:#5275a6;position:relative}
 .qc-global-search input {flex:1;min-width:0;outline:none;font-size:11px;background:transparent}

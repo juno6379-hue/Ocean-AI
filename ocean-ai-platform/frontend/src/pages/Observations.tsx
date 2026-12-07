@@ -6,17 +6,21 @@ import ObservationMonthGrid from '../components/ObservationMonthGrid';
 import MetricCompletionPanel,{useMetricCompletion} from '../components/MetricCompletionPanel';
 import {countMetric,gridPercent,qcPresencePercent} from '../data/metricPresentation';
 import {observationAvailability} from '../data/observationAvailability';
-import {operatingState,stationPage,facilityColor,filterObservationStations,summarizeVisibleOperations,collectionPresentation} from '../data/observationWorkspace';
+import {operatingState,stationPage,filterObservationStations,summarizeVisibleOperations,collectionPresentation} from '../data/observationWorkspace';
+import {FacilitySymbol} from '../components/FacilityMapSymbol';
+import {facilityColor,facilityType,FACILITY_TYPES} from '../data/facilityPresentation';
+import {facilityMapIcon} from '../data/leafletFacilityIcon';
 import {DEFAULT_OBSERVATION_DAY,systemObservationTime,matchesLakeSummary} from '../data/observationCutoff';
 import {CURRENT_OBSERVATION_MONTH,observationPeriod,applyObservationPeriod} from '../data/observationPeriod';
 import {API_BASE_URL,apiFetch} from '../api/client';
-import {useState,useEffect,useMemo} from 'react';
+import {useState,useEffect,useMemo,useRef} from 'react';
 import {Link,useSearchParams} from 'react-router-dom';
 import {Building2,RefreshCw,CalendarDays,Activity,Maximize2,ArrowRight,ChevronLeft,ChevronRight,Search,MapPin,Lightbulb,ShieldCheck,Database,Waves,CheckCircle2,RotateCcw,TriangleAlert,CircleAlert,BarChart3 as BarChartIcon} from 'lucide-react';
 import {MapContainer,Marker,Popup,Tooltip,useMap,TileLayer} from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import '../styles/observations.css';
+import {relatedAnalysisHref} from '../data/analysisNavigation';
 
 const EMPTY_STATIONS:any[]=[];
 
@@ -26,13 +30,6 @@ function SatelliteBaseLayer() {
     attribution="Imagery &copy; Esri, Vantor, Earthstar Geographics, GIS User Community"
     eventHandlers={{tileerror:()=>setFailed(true),loading:()=>setFailed(false)}}/>
     {failed&&<div role="status" className="obs-tile-error">위성 배경 일부를 불러오지 못했습니다. 일반지도로 전환할 수 있습니다.</div>}</>;
-}
-
-function markerIcon(name:string,selected:boolean,color:string) {
-  const safe=name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-  return L.divIcon({className:'observation-marker',
-    html:'<div style="transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center"><span style="display:flex;align-items:center;justify-content:center;width:'+(selected?'24':'16')+'px;height:'+(selected?'24':'16')+'px;background:'+color+';border:2px solid white;border-radius:100%;box-shadow:'+(selected?'0 0 0 5px #1684ff30,':'')+'0 1px 5px #33415580"><i style="width:4px;height:4px;border-radius:50%;background:white"></i></span>'+(selected?'<span style="margin-top:4px;padding:2px 6px;background:white;border-radius:5px;box-shadow:0 1px 5px #33415540;white-space:nowrap;font-size:12px;font-weight:700">'+safe+'</span>':'')+'</div>',
-    iconSize:[0,0],iconAnchor:[0,0]});
 }
 
 function MapFocus({markers,selected,scope,resetKey}:{markers:any[];selected:any;scope:string;resetKey:number}) {
@@ -50,6 +47,7 @@ function MapFocus({markers,selected,scope,resetKey}:{markers:any[];selected:any;
 
 export default function Observations() {
   const [search,setSearch]=useSearchParams();
+  const searchInput=useRef<HTMLInputElement>(null),initialSelection=useRef(false);
   const {source,from,to}=observationPeriod(search);
   const [initialClock]=useState(()=>systemObservationTime());
   const asOfDay=search.get('as_of_day')||DEFAULT_OBSERVATION_DAY;
@@ -80,6 +78,15 @@ export default function Observations() {
   const stationMetrics=new Map(completion.data?.raw?.stations.map(row=>[row.station_code,row])||[]);
   const filtered=useMemo(()=>filterObservationStations(tableData,{sea:seaFilter,network:networkFilter,state:stateFilter,search:stationSearch},operationEnd,sortNewest),[tableData,seaFilter,networkFilter,stateFilter,stationSearch,operationEnd,sortNewest]);
   const selected=filtered.find(row=>row.id===selectedStation);
+  useEffect(()=>{
+    if(!current||initialSelection.current)return;
+    initialSelection.current=true;
+    if(!selectedStation&&filtered.length)setSearch(previous=>{const next=new URLSearchParams(previous);next.set('station',filtered[0].id);next.delete('item');return next;},{replace:true});
+  },[current,selectedStation,filtered,setSearch]);
+  useEffect(()=>{
+    const shortcut=(event:KeyboardEvent)=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();searchInput.current?.focus();}};
+    window.addEventListener('keydown',shortcut);return()=>window.removeEventListener('keydown',shortcut);
+  },[]);
   const mapMarkers=useMemo(()=>filtered.filter(row=>row.lat!=null&&row.lng!=null),[filtered]);
   const filterScope=JSON.stringify([networkFilter,seaFilter,stateFilter,stationSearch]);
   const paged=stationPage(filtered,page);
@@ -93,6 +100,8 @@ export default function Observations() {
   const operations=useMemo(()=>summarizeVisibleOperations(filtered,lake,operationEnd),[filtered,lake,operationEnd]);
   const collection=collectionPresentation(operations,operationEnd);
   const scopeNote=[seaFilter==='__UNASSIGNED__'?'해역 미지정':seaFilter||'전체 해역',networkFilter==='__UNREGISTERED__'?'DB 미등록':networkFilter||'전체 관측망',stateFilter?({NORMAL:'정상',WARNING:'주의',ABNORMAL:'이상',UNVERIFIED:'확인 필요'} as Record<string,string>)[stateFilter]||stateFilter:'전체 상태',stationSearch?'검색: '+stationSearch:''].filter(Boolean).join(' · ');
+  const relatedContext=new URLSearchParams(linkQuery);if(selected)relatedContext.set('station',selected.id);
+  const qcHref=relatedAnalysisHref('/qc',relatedContext),aiHref=relatedAnalysisHref('/ai-insights',relatedContext);
 
   useEffect(()=>{
     if(!refreshSeconds)return;
@@ -135,7 +144,7 @@ export default function Observations() {
 
   return <div className="observation-workspace">
     <div className="obs-masthead">
-      <label className="obs-global-search"><Search size={17}/><input aria-label="관측소 검색" placeholder="관측소명, 지역, 해역을 검색하세요…" value={stationSearch} onChange={e=>setStationSearch(e.target.value)}/><span>관측소 검색</span></label>
+      <label className="obs-global-search"><Search size={17}/><input ref={searchInput} aria-label="관측소 검색" placeholder="관측소명, 지역, 해역을 검색하세요…" value={stationSearch} onChange={e=>setStationSearch(e.target.value)}/><kbd>Ctrl + K</kbd></label>
       <svg className="obs-masthead-waves" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 65 Q80 5 160 50 T340 45 T600 20 V80 H0Z" fill="#a9dcf9"/><path d="M0 78 Q100 30 230 64 T600 43 V80 H0Z" fill="#72c5ee"/><path d="M0 80 Q180 45 340 75 T600 55 V80Z" fill="#218aca"/></svg>
       <div className="obs-masthead-message">데이터로 만드는<br/><strong>안전한 바다, 지속 가능한 미래</strong></div><span className="obs-view-mode"><Database size={14}/>저장자료 조회</span>
     </div>
@@ -143,7 +152,7 @@ export default function Observations() {
       <div className="obs-breadcrumb"><Link to={'/'+(search.size?'?'+search:'')}>홈</Link><ChevronRight size={12}/><span>관측 현황</span><time>{lastUpdated?'조회 '+lastUpdated.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false})+' KST':'조회 대기'}</time></div>
       <header className="obs-page-heading">
         <div className="obs-title"><div><h2>관측 현황</h2><span>{asOfDay}</span></div><p>관측 기준 {asOfDay} {asOfTime} · 모든 관측소에 동일한 기준시각 적용</p></div>
-        <Link to={'/qc?'+linkQuery+(selected?'&station='+encodeURIComponent(selected.id):'')} className="obs-ai-entry"><span className="obs-ai-symbol">AI</span><span><strong>AI 품질 분석</strong><small>관측자료의 품질 근거와 분석 결과를 함께 확인하세요.</small></span><ChevronRight size={21}/></Link>
+        <Link to={qcHref} className="obs-ai-entry"><span className="obs-ai-symbol">AI</span><span><strong>AI 품질 분석</strong><small>관측자료의 품질 근거와 분석 결과를 함께 확인하세요.</small></span><ChevronRight size={21}/></Link>
         <form className="obs-period-form" aria-label="조회 기간" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const day=String(f.get('day')||'');const next=applyObservationPeriod(search,String(f.get('from')||''),String(f.get('to')||''));if(next&&day&&next.get('to')!<=day.slice(0,7)){next.set('as_of_day',day);next.set('as_of_time',systemObservationTime());setSearch(next);setPeriodError('');}else setPeriodError('조회 기간은 관측 기준일이 속한 월까지 선택하세요.');}}>
           <span className="obs-form-title">조회 기간</span><div className="obs-period-inputs"><CalendarDays size={15}/><input name="from" required aria-label="시작월" type="month" value={periodDraft.from} onInput={e=>{const value=e.currentTarget.value;setPeriodDraft(p=>({...p,from:value}));}} onChange={e=>{const value=e.currentTarget.value;setPeriodDraft(p=>({...p,from:value}));}}/><span>~</span><input name="to" required aria-label="종료월" type="month" value={periodDraft.to} onInput={e=>{const value=e.currentTarget.value;setPeriodDraft(p=>({...p,to:value}));}} onChange={e=>{const value=e.currentTarget.value;setPeriodDraft(p=>({...p,to:value}));}}/></div>
           <button className="obs-primary-button" type="submit">조회하기</button><div className="obs-period-shortcuts"><label>기준일 <input type="date" name="day" aria-label="관측 기준일" required value={dayDraft} onChange={e=>setDayDraft(e.target.value)}/></label><button type="button" className={july?'active':''} onClick={()=>update({from:CURRENT_OBSERVATION_MONTH,to:CURRENT_OBSERVATION_MONTH})}>7월</button><button type="button" onClick={()=>update({from:'2026-05',to:CURRENT_OBSERVATION_MONTH})}>3개월</button></div>
@@ -165,11 +174,11 @@ export default function Observations() {
           <div className="obs-panel-heading"><h3><MapPin size={20}/>전국 관측소 현황 지도</h3><span className="obs-count-badge">{mapMarkers.length}개소</span></div><p className="obs-panel-subtitle">지도를 클릭해 관측소의 상세 자료를 확인하세요.</p>
           <div className="obs-map-stage"><MapContainer center={[36.3,127.5]} zoom={6} style={{height:'100%',width:'100%'}} zoomControl={true} scrollWheelZoom={true}>
             {mapLayer==='street'?<OSMBaseLayer/>:<SatelliteBaseLayer/>}<MapFocus markers={mapMarkers} selected={selected} scope={query+'|'+filterScope} resetKey={mapReset}/>
-            {mapMarkers.map(marker=><Marker key={marker.id} position={[marker.lat,marker.lng]} icon={markerIcon(marker.name,marker.id===selectedStation,facilityColor(marker.net))} title={marker.name+' '+marker.id} alt={marker.name} eventHandlers={{click:()=>chooseStation(marker.id)}}>
+            {mapMarkers.map(marker=><Marker key={marker.id} position={[marker.lat,marker.lng]} icon={facilityMapIcon(marker.net,marker.id===selectedStation,{name:marker.name,status:operatingState(marker.operation,operationEnd).state})} title={marker.name+' '+marker.id} alt={marker.name} eventHandlers={{click:()=>chooseStation(marker.id)}}>
               <Tooltip direction="top" offset={[0,-12]}>{marker.name+' · '+marker.net}</Tooltip><Popup><strong>{marker.name}</strong><p>{marker.id+' · '+marker.sea}</p><p>{marker.items+'개 항목 · '+marker.time.replace('T',' ')}</p><Link to={'/profile/'+encodeURIComponent(marker.id)+'?'+linkQuery}>관측값 자세히</Link></Popup>
             </Marker>)}
           </MapContainer>
-          <div className="obs-map-legend">{['조위관측소','해양관측부이','해수유동관측소','해양과학기지',...(filtered.some(r=>r.net==='해양관측소')?['해양관측소']:[])].map(net=><span key={net}><i style={{background:facilityColor(net)}}/>{net}</span>)}</div>
+          <div className="obs-map-legend">{[...FACILITY_TYPES,...(mapMarkers.some(marker=>facilityType(marker.net).value==='__UNASSIGNED__')?[{value:null,label:'기타·유형 미확인'}]:[])].map(type=><span key={type.label} style={{color:facilityColor(type.value)}}><FacilitySymbol type={type.value} className="obs-facility-icon"/>{type.label}</span>)}</div>
           <div className="obs-map-regions">{seaCounts.filter(s=>['서해','동해','남해','제주해역'].includes(s.sea)).map(s=><button key={s.sea} aria-pressed={search.get('sea')===s.sea} onClick={()=>update({sea:search.get('sea')===s.sea?'':s.sea,station:'',item:''})}><span>{s.sea}</span><strong>{s.count}<small>개소</small></strong></button>)}</div>
           <div className="obs-map-tools"><button aria-label="지도 전체 위치" onClick={()=>setMapReset(v=>v+1)}><Maximize2 size={14}/>전체 위치</button><div><button aria-pressed={mapLayer==='street'} onClick={()=>setMapLayer('street')}>일반지도</button><button aria-pressed={mapLayer==='satellite'} onClick={()=>setMapLayer('satellite')}>위성지도</button></div></div>
           </div><p className="obs-map-caption">{metadataError||'마우스 휠로 확대·축소할 수 있습니다.'}{!loading&&mapMarkers.length<filtered.length?' · 좌표 없는 '+(filtered.length-mapMarkers.length)+'개소는 목록에서 선택':''}</p>
@@ -182,14 +191,14 @@ export default function Observations() {
           <div className="obs-list-scroll"><table className="obs-station-table"><thead><tr><th>관측소</th><th>유형·해역</th><th>운영상태</th><th title={collection.title}>{collection.label}</th><th><button onClick={()=>setSortNewest(v=>!v)} aria-label="마지막 관측시각 정렬">최근 관측 {sortNewest?'↓':'↕'}</button></th></tr></thead><tbody>{paged.rows.map(row=>{
             const state=operatingState(row.operation,operationEnd);
             const rowCollection=collectionPresentation(row.operation,operationEnd);
-            return <tr key={row.id} className={row.id===selectedStation?'selected':''}><td><button aria-label={row.name+' '+row.id} title={row.id} aria-pressed={row.id===selectedStation} onClick={()=>chooseStation(row.id)}>{row.name}</button></td><td title={row.net+' · '+row.sea}><span>{({'조위관측소':'조위','해양관측부이':'부이','해수유동관측소':'유동','해양과학기지':'기지','해양관측소':'해양'} as Record<string,string>)[row.net]||row.net} · {row.sea}</span></td><td><span className={'obs-status '+state.tone} title={row.operation?.reason}>{state.label}</span></td><td title={rowCollection.title}>{rowCollection.value}</td><td title={row.time}><span>{row.time.length>=16?row.time.slice(5,10)+' '+row.time.slice(11,16):row.time}</span></td></tr>;
+            return <tr key={row.id} className={row.id===selectedStation?'selected':''}><td><button aria-label={row.name+' '+row.id} title={row.id} aria-pressed={row.id===selectedStation} onClick={()=>chooseStation(row.id)}>{row.name}</button></td><td title={row.net+' · '+row.sea}><span className="obs-facility-cell" style={{color:facilityColor(row.net)}}><FacilitySymbol type={row.net} className="obs-facility-icon"/>{({'조위관측소':'조위','해양관측부이':'부이','해수유동관측소':'유동','해양과학기지':'기지','해양관측소':'해양'} as Record<string,string>)[row.net]||row.net} · {row.sea}</span></td><td><span className={'obs-status '+state.tone} title={row.operation?.reason}>{state.label}</span></td><td title={rowCollection.title}>{rowCollection.value}</td><td title={row.time}><span>{row.time.length>=16?row.time.slice(5,10)+' '+row.time.slice(11,16):row.time}</span></td></tr>;
           })}{!filtered.length&&<tr><td colSpan={5} className="obs-empty-row">{loading?'관측소 조회 중…':error?'자료 조회 실패':'선택 조건에 자료가 없습니다.'}</td></tr>}</tbody></table></div>
           <div className="obs-pagination"><span>{paged.first} - {paged.last} / {filtered.length}개소</span><nav aria-label="관측소 목록 페이지"><button aria-label="이전 페이지" disabled={paged.page<=1} onClick={()=>setPage(paged.page-1)}><ChevronLeft size={14}/></button>{pageNumbers.map(number=><button key={number} aria-label={number+'페이지'} aria-current={paged.page===number?'page':undefined} onClick={()=>setPage(number)}>{number}</button>)}<button aria-label="다음 페이지" disabled={paged.page>=paged.pages} onClick={()=>setPage(paged.page+1)}><ChevronRight size={14}/></button></nav></div>
         </section>
         <StationQuickView key={selectedStation+'|'+query+'|'+lake?.snapshot} station={selected} source={source} from={from} to={to} snapshot={lake?.snapshot} metric={stationMetrics.get(selectedStation)} revision={revision} asOfDay={asOfDay} asOfTime={asOfTime}/>
       </div>
-      <section aria-label="관측자료 인사이트" className="obs-panel obs-insights"><div className="obs-panel-heading"><h3><Lightbulb size={19}/>해양 관측 인사이트</h3><span>전체 원천의 기간별 자료 산정 근거</span><Link to={'/ai-insights?'+linkQuery}>AI 분석 보기<ArrowRight size={13}/></Link></div><div className="obs-insight-cards">
-        <Link to={'/qc?'+linkQuery} className="rose"><span className="obs-insight-icon"><ShieldCheck size={23}/></span><div><strong>QC 근거 확인</strong><p>원문 QC 표기 {completion.data?.raw?qcPresencePercent(completion.data.raw):metricWaiting}</p></div><ChevronRight size={15}/></Link>
+      <section aria-label="관측자료 인사이트" className="obs-panel obs-insights"><div className="obs-panel-heading"><h3><Lightbulb size={19}/>해양 관측 인사이트</h3><span>전체 원천의 기간별 자료 산정 근거</span><Link to={aiHref}>AI 분석 보기<ArrowRight size={13}/></Link></div><div className="obs-insight-cards">
+        <Link to={qcHref} className="rose"><span className="obs-insight-icon"><ShieldCheck size={23}/></span><div><strong>QC 근거 확인</strong><p>원문 QC 표기 {completion.data?.raw?qcPresencePercent(completion.data.raw):metricWaiting}</p></div><ChevronRight size={15}/></Link>
         <a href="#observation-months" className="amber"><span className="obs-insight-icon"><CalendarDays size={22}/></span><div><strong>기간별 자료 공백</strong><p>{lake?'자료 없는 월 '+(months.length-months.filter(m=>m.held).length)+'개월':'자료 조회 중'}</p></div><ChevronRight size={15}/></a>
         <a href="#observation-evidence" className="blue"><span className="obs-insight-icon"><Activity size={23}/></span><div><strong>참고 자료 채움</strong><p>{completion.data?.raw?gridPercent(completion.data.raw.grid):metricWaiting} · 산정 범위 확인</p></div><ChevronRight size={15}/></a>
         <Link to={'/profile/'+encodeURIComponent(selected?.id||filtered[0]?.id||'')+'?'+linkQuery} aria-disabled={!filtered.length} style={!filtered.length?{pointerEvents:'none'}:undefined} className="violet"><span className="obs-insight-icon"><Waves size={23}/></span><div><strong>관측소별 자료 탐색</strong><p>{selected?selected.name+' · '+selected.items+'개 관측항목':'지도에서 관측소를 선택하세요.'}</p></div><ChevronRight size={15}/></Link>

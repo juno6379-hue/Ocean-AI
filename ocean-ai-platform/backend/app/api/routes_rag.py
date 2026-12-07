@@ -1,5 +1,5 @@
 # 파일 역할: 문서 근거 검색 관련 요청을 검증하고 API 응답을 제공합니다.
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, Query
 from pydantic import BaseModel, Field
 from typing import Optional
 import datetime
@@ -51,9 +51,11 @@ def list_indexed_documents(limit: int = 100, db: Session = Depends(get_db)):
     return {"documents": [{"document_id": x[0], "document_title": x[1], "document_type": x[2]} for x in rows]}
 
 @router.get("/chunks/{document_id}")
-def list_document_chunks(document_id: str, db: Session = Depends(get_db)):
-    rows = db.query(DocumentIndex).filter(DocumentIndex.document_id == document_id).order_by(DocumentIndex.page_no, DocumentIndex.chunk_id).all()
-    return {"document_id": document_id, "chunks": rows}
+def list_document_chunks(document_id: str, limit: int = Query(100, ge=1, le=200), offset: int = Query(0, ge=0), db: Session = Depends(get_db)):
+    query = db.query(DocumentIndex).filter(DocumentIndex.document_id == document_id)
+    total = query.count()
+    rows = query.order_by(DocumentIndex.page_no, DocumentIndex.chunk_id).offset(offset).limit(limit).all()
+    return {"document_id": document_id, "chunks": rows, "total": total, "limit": limit, "offset": offset}
 
 @router.delete("/documents/{document_id}")
 def delete_indexed_document(document_id: str, db: Session = Depends(get_db)):

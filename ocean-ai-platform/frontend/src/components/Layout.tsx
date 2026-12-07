@@ -4,7 +4,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import {
   Waves, LayoutDashboard, Activity, CheckCircle,
   Lightbulb, Settings, FileText, Cpu, AlertTriangle, Monitor,
-  MenuSquare, Menu, X, Database
+  MenuSquare, Menu, X, Database, LifeBuoy
 } from 'lucide-react';
 import Chatbot from './Chatbot';
 import OperatorSession from './OperatorSession';
@@ -13,6 +13,7 @@ import MenuPurpose from './MenuPurpose';
 import { menuPurposeFor } from '../data/menuPurposes';
 import { workspaceDataMode,workspaceMenuQuery } from '../data/workspaceMode';
 import PlatformMasthead from './PlatformMasthead';
+import OceanBrand from './OceanBrand';
 import '../styles/observations.css';
 import '../styles/platform.css';
 
@@ -41,6 +42,7 @@ const Layout: React.FC = () => {
     { name: '조위 예측 기준선', path: '/forecasting', icon: Waves },
     { name: '알림 & 이슈', path: '/alerts', icon: AlertTriangle },
     { name: '시스템 관리', path: '/system', icon: Monitor },
+    { name: '운영 지원 센터', path: '/operations-support', icon: LifeBuoy },
   ];
 
   return (
@@ -56,7 +58,7 @@ const Layout: React.FC = () => {
       {/* Left Sidebar (Dark Theme) */}
       <aside aria-label="업무 메뉴" className={`platform-sidebar fixed lg:static inset-y-0 left-0 z-50 bg-[#0F172A] border-r border-slate-800 flex flex-col shrink-0 transform transition-all duration-300 ease-in-out ${isSidebarCollapsed ? 'w-20 collapsed' : 'w-64'} ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         <div className="p-5 flex flex-col items-center justify-center border-b border-slate-800 relative h-32">
-          <Waves className={`text-blue-400 transition-all ${isSidebarCollapsed ? 'w-8 h-8 mb-0' : 'w-10 h-10 mb-3'}`} />
+          <OceanBrand className={`platform-brand-mark transition-all ${isSidebarCollapsed ? 'w-8 h-8 mb-0' : 'w-12 h-10 mb-2'}`} />
           {!isSidebarCollapsed && (
             <>
               <h1 className="text-sm font-bold text-slate-100 tracking-wide mt-2 text-center">해양관측 업무혁신 플랫폼</h1>
@@ -94,7 +96,8 @@ const Layout: React.FC = () => {
           })}
         </nav>
 
-        <div className="p-4 border-t border-slate-800 hidden lg:block">
+        {!isSidebarCollapsed&&<div className="platform-sidebar-motto" aria-label="플랫폼 비전"><p>AI로 여는<br/>더 안전한 바다,<br/>더 나은 내일</p><small>Smarter Ocean<br/>Safer Tomorrow</small></div>}
+        <div className="p-4 border-t border-slate-800 hidden lg:block platform-sidebar-footer">
           <div
             className={`flex items-center ${isSidebarCollapsed ? 'justify-center' : 'gap-2'} text-slate-400 hover:text-slate-200 cursor-pointer text-sm mb-4 transition-all`}
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}

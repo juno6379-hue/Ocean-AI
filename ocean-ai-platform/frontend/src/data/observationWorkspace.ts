@@ -1,4 +1,5 @@
 /** Presentation of stored observations; these states never assert equipment health. */
+import {facilityColor} from './facilityPresentation';
 export function storedDataState(metric: any) {
   if (!metric || !(metric.held_rows > 0)) return {key:'checking',label:'근거 확인',tone:'slate'};
   if (typeof metric.missing_value_rows === 'number' && metric.missing_value_rows > 0)
@@ -23,14 +24,7 @@ export function observationTrend(rows:any[]) {
   });
 }
 
-export function facilityColor(network:string) {
-  if(network.includes('조위'))return '#0085ff';
-  if(network.includes('부이'))return '#00b894';
-  if(network.includes('유동')||network.includes('HF-Radar'))return '#ffb000';
-  if(network.includes('과학'))return '#984bff';
-  if(network.includes('해양관측소'))return '#0e7490';
-  return '#64748b';
-}
+export {facilityColor};
 
 const nativeClock=(value:unknown)=>{
   const literal=String(value??'').replace('T',' ');

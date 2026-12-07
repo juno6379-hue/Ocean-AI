@@ -63,6 +63,30 @@ function scopeResponse(url){
  p.window.as_of=p.window.end;p.window.granularity=Date.parse(p.window.end.replace(' ','T'))-Date.parse(p.window.start.replace(' ','T'))<2*86400000?'hour':'day';const t=p.quality_trend[0];t.bucket=t.start=p.window.start;t.end=p.window.end;return json(p);
 }
 
+test('QC station search can select by keyboard and related AI links retain the selected grain and cutoff',async()=>{
+ try{
+  await mount(React.createElement(Page),scopeResponse,'/qc?source=GD_OBS_ST_MONTHLY&from=2026-07&to=2026-07&as_of_day=2026-07-09&as_of_time=15%3A41%3A20');
+  const search=byLabel('QC 관측소 검색');await input(search,'진도');
+  assert.equal(search.getAttribute('role'),'combobox');assert.equal(search.getAttribute('aria-expanded'),'true');
+  const option=container.querySelector('#'+search.getAttribute('aria-activedescendant'));assert.ok(option);assert.match(option.textContent,/진도/);
+  await act(async()=>{search.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await new Promise(r=>setTimeout(r,15));});
+  assert.equal(new URLSearchParams(route.search).get('station'),'DT_0028');assert.equal(byLabel('QC 관측소 검색').value,'');
+  const target=new URL(container.querySelector('.qc-ai-entry').getAttribute('href'),'http://localhost');
+  for(const [key,value] of Object.entries({source:'GD_OBS_ST_MONTHLY',from:'2026-07',to:'2026-07',station:'DT_0028',as_of_day:'2026-07-09',as_of_time:'15:41:20',data_mode:'LIVE'}))assert.equal(target.searchParams.get(key),value,key);
+ }finally{await dispose();}
+});
+
+test('Registered QC AI links freeze the actual backend window instead of silently reverting to the July file default',async()=>{
+ try{
+  await mount(React.createElement(Page),scopeResponse,'/qc?source=REGISTERED&data_mode=LIVE');
+  const target=new URL(container.querySelector('.qc-ai-entry').getAttribute('href'),'http://localhost'),window=emptyPreset('today').window;
+  assert.equal(target.searchParams.has('source'),false);assert.equal(target.searchParams.get('origin_source'),'REGISTERED');
+  assert.equal(target.searchParams.get('date_from'),window.start);assert.equal(target.searchParams.get('date_to'),window.end);
+  assert.equal(target.searchParams.get('from'),window.start.slice(0,7));assert.equal(target.searchParams.get('to'),window.end.slice(0,7));
+  assert.match(target.searchParams.get('date_to'),/\+05:30$/,'The backend offset must not be guessed as KST or source-native time');
+ }finally{await dispose();}
+});
+
 test('React same-tick station and item changes accumulate; history back and subsequent changes use the restored URL',async()=>{
  try{await mount(React.createElement(Page),scopeResponse,'/qc?source=GD_OBS_ST_MONTHLY&as_of_day=2026-07-09&as_of_time=15%3A41%3A20');const station=byLabel('QC 관측소'),item=byLabel('QC 관측항목');await sameTick(()=>{changeImmediately(station,'DT_0028');changeImmediately(item,'WATER_TEMP');});let q=new URLSearchParams(route.search);assert.equal(q.get('station'),'DT_0028');assert.equal(q.get('item'),'WATER_TEMP');let api=new URL(requests.at(-1).url,'http://localhost').searchParams;assert.equal(api.get('station_id'),'DT_0028');assert.equal(api.get('variable_code'),'WATER_TEMP');assert.equal(api.get('date_from'),'2026-07-09 00:00:00');assert.equal(api.get('date_to'),'2026-07-09 15:41:20');assert.equal(byLabel('QC 관측소').value,'DT_0028');assert.equal(byLabel('QC 관측항목').value,'WATER_TEMP');assert.doesNotMatch(container.textContent,/조회 실패|일치하지 않습니다/);
  await sameTick(()=>navigateRoute(-1));q=new URLSearchParams(route.search);assert.equal(q.get('station'),'DT_0028');assert.equal(q.has('item'),false);await sameTick(()=>changeImmediately(byLabel('QC 관측항목'),'SALINITY'));q=new URLSearchParams(route.search);assert.equal(q.get('station'),'DT_0028');assert.equal(q.get('item'),'SALINITY');await sameTick(()=>navigateRoute(-1));assert.equal(new URLSearchParams(route.search).has('item'),false);await sameTick(()=>navigateRoute(-1));assert.equal(new URLSearchParams(route.search).has('station'),false);await sameTick(()=>changeImmediately(byLabel('QC 관측항목'),'WATER_TEMP'));q=new URLSearchParams(route.search);assert.equal(q.has('station'),false);assert.equal(q.get('item'),'WATER_TEMP');assert.equal(q.get('as_of_time'),'15:41:20');assert.doesNotMatch(container.textContent,/조회 실패|일치하지 않습니다/);

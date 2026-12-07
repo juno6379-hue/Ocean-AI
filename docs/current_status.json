@@ -1,8 +1,8 @@
 {
   "schema_version": "ocean-ai-documentation-status-2",
-  "as_of": "2026-10-13T09:44:31.056689+00:00",
+  "as_of": "2026-12-07T08:49:20.349311+00:00",
   "code_revision": null,
-  "scope": "repository docs/01 through docs/41 plus operations recovery appendix85",
+  "scope": "repository docs/01 through docs/42 plus operations recovery appendix85",
   "verification": {
     "backend_tests": {
       "passed": 1106,
@@ -794,7 +794,9 @@
       "auto_approved_contracts": 3,
       "url": "http://127.0.0.1:5174/data-lake?source=GR_OBS_ST&from=2026-07&to=2026-07&station=DT_0001&item=WATER_TEMP",
       "screenshot_sha256": "64efbbd6e8d10ac1acafff8fce097564595f7fb0f2edbebba0e5b425d6cac06e"
-    }
+    },
+    "historical_record_scope": "Existing verification entries preserve their 2026-10-08 through 2026-10-13 execution dates; current UI verification is reference_ui_execution.",
+    "current_browser_pixel_validation": "NOT_COMPLETED_COMPUTER_USE_URL_GUARD"
   },
   "runtime": {
     "checked_at": "2026-10-09T11:32:43.977095+00:00",
@@ -1413,5 +1415,83 @@
     "all_consumers_use_single_versioned_contract": false,
     "full_common_schema_migration_complete": false,
     "documentation": "40_COMMON_OBSERVATION_SCHEMA_REVIEW.md"
+  },
+  "reference_ui_execution": {
+    "checked_at": "2026-12-07T08:49:20.349311+00:00",
+    "status": "IMPLEMENTED_AND_CODE_API_VERIFIED_VISUAL_REVIEW_INCOMPLETE",
+    "documentation": "42_REFERENCE_UI_EXECUTION.md",
+    "reference_screens": 10,
+    "delegated_roles": {
+      "A": "observations/QC/AI",
+      "B": "equipment/services/reports",
+      "C": "MLOps/DataLake/operations-support",
+      "ROOT": "shared design/facility symbols/official photographs/integration verification"
+    },
+    "cross_review_completed": true,
+    "frontend_tests": {
+      "passed": 195,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 34.2404681
+    },
+    "related_backend_tests": {
+      "passed": 63,
+      "failed": 0,
+      "warnings": 16,
+      "seconds": 13.4
+    },
+    "production_build": "PASS",
+    "lint": {
+      "errors": 0,
+      "existing_warnings": 2
+    },
+    "actual_api_checks": [
+      "ACTUAL_API_AND_POSTGRES_READY",
+      "OFFICIAL_PHOTO_EXACT_IDENTITIES_BYTES_AND_SHARED_IMAGE_BOUNDARY",
+      "ACTUAL_BASELINE_SOURCE_CLOCK_CUTOFF_AND_HOURLY_OUTPUT",
+      "ACTUAL_DOCUMENT_PREVIEW_BOUND_IDENTITY_AND_PAGINATION",
+      "ACTUAL_MLOPS_METADATA_AND_READINESS",
+      "ALL_FETCHED_PHOTO_CACHE_BYTES_AND_SHARED_PROVIDER_SCOPE",
+      "VERSIONED_DECORATIVE_ASSET_SERVED_EXACTLY"
+    ],
+    "browser_pixel_validation": "NOT_COMPLETED_COMPUTER_USE_URL_GUARD",
+    "facility_categories": 5,
+    "unknown_category_retained": true,
+    "official_station_photographs": {
+      "registered_references": 325,
+      "eligible_official_codes": 323,
+      "verified_individual_photos": 122,
+      "no_public_photo": 148,
+      "provider_shared_image_withheld": 6,
+      "official_detail_http_500": 47,
+      "capture_dates_known": false,
+      "historical_photos_asserted": false,
+      "actual_raster_sha256_verified": true,
+      "photos_committed_to_git": false,
+      "retry_workers": 2,
+      "retries_per_failed_target": 1
+    },
+    "production_business_data_mutated": false,
+    "registered_bindings": 745445,
+    "system_operational_contracts": 3,
+    "operating_models": 0,
+    "runtime": {
+      "frontend": "http://127.0.0.1:5174/",
+      "backend": "http://127.0.0.1:8010"
+    },
+    "evidence_log_sha256": {
+      "frontend-tests-final.log": "adb7546bec9ed80108b789518d93785ac7b8f82e55ada6c30c9af1df45ed051f",
+      "frontend-build-final.log": "de756139e6f9211f957de9caf26b789b1afab88800aaf477d4d46cebb776787e",
+      "frontend-lint-final.log": "0070d736ed8f04dade547e84b8dc7b6cf4a8712e00c88aecc722271243f4e5f7",
+      "live-integration-validation.json": "fba2298fcde601d73ccb5c2a4e7810f2789eda1ad382b3565c337d624bf43a05",
+      "official-station-photo-verification.json": "8f5a7f154a8d3f2d5d7799808d4a91b5c02b2b65d055ca62aaf3ffd0b7899468",
+      "official-station-photo-retry-20261207.json": "a0e9d9e3525052068cd0b79a90d8f3b633b7f6240b9b7288e70415712ed308f0"
+    },
+    "decorative_asset": {
+      "path": "ocean-ai-platform/frontend/public/branding/ocean-coast-reference-v1.png",
+      "sha256": "c5864d3ae8a0456738f5ded0389b43a7c5f8887a341ea6f12ea4ca9661dbda5f",
+      "method": "BUILT_IN_IMAGE_GENERATION",
+      "station_photo": false
+    }
   }
 }
