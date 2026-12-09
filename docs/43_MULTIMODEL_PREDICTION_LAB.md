@@ -126,4 +126,4 @@ IsolationForest와 OneClassSVM은 별도 **이상탐지 Adapter 2종**이다. TR
 - 실제 Challenger 배포·비교·Rollback·stale release 거부, lab capability의 운영 쓰기 거부와 운영 Dataset/Model Registry0건 유지 PASS.
 - 장기 지평 성능 저하·국소 Harmonic의 큰 오차·물리 사실 미확정은 [44](44_PREDICTION_MODEL_EVALUATION.md)에 기록했다. 모델 실행 성공이 운영 성능 수용을 뜻하지 않는다.
 
-실행 증거는 `D:\AI_Observation\outputs\prediction-lab-20261209`, 원천·독립 검증은 `D:\AI_Observation\outputs\forecast-source-review-20261209`에 보존한다. 모델 계수·개별 원문·capability는 Git에 포함하지 않는다. 픽셀 대조 여부는 별도 화면 증거를 따른다.
+실행 증거는 `D:\AI_Observation\outputs\prediction-lab-20261209`, 원천·독립 검증은 `D:\AI_Observation\outputs\forecast-source-review-20261209`에 보존한다. 모델 계수·개별 원문·capability는 Git에 포함하지 않는다. Windows Computer Use 화면 캡처가 재선택 후에도 두 번 `window capture timed out: timed out waiting on channel`로 실패하여 최종 브라우저 픽셀 대조는 미완료다. API·모델 재추론·프런트엔드 회귀 통과를 화면 캡처 완료로 해석하지 않는다.

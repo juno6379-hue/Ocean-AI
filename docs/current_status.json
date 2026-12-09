@@ -1573,7 +1573,7 @@
       "lint_errors": 0,
       "existing_lint_warnings": 2
     },
-    "browser_pixel_validation": "NOT_COMPLETED",
+    "browser_pixel_validation": "NOT_COMPLETED_WINDOW_CAPTURE_TIMEOUT",
     "advanced_blocked_families": [
       "ARIMA",
       "SARIMAX",
@@ -1597,6 +1597,7 @@
       "frontend-lint-final.log": "ed23b79be9e4c892b3c07b4bb08aaed18c8129def50b1119a0f8e36d7699fda1",
       "actual-execution.json": "6cb9dfbcba53be8a67d463bcc9424000d7e2498cd771c4de09834cd442bc7bc6",
       "serving-anomaly-validation.json": "5780de0d81c96b4c93816386b9ba87c79a8d9e9cac907465deb9d6239a9c1561"
-    }
+    },
+    "browser_pixel_limitation": "Windows Computer Use capture failed twice: window capture timed out: timed out waiting on channel. Real API, model replay and frontend regression passed; pixel comparison was not completed."
   }
 }
