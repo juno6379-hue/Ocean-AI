@@ -1,6 +1,6 @@
 {
   "schema_version": "ocean-ai-documentation-status-2",
-  "as_of": "2026-12-09T13:11:48.947646+00:00",
+  "as_of": "2026-12-09T13:39:32.108278+00:00",
   "code_revision": null,
   "scope": "repository docs/01 through docs/49 plus operations recovery appendix85",
   "verification": {
@@ -4189,7 +4189,7 @@
   },
   "fusion_typed_spatial_comparison": {
     "schema_version": "fusion-publication-1",
-    "as_of": "2026-12-09T13:11:48.947646+00:00",
+    "as_of": "2026-12-09T13:39:32.108278+00:00",
     "status": "PARTIAL_SCOPE_NOT_UNIVERSAL_OR_OPERATIONAL_OPTIMUM",
     "cases": [
       {
@@ -4224,28 +4224,20 @@
           "unseen_test_claimed": false
         },
         "total_candidates": 132,
-        "completed_candidates": 84,
+        "completed_candidates": 120,
         "failed_candidates": 0,
         "selection_frozen": false,
         "test_evaluated": false,
         "report_sha256": null,
-        "current_model_id": "fm-97ca287ef76cbb48adb210f3",
+        "current_model_id": "fm-49bff2c3c50ac32d98c87c8e",
         "training": {
-          "best_epoch": 33,
-          "best_validation_loss": 0.013856935827096972,
-          "device": "cpu",
-          "epoch": 33,
-          "epochs_without_significant_improvement": 0,
+          "best_epoch": 41,
+          "checkpoint_monitor": "VALIDATION_ONLY",
+          "epoch": 43,
           "learning_rate": 0.0005,
-          "loss_unit": "TRAIN_STANDARDIZED_MSE",
-          "min_epochs": 30,
-          "model_id": "iTransformer",
-          "next_learning_rate": 0.0005,
-          "node_id": "TW_0075",
-          "patience": 20,
-          "stage": "EPOCH",
-          "train_loss": 0.018890593081474564,
-          "validation_loss": 0.013856935827096972
+          "test_used_for_training": false,
+          "train_loss": 0.17809542025650404,
+          "validation_loss": 0.05300322611574537
         },
         "dataset": {
           "dataset_id": "fusion-6ffe94e025a0c8181631d359",
@@ -5085,27 +5077,20 @@
           "unseen_test_claimed": false
         },
         "total_candidates": 132,
-        "completed_candidates": 79,
+        "completed_candidates": 103,
         "failed_candidates": 0,
         "selection_frozen": false,
         "test_evaluated": false,
         "report_sha256": null,
-        "current_model_id": "fm-09df1841af8b232e932154c7",
+        "current_model_id": "fm-91d9b17c90e420b2701e7f85",
         "training": {
-          "best_epoch": 9,
-          "best_validation_loss": 0.5046396759305128,
-          "device": "cpu",
-          "epoch": 9,
-          "epochs_without_significant_improvement": 0,
-          "learning_rate": 0.001,
-          "loss_unit": "TRAIN_STANDARDIZED_MSE",
-          "min_epochs": 30,
-          "model_id": "GRU",
-          "next_learning_rate": 0.001,
-          "patience": 20,
-          "stage": "EPOCH",
-          "train_loss": 0.4834435184914261,
-          "validation_loss": 0.5046396759305128
+          "best_epoch": 283,
+          "checkpoint_monitor": "VALIDATION_ONLY",
+          "epoch": 283,
+          "learning_rate": 0.0005,
+          "test_used_for_training": false,
+          "train_loss": 0.3113011216425764,
+          "validation_loss": 0.3468554075949087
         },
         "dataset": {
           "dataset_id": "fusion-f7690dfe62839409a18354db",
@@ -5945,28 +5930,27 @@
           "unseen_test_claimed": false
         },
         "total_candidates": 132,
-        "completed_candidates": 75,
+        "completed_candidates": 94,
         "failed_candidates": 0,
         "selection_frozen": false,
         "test_evaluated": false,
         "report_sha256": null,
-        "current_model_id": "fm-fd3786a1a0c6fb45f288b18e",
+        "current_model_id": "fm-efb6422c3bb68d13e593a1cb",
         "training": {
-          "best_epoch": 222,
-          "best_validation_loss": 0.010064772703037052,
+          "best_epoch": 24,
+          "best_validation_loss": 0.02120279148528149,
           "device": "cpu",
-          "epoch": 224,
-          "epochs_without_significant_improvement": 2,
+          "epoch": 28,
+          "epochs_without_significant_improvement": 4,
           "learning_rate": 0.0005,
           "loss_unit": "TRAIN_STANDARDIZED_MSE",
           "min_epochs": 30,
-          "model_id": "GRU",
+          "model_id": "iTransformer",
           "next_learning_rate": 0.0005,
-          "node_id": "TW_0075",
           "patience": 20,
           "stage": "EPOCH",
-          "train_loss": 0.004777423886217665,
-          "validation_loss": 0.010551516680738674
+          "train_loss": 0.008735665111118666,
+          "validation_loss": 0.02137001596872219
         },
         "dataset": {
           "dataset_id": "fusion-1b839c50be537f91d8c91d8a",
@@ -6806,28 +6790,21 @@
           "unseen_test_claimed": false
         },
         "total_candidates": 132,
-        "completed_candidates": 76,
+        "completed_candidates": 97,
         "failed_candidates": 0,
         "selection_frozen": false,
         "test_evaluated": false,
         "report_sha256": null,
-        "current_model_id": "fm-285b1add8f403439d704fac8",
+        "current_model_id": "fm-7a4a08444c51f57147f3d2fd",
         "training": {
-          "best_epoch": 18,
-          "best_validation_loss": 0.4997861404850784,
-          "device": "cpu",
-          "epoch": 18,
-          "epochs_without_significant_improvement": 0,
+          "best_epoch": 202,
+          "checkpoint_monitor": "VALIDATION_ONLY",
+          "epoch": 203,
           "learning_rate": 0.001,
-          "loss_unit": "TRAIN_STANDARDIZED_MSE",
-          "min_epochs": 30,
-          "model_id": "GRU",
-          "next_learning_rate": 0.001,
-          "node_id": "TW_0090",
-          "patience": 20,
-          "stage": "EPOCH",
-          "train_loss": 0.4354995804079518,
-          "validation_loss": 0.4997861404850784
+          "node_id": "TW_0075",
+          "test_used_for_training": false,
+          "train_loss": 0.3989221339938014,
+          "validation_loss": 0.44127331279456344
         },
         "dataset": {
           "dataset_id": "fusion-4d2427329f0b56282e69a7bc",
@@ -7668,28 +7645,21 @@
           "unseen_test_claimed": false
         },
         "total_candidates": 132,
-        "completed_candidates": 77,
+        "completed_candidates": 100,
         "failed_candidates": 0,
         "selection_frozen": false,
         "test_evaluated": false,
         "report_sha256": null,
-        "current_model_id": "fm-42cf1749f44660b4acd6b22f",
+        "current_model_id": "fm-2d8c36598ef0f6eb80efd40a",
         "training": {
-          "best_epoch": 82,
-          "best_validation_loss": 0.5579144465233818,
-          "device": "cpu",
-          "epoch": 84,
-          "epochs_without_significant_improvement": 2,
+          "best_epoch": 50,
+          "checkpoint_monitor": "VALIDATION_ONLY",
+          "epoch": 50,
           "learning_rate": 0.001,
-          "loss_unit": "TRAIN_STANDARDIZED_MSE",
-          "min_epochs": 30,
-          "model_id": "GRU",
-          "next_learning_rate": 0.001,
-          "node_id": "TW_0089",
-          "patience": 20,
-          "stage": "EPOCH",
-          "train_loss": 0.5231273371870346,
-          "validation_loss": 0.5579817826707977
+          "node_id": "TW_0090",
+          "test_used_for_training": false,
+          "train_loss": 0.25871332066211533,
+          "validation_loss": 0.30137544389547644
         },
         "dataset": {
           "dataset_id": "fusion-a7b273f322f0b976d2009e89",
@@ -8504,13 +8474,18 @@
     "evidence_sha256": {
       "data-code-freeze.json": "11571b93a02e96ec8f935501158836c82a2a7ebeade3f240c47d8d14e416f28b",
       "fusion-model-implementation-verification.json": "8f3a9388a9b2f610342ea6d68f0719ad82eb004e56bc604aadb447554eb4b65b",
+      "independent-actual-fusion-0424cecdc4bb1b44f066c42a-iTransformer-validation-12.json": "5e32ca52815fa7e060e18ad153d207330c330aeca25b7e26eca4539a6b726ea6",
+      "independent-actual-fusion-0424cecdc4bb1b44f066c42a-TemporalGRU-validation-12.json": "17c4cd8e2fd04515dc7bb5cb404b6a8a4750c109467670c12f2d6bc01be88406",
       "independent-actual-salinity-lstm-validation.json": "d700e441da3fe62dc3a68989ec9b5d299f0daed65a6abadea0b26a1cf120de1e",
       "independent-actual-validation-http-dom-verification.json": "981acdaa4c14f208208a152b5ee67f18b9b8b03251a8ac7e5b5b60470f59cb80",
       "independent-actual-validation-http-verification.json": "6447dc187a5c4159578200798636e16b4d28770111b459ef0b7fe66781fdd730",
       "independent-final-verifier-actual-pretest-source-check.json": "d5db1805aed4f7fbc4da88fa81159c0af967fa4bb408bef72c3800490ae5ecc1",
+      "independent-global-test-exposure-limitation.json": "5a22c4e41a7df55690ca47cebeed651f5a46c61b17b464c49c4fb0df7429e8a2",
+      "independent-holdout-final-checker-selftest.json": "09a97ce6337ff91b9b594129c4830468251ab6eb7e720ddfd6f13a5eeac931fa",
       "independent-http-frozen-environment-verification.json": "8fd5b3ee9c11ba535def560185b6ddde5f025b1368a9c2090cff172c3905c5f7",
       "independent-pretest-dataset-verification.json": "5867233ed22e285261a7a5f860304281192cddde76e7f29151c50af7b0bbf1b6",
       "independent-reliability-actual-scalar-verification.json": "0b8f4bdbf6a27a0c826a87e53bade4fe3e79919565b6b3409ea9cc49611ac1ae",
+      "independent-typed-bootstrap-oracle-selftest.json": "716ddde2ee937470f20cc8d89e080c8b642660f08876e5614327d72fd15e05fc",
       "legacy-recovery/independent-legacy-eight-pretest-verification.json": "ba02e873bf663d42388f32c895bc4ca2bdc0d5805132da5d9d0041e192ae75a5"
     },
     "source": "ACTUAL",
@@ -8521,6 +8496,11 @@
       "Three known nodes and six TEST months do not establish full-year or unseen-station graph performance.",
       "Pointwise block intervals and three fixed seeds do not prove a universal optimum."
     ],
+    "contrast_pretest_plan": {
+      "name": "49_FUSION_DIRECT_CONTRAST_PLAN.json",
+      "sha256": "7bea504edf53ffc4f2fdc3665288dd6fd99db97e93f65ca2935b17a9e4d729e9",
+      "plan_id": "fusion-contrasts-808950f95997d89d907049a9"
+    },
     "input_readiness": {
       "name": "49_FUSION_INPUT_READINESS.json",
       "sha256": "2d06b63917a1b375abea76a0d1421905b7ca17a7ead473b1d9281f93e61e7c27",
@@ -8537,10 +8517,12 @@
     "csv_files": {
       "49_FUSION_MODEL_METRICS": [],
       "49_FUSION_STRATIFIED_METRICS": [],
-      "49_FUSION_MODEL_CONFIDENCE": []
+      "49_FUSION_MODEL_CONFIDENCE": [],
+      "49_FUSION_DIRECT_CONTRASTS": []
     },
     "metric_rows": 0,
     "stratified_rows": 0,
-    "confidence_rows": 0
+    "confidence_rows": 0,
+    "direct_contrast_rows": 0
   }
 }

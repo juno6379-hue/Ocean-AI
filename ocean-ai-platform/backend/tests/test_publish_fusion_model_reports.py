@@ -8,6 +8,16 @@ from app.scripts import publish_fusion_model_reports as p
 ID='fusion-'+'a'*24
 
 
+def test_candidate_wall_time_is_not_reported_as_epoch_training_time():
+    model=dict(elapsed_seconds=100,training_summary={'node_summaries':[
+        {'training_summary':{'fit_seconds':20,'training_wall_seconds':12}},
+        {'training_summary':{'fit_seconds':30,'training_wall_seconds':18}}]})
+    assert p.training_times(model)==dict(candidate_elapsed_seconds=100,fit_call_seconds_sum=50,
+        epoch_training_wall_seconds_sum=30)
+    model['training_summary']['node_summaries'][1]['training_summary'].pop('training_wall_seconds')
+    assert p.training_times(model)['epoch_training_wall_seconds_sum']is None
+
+
 def save(path,value):
     path.write_text(json.dumps(value),encoding='utf-8')
 
@@ -24,6 +34,19 @@ def review_packet(tmp_path):
 
 def test_missing_review_is_not_an_approval(tmp_path):
     assert p.reviewed(dict(campaign_id=ID),tmp_path) is None
+
+
+def test_confidence_review_binds_the_exact_report_reliability_and_completed_contrasts(tmp_path):
+    c={'campaign_id':ID,'report_sha256':'a'*64}
+    assert p.reviewed_confidence(c,tmp_path,'b'*64)is None
+    proof=dict(status='PASS',campaign_id=ID,report_sha256='a'*64,reliability_sha256='b'*64,
+        stratified_verified=True,confidence_verified=True,contrasts_verified=True,
+        contrast_result_sha256='c'*64,contrast_rows=576)
+    path=tmp_path/('independent-fusion-confidence-http-'+ID+'.json');save(path,proof)
+    assert p.reviewed_confidence(c,tmp_path,'b'*64)['contrast_rows']==576
+    for key,value in [('report_sha256','f'*64),('reliability_sha256','f'*64),('confidence_verified',False),('contrasts_verified',False)]:
+        changed={**proof,key:value};save(path,changed)
+        with pytest.raises(ValueError,match='CONFIDENCE_REVIEW_BINDING'):p.reviewed_confidence(c,tmp_path,'b'*64)
 
 
 @pytest.mark.parametrize('field,value',[
@@ -74,7 +97,7 @@ def test_publishing_preserves_old_campaign_history_and_operating_state(tmp_path,
     (docs/'README.md').write_text('Ocean AI',encoding='utf-8')
     original=dict(legacy_long_running_campaign={'report_sha256':'e'*64},operational_registry_models=0)
     save(docs/'current_status.json',original)
-    summary=dict(requested_campaigns=0,independently_verified_campaigns=0,as_of='fixture')
+    summary=dict(requested_campaigns=0,independently_verified_campaigns=0,as_of='fixture',cases=[])
     monkeypatch.setattr(p,'collect',lambda **kw:(summary,[],[],[]))
     result=p.publish(tmp_path,evidence=tmp_path/'empty-evidence')
     current=p.read(docs/'current_status.json')

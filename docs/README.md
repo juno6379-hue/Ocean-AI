@@ -4,7 +4,7 @@
 
 ## 현재 확인 결과
 
-12/9 **다변량·통합·방향·벡터·지점 그래프 비교**는 [49](49_FUSION_TYPED_SPATIAL_MODEL_COMPARISON.md)에 추가했다. 실제5데이터셋·3코드에서10계열/660설정 학습을 실행하고 있으며 각 후보3seed·LOCAL/POOLED·단/다변량·그래프/NoGraph를 같은시각에서 비교한다. 15관측소제외fold·90Ridge선정은TEST전에동결했고10년조위단독입력8코드를복구했다. 전체backend1,836passed/1skip·신규fusion138passed·frontend247passed/build PASS, 실제VAL HTTP45범위/ReactDOM·SVG검증을통과했다. **학습진행과 독립TEST검증완료를구분**하고 [현재집계](49_FUSION_MODEL_PROGRESS.json)에완료영수증을추가한다. 화면은 `/forecasting?workspace=fusion`이다.
+12/9 **다변량·통합·방향·벡터·지점 그래프 비교**는 [49](49_FUSION_TYPED_SPATIAL_MODEL_COMPARISON.md)에 추가했다. 실제5데이터셋·3코드에서10계열/660설정 학습을 실행하고 있으며 각 후보3seed·LOCAL/POOLED·단/다변량·그래프/NoGraph를 같은시각에서 비교한다. 15관측소제외fold·90Ridge선정은TEST전에동결했고10년조위단독입력8코드를복구했다. 전체backend1,836passed/1skip·신규fusion153passed·frontend251passed/build PASS, 실제VAL HTTP45범위/ReactDOM·SVG검증을통과했다. **학습진행과 시간분리TEST재현검증완료를구분**하고 [현재집계](49_FUSION_MODEL_PROGRESS.json)에완료영수증을추가한다. 화면은 `/forecasting?workspace=fusion`이다.
 
 12/9 **전체 관측 항목 모델 탐색**을 추가했다. 218개 항목·2,127채널을 원천/관측소/수심별로 보존하고 18계열·20설정을 공통 1·6·24h로 비교한다. 첫 수온·염분·유속 3채널의 **실제 60설정 학습·2026년 1~6월 TEST·120회 저장 모델 재로드**를 독립 검증했다. 전체 큐는 계속 실행 중이며 차단·검토 대기를 완료와 구분한다. 실측·예측·잔차와 실제 학습 조건은 `/forecasting?workspace=all-observations`에서 확인한다. [48 실행·선정 근거](48_ALL_OBSERVATION_MODEL_SEARCH.md) · [시점별 진행 JSON](48_ALL_OBSERVATION_MODEL_PROGRESS.json) · [지평별 지표](48_ALL_OBSERVATION_MODEL_METRICS.csv) · [월별 지표](48_ALL_OBSERVATION_MONTHLY_METRICS.csv) · [전체 항목 목록](48_ALL_OBSERVATION_ITEM_INVENTORY.csv). 원문 숫자 기반 개발 비교이며 물리 승인·운영 배포와 전체 항목 최적화는 아직 완료되지 않았다.
 

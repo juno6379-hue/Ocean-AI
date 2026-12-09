@@ -36,6 +36,7 @@ async function mount(kind='SCALAR',mutate){
  c=campaign(kind);requests=[];client.setOperatorToken('operator-must-not-leak');
  globalThis.fetch=async(input,init={})=>{const url=new URL(String(input),'http://localhost'),body=JSON.parse(init.body||'{}');requests.push({url,init,body});assert.equal(init.credentials,'omit');assert.equal(new Headers(init.headers).has('Authorization'),false);assert.equal(init.cache,'no-store');
   if(url.pathname.endsWith('/fusion/context'))return json({schema_version:'fusion-workspace-context-1',datasets:[],blocked_preparations:[],methods:[],recovery:{},markers});
+  if(url.pathname.endsWith('/contrasts'))return json({detail:{code:'FUSION_CONTRAST_NOT_READY'}},409);
   if(url.pathname.endsWith('/reliability'))return json({detail:{code:'FUSION_RELIABILITY_NOT_READY'}},409);
   if(url.pathname.endsWith('/fusion/campaigns'))return json({schema_version:'fusion-benchmark-1',campaigns:[c],markers});
   if(url.pathname.endsWith('/'+id))return json(c);

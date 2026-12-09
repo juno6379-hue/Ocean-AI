@@ -50,7 +50,7 @@
 
 ### 실제 입력과 보완
 
-새 주 비교는 `GD_OBS_BU`의 정확한 코드 `TW_0075/TW_0089/TW_0090`을 사용한다. 수온·염분·유속의 세 SCALAR, 유향 CIRCULAR, 속도×방향 VECTOR의 **5개 실제 데이터셋**이다. 11개 공통 입력 feature를 사용하며 각 TRAIN **1,267 origin**, Validation **1,314 origin**이다. 요청 TRAIN은 2023~2024년이지만 공동 자료의 실제 유효 TRAIN월은 **2024년 12개월**이다. 2023년을 실제 학습 자료로 세지 않는다. 목표별 입력 순서를 바꾸되 같은 native pair population을 사용한다. 초기3코드 조합은 2024년1월 공동 coverage 실패로 학습 전에 차단했고 이력을 보존했다.
+새 주 비교는 `GD_OBS_BU`의 정확한 코드 `TW_0075/TW_0089/TW_0090`을 사용한다. 수온·염분·유속의 세 SCALAR, 유향 CIRCULAR, 속도×방향 VECTOR의 **5개 실제 데이터셋**이다. 7개 native 항목에서 scalar5·각도 sin/cos4·동시 유속/유향 벡터2를 구성한11개 공통 입력 feature를 사용하며 각 TRAIN **1,267 origin**, Validation **1,314 origin**이다. 요청 TRAIN은 2023~2024년이지만 공동 자료의 실제 유효 TRAIN월은 **2024년 12개월**이다. 2023년을 실제 학습 자료로 세지 않는다. 목표별 입력 순서를 바꾸되 같은 native pair population을 사용한다. 초기3코드 조합은 2024년1월 공동 coverage 실패로 학습 전에 차단했고 이력을 보존했다.
 
 | 입력조건 재대조 범위 | 개수 | 해석 |
 |---|---:|---|
@@ -69,7 +69,9 @@
 
 주 비교는 Persistence·Ridge(alpha0.1/1/10)·HistGradientBoosting·LSTM·GRU·iTransformer·TemporalGRU(NoGraph)·TemporalCNN_NoGraph·TemporalGNN·STGCN의 **10계열,44그룹×3seed=132설정/항목**, 총660설정이다. LOCAL은3개의 독립 artifact, POOLED는1개의 artifact를 적합하여 전체 성공시 총1,260개 저장 모델이다. 그래프 계열의 LOCAL은 적용 대상이 아니며 실패/생략으로 숨기지 않고 `not_applicable`에 남긴다.
 
-새 TemporalGNN/STGCN은 PyTorch로 별도 작성한 공학 변형이다. STGCN은 원저자의 Chebyshev STGCN을 그대로 수치 재현했다는 주장이 아니며 temporal-graph-temporal 두 블록과1차 거리 message mixing을 사용한다. matching NoGraph를 통해 temporal 모델과 그래프 효과를 구분한다. [원 논문](https://www.ijcai.org/proceedings/2018/0505.pdf), [원저자 구현과 BSD-2-Clause](https://github.com/VeritasYin/STGCN_IJCAI-18), PyTorch BSD-3-Clause를 출처에 기록했고 원저자 소스를 복사하지 않았다. ConvLSTM은 검증된 정규 격자 입력이 없어 차단 상태다.
+새 TemporalGNN/STGCN은 PyTorch로 별도 작성한 공학 변형이다. STGCN은 원저자의 Chebyshev STGCN을 그대로 수치 재현했다는 주장이 아니며 temporal-graph-temporal 두 블록과1차 거리 message mixing을 사용한다. matching NoGraph를 통해 같은 temporal backbone에 GraphMix 블록을 포함한 모델 차이를 대조한다. GraphMix에는 이웃 메시지뿐 아니라 self-linear projection도 있으므로 블록 전체를 제거한 대조군은 총 파라미터 수가 다르다. 순수 spatial-edge만의 인과효과나 완전히 capacity를 맞춘 대조로 해석하지 않는다. [원 논문](https://www.ijcai.org/proceedings/2018/0505.pdf), [원저자 구현과 BSD-2-Clause](https://github.com/VeritasYin/STGCN_IJCAI-18), PyTorch BSD-3-Clause를 출처에 기록했고 원저자 소스를 복사하지 않았다. ConvLSTM은 검증된 정규 격자 입력이 없어 차단 상태다.
+
+POOLED LSTM/GRU/iTransformer는 관측소 sample을 합쳐 적합한다. 이 자체가 관측소 간 공간 attention/message passing은 아니며 실제 노드 축 공간 결합은 TemporalGNN/STGCN이 수행한다. 방향 단변량은 한 원각도의sin/cos2성분이고 iTransformer의 두 feature token을 독립된 두 원관측항목으로 세지 않는다.
 
 실제 재현 환경은 **Python3.14.2 / NumPy2.4.6 / scikit-learn1.8.0 / PyTorch2.12.0 / DuckDB1.5.6**·CPU1스레드/후보다. 환경·25개 소스 파일의 SHA를 fit 전 동결했다. 공통 protocol·개별 alpha·seed·신경망 실제 Epoch/best/정지 이유/시간은 모델 영수증에 저장하며300상한 도달을 수렴 완료로 바꾸지 않는다.
 
@@ -89,3 +91,44 @@
 
 
 변경 소스·SHA·전체/추가 시험·비공개 증빙의 SHA는 [구현·검증 manifest](49_FUSION_IMPLEMENTATION_MANIFEST.json)에 기록한다. 백엔드 전체1,836건과 신규 fusion138건은 중복 시험이 있어 합산하지 않는다. [관측소별 입력조건 재대조 JSON](49_FUSION_INPUT_READINESS.json)은 원문 관측 행을 포함하지 않는다. Python 선택 모델 계층의 재현 설치는 [기존 고정 의존성](../ocean-ai-platform/backend/requirements-prediction-lab.txt)을 사용하고 개별 실행 환경 SHA와 대조한다.
+
+
+모델 지표 CSV는 각 **실제 저장 후보·seed·관측소·예측시간**의 전체 TEST 지표다. `candidate_elapsed_seconds`는 적합·저장·fresh load·추론·Validation 평가를 포함한 후보 walltime이며 Epoch 학습시간이 아니다. `fit_call_seconds_sum`은 저장된 노드별 fit 시간의 합, `epoch_training_wall_seconds_sum`은 해당 기록이 모든 노드에 실제로 존재할 때만 합산하고 없으면 비운다. `unit/error_definition/bias_definition/metric_semantics_version`를 함께 읽는다. SCALAR는 미승인 원문 수치, CIRCULAR bias는 wrapped error의 circular mean, VECTOR generic signed bias는null이고`component_bias_json`은 숫자 X/Y 오차 평균이다. 혼합 자료형의 RMSE 숫자 자체로 서로 다른 항목을 순위화하지 않는다.
+
+
+### 기존 실험과 TEST 자료 중복 감사
+
+[이전 TEST 노출 감사](49_FUSION_PRIOR_TEST_EXPOSURE.json)는 이전48번 실험의 완료 report metadata와 새5manifest를 대조한다. `GD_OBS_BU/TW_0075/CURRENT_SPEED`의 같은 원천·코드·grain·2026년1~6월 기간은 이미 이전 scalar 개발 TEST에 사용됐다. 일부 기압 등 과거 입력 항목도 기존 개별 실험에서 같은 기간을 평가했다. 이 감사는 source/code/item/grain/기간 일치를 확인한 metadata 조사이며 새 TEST 값을 먼저 열거나 동일 eligible pair·집계값을 미리 산출하지 않았다.
+
+각 새 모델의 TRAIN-only 적합, Validation-only 선정과 새 캠페인의 TEST 개봉 gate는 그대로 유지한다. **프로젝트 전체에서 한 번도 보지 않은 blind TEST라는 주장은 하지 않는다.** 같은 기간의 기존 개발 실험 결과가 있어 최종 성능·신뢰구간은 개발 비교의 조건부 증거로 해석한다. 새 시간대의 별도 prospective 평가·연중 검증은 남은 검증 요구다. 이전 worker가 계속 실행하므로 이 metadata 감사 시점 이후의 추가 중복도 최종 시점에 갱신한다. 화면은 `시간 분리 TEST`로 표시한다.
+
+
+### 사전 고정한 직접 대조
+
+Persistence 대비 개선과 다변량/통합/그래프 모델의 직접 차이를 구분한다. [TEST 전 대조 계획](49_FUSION_DIRECT_CONTRAST_PLAN.json)의 원본 byteSHA는 `7bea504edf53ffc4f2fdc3665288dd6fd99db97e93f65ca2935b17a9e4d729e9`이며5개 캠페인의 TEST·selector 미생성을 확인한 뒤 봉인했다. 각 항목의16대조는 Ridge alpha0.1/1/10의 LOCAL/POOLED 내 MULTI↔UNI6개, UNI/MULTI 내 POOLED↔LOCAL6개, 두 graph↔matching NoGraph의 UNI/MULTI4개다. 기준 그룹·후보 그룹·seed3개·원 캠페인/환경/데이터셋/SHA를 고정했고 TEST 결과로 대조를 골라 바꾸지 않는다.
+
+각 대조에서 동일 origin 블록·전체 노드·고정seed를 함께 재표집해 기준RMSE−후보RMSE 및 `1−후보RMSE/기준RMSE`를 계산한다. 이 Skill의 기준은 해당 대조군이며 Persistence 고정이 아니다. 3노드+Macro×3지평×3블록민감도×16대조=**576행/항목,2,880행/5항목**이다. 7일 주 분석·3/14일 민감도·2,000회 점별95% 정책은 주 신뢰도와 같다. 통계 함수 자체는 동결 `paired_confidence`를 명시적으로 재사용하고, 별도 달력 bin/행렬/quantile oracle 및 direct-origin oracle가 독립 수치를 검증한다. GraphMix 전체 제거에 따른 capacity 차이는 그대로 남긴다.
+
+화면의 `입력·통합·그래프 모델의 직접 비교`에서 목적·노드/Macro·1/6/24h·7/3/14일을 선택하고 기준 모델·후보 모델·RMSE·Skill·차이95% 구간·조건부 해석을 확인한다. 계산 전에는 대기이며0점으로 표시하지 않는다. GET `/api/prediction-lab/fusion/campaigns/{id}/contrasts`는 조회만 수행하고 report/selector/원예측/계획/source/result SHA가 달라지면 거부한다. 최종 직접 대조 CSV는 모델 재생 검증과 별도 CI/직접대조 독립 영수증이 모두 결합된 경우만 게시한다.
+
+### 실행 연결
+
+```mermaid
+flowchart LR
+  P[Parquet · DuckDB · 원천 계약 근거] --> D[typed 공통 시간·노드·feature 패킷]
+  D --> TV[TRAIN·Validation 동결]
+  TV --> M[LOCAL·POOLED · 단/다변량 · Graph/NoGraph]
+  M --> S[고정3seed 평균 Validation 선정]
+  S --> G[selector SHA · TEST release gate]
+  G --> T[같은 고정 TEST 평가]
+  T --> V[모든 artifact fresh replay · 독립 수치검증]
+  T --> C[paired block CI · 사전16대조]
+  C --> V
+  V --> U[개발 API · 실측/예측/잔차 · CSV/JSON]
+  V --> R[검증된 집계만 docs·GitHub 게시]
+```
+
+실제 승인·ModelRegistry·Champion/Challenger 운영 배포는 기존 운영 경로에서 별도 처리한다. 이 개발 실험은 운영 등록이나 원천 물리 승인을 쓰지 않는다. 추가 공간 격자/좌표계·물리 sensor 유효기간·원천 승인·새 prospective/연중 TEST, 넓은168개 메타데이터 후보의 실제 준비/학습, 복구8코드의 새모델 학습은 완료 결과에 포함하지 않는다.
+
+
+직접 대조를 연결한 최종 관련 회귀는 **153passed**, 프런트엔드 전체는 **251passed**, 새 fusion UI는12passed이며 build PASS·신규 lint경고0이다. 최초138/247 시험과 중복이 있으므로 합산하지 않는다. 실제5캠페인의 TEST/selector가 모두 닫힌 상태에서 대조 계획·코드·sourceSHA·노출감사를 GitHub에 사전 등록하고, 학습 모델·기간·선정 기준은 변경하지 않았다.

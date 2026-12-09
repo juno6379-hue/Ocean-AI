@@ -1,10 +1,10 @@
 {
   "schema_version": "fusion-implementation-and-verification-manifest-1",
-  "as_of": "2026-12-09T13:14:21.478307+00:00",
+  "as_of": "2026-12-09T13:39:25.946938+00:00",
   "changed_source_files": [
     {
       "path": "ocean-ai-platform/backend/app/api/routes_prediction_lab.py",
-      "sha256": "5eb32837a80bd52a26d498586e02c7f7e9d7d9d9a3a06dbc4a47efd48c30b589"
+      "sha256": "36bd4fffee8d6746439faea208c113b04661c833bf15102b951959d06ec21119"
     },
     {
       "path": "ocean-ai-platform/backend/app/ml/fusion/__init__.py",
@@ -27,12 +27,16 @@
       "sha256": "452c43778cebba0c8adfaa1e31684635cd04c24f2cdc27fd02685cc7da8aea5e"
     },
     {
+      "path": "ocean-ai-platform/backend/app/scripts/fusion_direct_contrasts.py",
+      "sha256": "cb7e427a016ba1598175306b24d0e9bfb6058846f86e20e71b13fb0eadea33c2"
+    },
+    {
       "path": "ocean-ai-platform/backend/app/scripts/prepare_fusion_datasets.py",
       "sha256": "4d764dcd518597ae093ae328cec614ac26d0c5d500cfa9764996de581a5e4017"
     },
     {
       "path": "ocean-ai-platform/backend/app/scripts/publish_fusion_model_reports.py",
-      "sha256": "fc7070e8f57c069a073f57d0e47793ab98cd1c477891a3727c6d0d1ced704ca0"
+      "sha256": "ef9a97e06762e25bcbf3e5280e6829d7b479f2ba97e95728994a3bbe0ce4c657"
     },
     {
       "path": "ocean-ai-platform/backend/app/scripts/run_fusion_benchmark.py",
@@ -49,6 +53,10 @@
     {
       "path": "ocean-ai-platform/backend/app/services/fusion_benchmark.py",
       "sha256": "5a8a73d4808b093ccad87ddd917d6511e7dd1260cee0ac5f847baf0a39ea0baf"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/services/fusion_contrasts.py",
+      "sha256": "309d3de812125668a6e77d972ab9d77690120ba57e7049740e075a831aefd224"
     },
     {
       "path": "ocean-ai-platform/backend/app/services/fusion_dataset.py",
@@ -72,11 +80,15 @@
     },
     {
       "path": "ocean-ai-platform/backend/app/services/fusion_workspace.py",
-      "sha256": "38509ec092e02891d93031cffb3593c7e1f6d4388ac959198320f5ba91781612"
+      "sha256": "f878996597953eedf523bff05fef6ff60a60bc78b002587006976a60e4b7ce60"
     },
     {
       "path": "ocean-ai-platform/backend/tests/test_fusion_benchmark.py",
       "sha256": "1645b895585d34365dcd01184b2aa6c995c761028cb7392871d3515843af0efd"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_contrasts.py",
+      "sha256": "c6c10ee1922651f7b814d44273cfd3134c19ba7b30be8a1dd3f7a6d34d115b1c"
     },
     {
       "path": "ocean-ai-platform/backend/tests/test_fusion_dataset.py",
@@ -88,7 +100,7 @@
     },
     {
       "path": "ocean-ai-platform/backend/tests/test_fusion_model_routes.py",
-      "sha256": "2938438769bb2a6d1f27d7e8b2651c78c959008850b595577d2575b87e3f9062"
+      "sha256": "9a58d562e8ad4528ecf5f8376b91f9e314beeadf4c7ec9e2ef95ea537adb086f"
     },
     {
       "path": "ocean-ai-platform/backend/tests/test_fusion_models.py",
@@ -116,15 +128,23 @@
     },
     {
       "path": "ocean-ai-platform/backend/tests/test_publish_fusion_model_reports.py",
-      "sha256": "8c2979bc03d1822d0d2093269c51b9f7bf6423737003c10c0552abbcc8d25f6f"
+      "sha256": "331228c2c6d7d27e622840c846ec53d65e1b41fb8c9d326f599f4536705d8fb0"
     },
     {
       "path": "ocean-ai-platform/frontend/src/components/AllObservationModelWorkspace.tsx",
       "sha256": "dc6ed2bd72bc2f6b53b7c748aa446e3767301753dafd0c10234afe08ae01337e"
     },
     {
+      "path": "ocean-ai-platform/frontend/src/components/FusionContrastPanel.tsx",
+      "sha256": "8b2e58ea7e50dafbffb6b4fb515d6c9cac65caddcfa0310f72654cc0dbb2544b"
+    },
+    {
       "path": "ocean-ai-platform/frontend/src/components/FusionModelWorkspace.tsx",
-      "sha256": "f46b26535fc0d9f009925e61ad7bb3bbfa8ed7499d8ef9cd8e5ce9683d4c5c30"
+      "sha256": "55fabcf3f1f9c9d891a9685605ced01b31e3da9498c77c4e185b8811afb6290b"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/src/data/fusionContrasts.ts",
+      "sha256": "4eb63908ce759f0dd89807c836abc38752abf9eeffb4a61ea03e828b19eedfe0"
     },
     {
       "path": "ocean-ai-platform/frontend/src/data/fusionModels.ts",
@@ -132,15 +152,19 @@
     },
     {
       "path": "ocean-ai-platform/frontend/src/data/predictionLab.ts",
-      "sha256": "f5912003a37a9e11b4aef3dd53ce45ddf2ffa2a02b057f72dce1f1f1efb0e8b1"
+      "sha256": "d873e07c1f4b8a0717605e3f91bbecd9fb3d351c996d382b017ac504697a85b4"
     },
     {
       "path": "ocean-ai-platform/frontend/src/pages/Forecasting.tsx",
       "sha256": "71336613d146ea7b927a84d4f067ddbc2c4f857da98f0047ca520b17067a369e"
     },
     {
+      "path": "ocean-ai-platform/frontend/tests/fusion-contrasts.test.mjs",
+      "sha256": "6b46ef518df68cb61e4c768ef493eced3bf026f15ea9ace532d63c591b85d7d5"
+    },
+    {
       "path": "ocean-ai-platform/frontend/tests/fusion-models.test.mjs",
-      "sha256": "b68bb12ef4df9604117a1c5fa96795001c5f514cfcfb1e21c6016409ee9973c8"
+      "sha256": "b118717e07f81405973617a3432a29a3a3f4e572737a90163413b512c2d106d1"
     }
   ],
   "verification": {
@@ -149,13 +173,13 @@
       "skipped": 1
     },
     "frontend_full": {
-      "passed": 247
+      "passed": 251
     },
     "fusion_targeted": {
-      "passed": 138
+      "passed": 153
     },
     "frontend_fusion": {
-      "passed": 8
+      "passed": 12
     },
     "build": "PASS",
     "lint": {
@@ -170,11 +194,11 @@
   },
   "private_log_hashes": {
     "backend-regression.log": "875a7a8a865c9abc39736e53c6d3fbd25cc15660652e6bbb29f13c9edbca90d3",
-    "frontend-regression.log": "5ffb6231559c66ef825a13758eb02eef6ab1fde54a81330f84766e465a724591",
-    "frontend-build-final.log": "002f456731a1f69ddc775ddde2b7df4f70d086d5504ef96b0ab56a448baa6dfe",
+    "frontend-regression-final.log": "586a8c26a25f63ee6b42564ee3318ea5b30779f5c17c465e6cf8f63bd04353d4",
+    "frontend-build-final.log": "877024556470c35e98bd1e3a45e797fcf2b0453a2907a13693aad3723a917ebd",
     "frontend-lint-final.log": "ed23b79be9e4c892b3c07b4bb08aaed18c8129def50b1119a0f8e36d7699fda1",
-    "fusion-final-tests.log": "501d2301305275720402fb20fcacbaada43dc962344a89984c1d5ac9548bb6e2",
-    "frontend-fusion-final.log": "65a2f7c36a5003fa98fe0c315b601c57bd20676c5639e3865ace3f659e1fffef"
+    "fusion-final-tests.log": "2f83e8c852241dac5480bbd974365d590ddc1d8dacd41c1c1498ce1be400c633",
+    "frontend-fusion-with-contrasts.log": "f5633313e9cd6fb89091bee2ba0a6b50154ae989f4f211e0e39e318375d4673c"
   },
   "private_evidence_hashes": {
     "holdout-and-final-verifier-implementation-verification.json": "4d9fb8ed6992e9d56a104767bd8a3a74d774637902609a7d1f35c1f3dff70366",
@@ -187,5 +211,49 @@
   },
   "actual_training_status": "RUNNING_NOT_ALL_TESTS_CLOSED",
   "operational_writes": 0,
-  "raw_observation_rows_or_weights_committed": false
+  "raw_observation_rows_or_weights_committed": false,
+  "pretest_public_registration": {
+    "name": "pretest-public-registration.json",
+    "sha256": "5a1319d1d308f064fadbd459926509cfb1ad708616bccb82422d4fef14a99e03",
+    "as_of": "2026-12-09T13:39:25.946938+00:00",
+    "git_parent": "2991b1ed8c23b2b60871843821afa1114464e4d3",
+    "contrast_plan_sha256": "7bea504edf53ffc4f2fdc3665288dd6fd99db97e93f65ca2935b17a9e4d729e9",
+    "campaigns": [
+      {
+        "campaign_id": "fusion-0424cecdc4bb1b44f066c42a",
+        "completed_candidates": 120,
+        "test_evaluated": false,
+        "selection_frozen": false,
+        "status_snapshot_sha256": "9cc82843f0697abb3af9a03793a72f191d23260beaea958e0fc24bc47ee01085"
+      },
+      {
+        "campaign_id": "fusion-045e39d3347137daae90d4b5",
+        "completed_candidates": 103,
+        "test_evaluated": false,
+        "selection_frozen": false,
+        "status_snapshot_sha256": "558c5ec4c70abf4feb5d71f9bbd7cc597c7872893c8fc37a1ddb626696e59cdd"
+      },
+      {
+        "campaign_id": "fusion-13dff8e43bf2972e29cb041c",
+        "completed_candidates": 94,
+        "test_evaluated": false,
+        "selection_frozen": false,
+        "status_snapshot_sha256": "678f73bf968867c78e9162b6043b4490ffaf05e1f72e7add85d6709e0e10ffe2"
+      },
+      {
+        "campaign_id": "fusion-b8bb720ecc81174871e4ff8a",
+        "completed_candidates": 97,
+        "test_evaluated": false,
+        "selection_frozen": false,
+        "status_snapshot_sha256": "59193ce6c260db86aacfc2fc9d2bf671c60139b11a98aa231b5253ab1384305b"
+      },
+      {
+        "campaign_id": "fusion-bc3cec6d022d376b5da95748",
+        "completed_candidates": 100,
+        "test_evaluated": false,
+        "selection_frozen": false,
+        "status_snapshot_sha256": "4dd3c67b8d73a5e825de51da11fde2cf5cf41b2d197edeb6d2c938d65159ec8e"
+      }
+    ]
+  }
 }

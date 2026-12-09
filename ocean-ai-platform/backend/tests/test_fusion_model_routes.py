@@ -48,6 +48,18 @@ def test_reconciliation_is_read_only_and_uses_the_same_development_guard(client,
     assert c.get('/api/prediction-lab/fusion/reconciliation',headers={'Cookie':'operator=fixture'}).status_code==401
 
 
+def test_direct_contrasts_remain_read_only_and_unready_is_not_zero_success(client,monkeypatch):
+    from app.services import fusion_workspace
+    c,_=client
+    def pending(cid):raise lab.LabError('FUSION_CONTRAST_NOT_READY',409)
+    monkeypatch.setattr(fusion_workspace,'contrasts',pending)
+    path=f'/api/prediction-lab/fusion/campaigns/{ID}/contrasts'
+    assert c.get(path).status_code==409
+    assert c.get(path+'?compute=true').status_code==422
+    assert c.post(path).status_code==405
+    assert c.get(path,headers={'Authorization':'Bearer operator'}).status_code==401
+
+
 def test_comparison_uses_isolated_session_and_exact_scope(client):
     c,calls=client
     result=c.post(f'/api/prediction-lab/sessions/plab-fixture/fusion/{ID}/compare',json=body(),headers={'X-Prediction-Lab-Token':TOKEN})

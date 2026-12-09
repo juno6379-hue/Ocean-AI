@@ -24,6 +24,16 @@ def sha(path):
 def read(path):return json.loads(Path(path).read_bytes())
 
 
+def training_times(model):
+    nodes=model['training_summary'].get('node_summaries',[])
+    def total(*keys):
+        values=[next((n['training_summary'][k] for k in keys if n['training_summary'].get(k)is not None),None)for n in nodes]
+        return sum(values)if values and all(isinstance(v,(int,float))and not isinstance(v,bool)and v>=0 for v in values)else None
+    return dict(candidate_elapsed_seconds=model['elapsed_seconds'],
+        fit_call_seconds_sum=total('fit_seconds','training_seconds'),
+        epoch_training_wall_seconds_sum=total('training_wall_seconds'))
+
+
 def reviewed(campaign, evidence, report=None):
     path=Path(evidence)/('independent-fusion-campaign-'+campaign['campaign_id']+'.json')
     if not path.is_file():return None
@@ -43,6 +53,19 @@ def reviewed(campaign, evidence, report=None):
     return dict(name=path.name,sha256=sha(path),checks=proof.get('checks'),
                 actual_fresh_reloads=proof.get('actual_fresh_reloads'),
                 hyperparameter_summary=proof.get('hyperparameter_summary',{}))
+
+
+def reviewed_confidence(campaign,evidence,reliability_sha256):
+    path=Path(evidence)/('independent-fusion-confidence-http-'+campaign['campaign_id']+'.json')
+    if not path.is_file():return None
+    proof=read(path)
+    if (proof.get('status')!='PASS' or proof.get('campaign_id')!=campaign['campaign_id']
+        or proof.get('report_sha256')!=campaign['report_sha256']
+        or proof.get('reliability_sha256')!=reliability_sha256
+        or any(proof.get(k)is not True for k in ('stratified_verified','confidence_verified','contrasts_verified'))):
+        raise ValueError('FUSION_CONFIDENCE_REVIEW_BINDING_MISMATCH')
+    return dict(name=path.name,sha256=sha(path),checks=proof.get('checks'),
+        contrast_result_sha256=proof.get('contrast_result_sha256'),contrast_rows=proof.get('contrast_rows'))
 
 
 def collect(*, root=None, evidence=EVIDENCE):
@@ -65,7 +88,9 @@ def collect(*, root=None, evidence=EVIDENCE):
                 report_path=directory/'report.json'
                 if sha(report_path)!=c['report_sha256']:raise ValueError('FUSION_PUBLICATION_REPORT_CHANGED')
                 report=read(report_path);proof=reviewed(c,evidence,report)
-                analysis=workspace.reliability(c['campaign_id'],root=root)['analysis']
+                view=workspace.reliability(c['campaign_id'],root=root);analysis=view['analysis']
+                confidence_review=reviewed_confidence(c,evidence,view['reliability_sha256'])
+                case['confidence_independent_review']=confidence_review or {'status':'PENDING_NOT_PUBLISHED'}
                 if (report['selected_by_node_horizon']!=c['selected_by_node_horizon']
                     or report['selected_by_horizon']!=c['selected_by_horizon']
                     or report['dataset_id']!=c['dataset']['dataset_id']
@@ -94,18 +119,21 @@ def collect(*, root=None, evidence=EVIDENCE):
                                 horizon_minutes=metric['horizon_minutes'],split='TEST',samples=metric['samples'],
                                 mae=metric['mae'],rmse=metric['rmse'],bias=metric.get('bias'),r2=metric.get('r2'),
                                 component_bias_json=json.dumps(metric.get('component_bias')),
+                                unit=metric.get('unit','NATIVE_NUMERIC_UNAPPROVED'),
+                                metric_semantics_version=model['test']['metric_semantics_version'],
+                                error_definition=metric['error_definition'],bias_definition=metric['bias_definition'],
                                 skill_vs_persistence=metric.get('skill_vs_persistence'),
                                 validation_selected_group=report['selected_by_node_horizon'][node['node_id']][str(metric['horizon_minutes'])]==spec['group_id'],
                                 train_origins=model['train_rows'],validation_origins=model['validation_rows'],
-                                train_seconds=model['elapsed_seconds'],training_trace_json=json.dumps(traces,sort_keys=True),
+                                **training_times(model),training_trace_json=json.dumps(traces,sort_keys=True),
                                 artifact_sha256s_json=json.dumps([a['sha256']for a in model['artifacts']]),
                                 independent_receipt_sha256=proof['sha256']))
                 groups={g['group_id']:g for g in report['groups']}
-                for row in analysis['rows']:
+                for row in analysis['rows'] if confidence_review else []:
                     g=groups[row['model_key']]
                     stratified.append(dict(**identity,**row,family=g['family'],scope=g['scope'],
                         feature_set=g['feature_set'],parameters_json=json.dumps(g['parameters'],sort_keys=True)))
-                for station,grouped in [('ALL_NODES_MACRO',analysis['confidence']),*analysis['confidence_by_station'].items()]:
+                for station,grouped in ([('ALL_NODES_MACRO',analysis['confidence']),*analysis['confidence_by_station'].items()] if confidence_review else []):
                     for group_id,records in grouped.items():
                         g=groups[group_id]
                         for block in records:
@@ -134,7 +162,7 @@ def collect(*, root=None, evidence=EVIDENCE):
 
 
 def csv_parts(docs,stem,rows):
-    allowed={'49_FUSION_MODEL_METRICS','49_FUSION_STRATIFIED_METRICS','49_FUSION_MODEL_CONFIDENCE'}
+    allowed={'49_FUSION_MODEL_METRICS','49_FUSION_STRATIFIED_METRICS','49_FUSION_MODEL_CONFIDENCE','49_FUSION_DIRECT_CONTRASTS'}
     if stem not in allowed:raise ValueError('FUSION_PUBLICATION_FILENAME_INVALID')
     parts=[]
     for offset in range(0,len(rows),MAX_ROWS):
@@ -155,6 +183,34 @@ def publish(repo,*,root=None,evidence=EVIDENCE):
     if not(docs/'README.md').is_file()or not(repo/'ocean-ai-platform/backend').is_dir():raise ValueError('EXPECTED_OCEAN_AI_REPOSITORY')
     if docs.is_symlink()or getattr(docs,'is_junction',lambda:False)():raise ValueError('FUSION_PUBLICATION_REPARSE_REJECTED')
     summary,models,stratified,confidence=collect(root=root,evidence=evidence)
+    if (Path(evidence)/'contrasts/plan.json').is_file():
+        from app.services import fusion_contrasts
+        plan_path,plan=fusion_contrasts._plan(Path(evidence)/'contrasts')
+        def public_strings(value):
+            if isinstance(value,dict):return all(public_strings(k)and public_strings(v)for k,v in value.items())
+            if isinstance(value,list):return all(map(public_strings,value))
+            if isinstance(value,str):return not any(x in value for x in ('D:\\','C:\\','D:/','C:/','prediction-lab-','sk-proj-'))
+            return True
+        if not public_strings(plan):raise ValueError('FUSION_CONTRAST_PLAN_PRIVATE_FIELD_REJECTED')
+        path=docs/'49_FUSION_DIRECT_CONTRAST_PLAN.json'
+        if path.is_symlink()or getattr(path,'is_junction',lambda:False)():raise ValueError('FUSION_PUBLICATION_REPARSE_REJECTED')
+        path.write_bytes(plan_path.read_bytes())
+        summary['contrast_pretest_plan']=dict(name=path.name,sha256=sha(path),plan_id=plan['plan_id'])
+    direct=[]
+    for case in summary['cases']:
+        proof=case.get('confidence_independent_review',{})
+        if not case['independently_verified'] or not proof.get('contrast_result_sha256'):continue
+        value=workspace.contrasts(case['campaign_id'],root=root,output_root=Path(evidence)/'contrasts')
+        if (value['result_sha256']!=proof['contrast_result_sha256'] or len(value['rows'])!=proof['contrast_rows']
+            or value['report_sha256']!=case['report_sha256']):raise ValueError('FUSION_DIRECT_CONTRAST_REVIEW_CHANGED')
+        case['direct_contrasts']=dict(result_sha256=value['result_sha256'],contrast_plan_sha256=value['contrast_plan_sha256'],
+            definitions=value['contrasts'],rows=len(value['rows']))
+        for row in value['rows']:
+            direct.append(dict(campaign_id=case['campaign_id'],dataset_id=value['dataset_id'],
+                dataset_manifest_sha256=value['dataset_manifest_sha256'],report_sha256=value['report_sha256'],
+                contrast_plan_sha256=value['contrast_plan_sha256'],result_sha256=value['result_sha256'],
+                target_type=value['target_type'],target_components_json=json.dumps(value['target_components']),
+                clock_basis=value['clock_basis'],source_units_approved=False,**row))
     if (Path(evidence)/'readiness-reconciliation.json').is_file():
         readiness=workspace.reconciliation(data_root=evidence)
         readiness_path=docs/'49_FUSION_INPUT_READINESS.json'
@@ -164,8 +220,10 @@ def publish(repo,*,root=None,evidence=EVIDENCE):
         summary['input_readiness']=dict(name=readiness_path.name,sha256=sha(readiness_path),
             station_entities=readiness['station_entity_count'],classification_counts=readiness['classification_counts'])
     summary['csv_files']={stem:csv_parts(docs,stem,rows)for stem,rows in [
-        ('49_FUSION_MODEL_METRICS',models),('49_FUSION_STRATIFIED_METRICS',stratified),('49_FUSION_MODEL_CONFIDENCE',confidence)]}
+        ('49_FUSION_MODEL_METRICS',models),('49_FUSION_STRATIFIED_METRICS',stratified),('49_FUSION_MODEL_CONFIDENCE',confidence),
+        ('49_FUSION_DIRECT_CONTRASTS',direct)]}
     summary['metric_rows']=len(models);summary['stratified_rows']=len(stratified);summary['confidence_rows']=len(confidence)
+    summary['direct_contrast_rows']=len(direct)
     (docs/'49_FUSION_MODEL_PROGRESS.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8',newline='\n')
     current=read(docs/'current_status.json');current['fusion_typed_spatial_comparison']=summary
     current['scope']='repository docs/01 through docs/49 plus operations recovery appendix85'

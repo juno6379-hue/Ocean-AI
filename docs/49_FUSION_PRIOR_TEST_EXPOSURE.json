@@ -1,0 +1,291 @@
+{
+  "schema_version": "fusion-prior-test-exposure-audit-1",
+  "as_of": "2026-12-09T13:32:12.998458+00:00",
+  "scope": "COMPLETED_REPORT_METADATA_OF_ONE_ACTIVE_PRIOR_SCALAR_CAMPAIGN_NOT_EXHAUSTIVE_PROJECT_HISTORY",
+  "prior_plan_sha256": "cfd91632443e8f568bea44c9c7ef4e3abd35bdc7b9243cfb4ac6cfbdf9e86ae0",
+  "prior_status_snapshot_sha256": "b6262220e8ce81e4ed66ec2d7e8eadc3f309d43704d74841637b4baabefc3635",
+  "matches": [
+    {
+      "dataset_id": "fusion-1b839c50be537f91d8c91d8a",
+      "target_type": "SCALAR",
+      "new_target": "WATER_TEMP",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-1f84209fbd512addc183",
+      "prior_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+      "prior_completed_at": "2026-12-09T11:07:04.823968+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    },
+    {
+      "dataset_id": "fusion-1b839c50be537f91d8c91d8a",
+      "target_type": "SCALAR",
+      "new_target": "WATER_TEMP",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "AIR_PRES",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-7bb3d733b45e30062af9",
+      "prior_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+      "prior_completed_at": "2026-12-09T13:01:57.682802+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    },
+    {
+      "dataset_id": "fusion-6ffe94e025a0c8181631d359",
+      "target_type": "SCALAR",
+      "new_target": "SALINITY",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-1f84209fbd512addc183",
+      "prior_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+      "prior_completed_at": "2026-12-09T11:07:04.823968+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    },
+    {
+      "dataset_id": "fusion-6ffe94e025a0c8181631d359",
+      "target_type": "SCALAR",
+      "new_target": "SALINITY",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "AIR_PRES",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-7bb3d733b45e30062af9",
+      "prior_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+      "prior_completed_at": "2026-12-09T13:01:57.682802+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    },
+    {
+      "dataset_id": "fusion-f7690dfe62839409a18354db",
+      "target_type": "SCALAR",
+      "new_target": "CURRENT_SPEED",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-1f84209fbd512addc183",
+      "prior_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+      "prior_completed_at": "2026-12-09T11:07:04.823968+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    },
+    {
+      "dataset_id": "fusion-f7690dfe62839409a18354db",
+      "target_type": "SCALAR",
+      "new_target": "CURRENT_SPEED",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "AIR_PRES",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-7bb3d733b45e30062af9",
+      "prior_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+      "prior_completed_at": "2026-12-09T13:01:57.682802+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    },
+    {
+      "dataset_id": "fusion-a7b273f322f0b976d2009e89",
+      "target_type": "CIRCULAR",
+      "new_target": "CURRENT_DIRECT",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-1f84209fbd512addc183",
+      "prior_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+      "prior_completed_at": "2026-12-09T11:07:04.823968+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    },
+    {
+      "dataset_id": "fusion-a7b273f322f0b976d2009e89",
+      "target_type": "CIRCULAR",
+      "new_target": "CURRENT_DIRECT",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "AIR_PRES",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-7bb3d733b45e30062af9",
+      "prior_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+      "prior_completed_at": "2026-12-09T13:01:57.682802+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    },
+    {
+      "dataset_id": "fusion-4d2427329f0b56282e69a7bc",
+      "target_type": "VECTOR",
+      "new_target": "CURRENT_SPEED",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-1f84209fbd512addc183",
+      "prior_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+      "prior_completed_at": "2026-12-09T11:07:04.823968+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    },
+    {
+      "dataset_id": "fusion-4d2427329f0b56282e69a7bc",
+      "target_type": "VECTOR",
+      "new_target": "CURRENT_SPEED",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "AIR_PRES",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "prior_campaign_id": "abench-cfd91632443e8f568bea44c9",
+      "prior_task_id": "channel-7bb3d733b45e30062af9",
+      "prior_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+      "prior_completed_at": "2026-12-09T13:01:57.682802+00:00",
+      "prior_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "status": "EXACT_NATIVE_SOURCE_CODE_ITEM_GRAIN_AND_DATE_RANGE_REUSED",
+      "actual_new_test_values_decoded": false,
+      "eligible_pair_intersection_status": "NOT_MEASURED_BEFORE_NEW_TEST_RELEASE",
+      "prior_report_fresh_sha_verified": true
+    }
+  ],
+  "project_wide_fresh_blind_test_claimed": false,
+  "within_new_study_test_used_for_fit_or_selection": false,
+  "matched_rows_are_metadata_not_observation_records": true,
+  "new_test_values_decoded": 0,
+  "model_fits": 0,
+  "operational_writes": 0,
+  "limitations": [
+    "Exact source/code/item/grain and date overlap is established; identical derived values and eligible pairs require post-release accounting.",
+    "A continuing prior study can expose more overlapping source periods after this checkpoint.",
+    "No source files or held-out arrays were opened to construct this metadata audit."
+  ],
+  "independent_source_choice_crosscheck_sha256": "5a22c4e41a7df55690ca47cebeed651f5a46c61b17b464c49c4fb0df7429e8a2"
+}

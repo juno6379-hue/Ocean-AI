@@ -94,6 +94,16 @@ def reconciliation(*, data_root=None):
     return dict(**value,markers=markers())
 
 
+def contrasts(campaign_id, *, root=None, output_root=None):
+    from app.services import fusion_contrasts
+    try:
+        return fusion_contrasts.public_result(campaign_id,benchmark_root=root,output_root=output_root)
+    except fusion_contrasts.ContrastError as exc:
+        code='FUSION_CONTRAST_NOT_READY' if exc.code in {
+            'CONTRAST_TEST_NOT_READY','CONTRAST_RESULT_NOT_READY','CONTRAST_PRETEST_PLAN_NOT_FOUND'} else exc.code
+        raise LabError(code,409) from exc
+
+
 def recovery(*, data_root=None):
     path=Path(data_root or DATA_ROOT)/'recovery-inventory.json'
     if not path.is_file():raise LabError('FUSION_RECOVERY_INVENTORY_NOT_PREPARED',409)

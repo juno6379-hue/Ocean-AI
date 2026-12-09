@@ -225,6 +225,12 @@ def get_fusion_reliability(campaign_id:str):
     return call(fusion_workspace.reliability,campaign_id)
 
 
+@router.get('/fusion/campaigns/{campaign_id}/contrasts')
+def get_fusion_contrasts(campaign_id:str):
+    from app.services import fusion_workspace
+    return call(fusion_workspace.contrasts,campaign_id)
+
+
 @router.post('/sessions/{lab_id}/fusion/{campaign_id}/compare')
 def post_fusion_compare(lab_id:str,campaign_id:str,body:FusionCompareBody,credential:str=Depends(token)):
     from app.services import fusion_benchmark

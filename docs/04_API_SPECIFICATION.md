@@ -490,3 +490,6 @@ bootstrap 300초·256개, session 4시간·64개, session 처리 128개 제한�
 | `/sessions/{lab_id}/fusion/{campaign_id}/compare` | POST | memory capability `X-Prediction-Lab-Token`. `{expected_report_sha256,model_ids,node_index,horizon_hours,split,limit,offset}`. 모델1~30,행1~2000; 정확한 관측소·1/6/24h·VAL 또는 선정 후 TEST |
 
 캠페인 ID는 `fusion-`+24hex다. 비교 결과는 원문 native origin/target·pair ID·실측/모델별 예측의 실제 성분·같은 전체 평가 모집단의 지표와 manifest/report/comparison SHA를 포함한다. 표시 페이지의 지표로 바꾸지 않는다. 방향은 sin/cos·wrapped degree, 벡터는 조건부 숫자 X/Y 성분으로 유지하며 임의의 동/북 승인이나 선형 방향 R²를 만들지 않는다. 자세한 프로토콜·실제 실행 증거와 한계는 [49](49_FUSION_TYPED_SPATIAL_MODEL_COMPARISON.md)를 따른다.
+
+
+추가 GET `/api/prediction-lab/fusion/campaigns/{campaign_id}/contrasts`는 TEST 전 봉인한16대조·576개 집계행을 반환한다. 같은 report/selector/원예측/자체계획·source·결과SHA를 검증하며 계산/fit/선정 쓰기 없이 조회한다. 결과 준비 전409 `FUSION_CONTRAST_NOT_READY`, 변경된 근거409, 추가 query422·운영 Authorization/cookie401이다. `reference_rmse/candidate_rmse/rmse_improvement/skill_vs_reference`와 점별95% 구간의 기준은 개별 대조군이다.
