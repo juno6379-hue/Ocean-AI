@@ -11,6 +11,13 @@ export type LabRun={run_id:string;status:'QUEUED'|'RUNNING'|'SUCCEEDED'|'FAILED'
 export type LabCompare={rows:{target_time:string;origin_time:string;actual:(number|null)[];persistence:number[];prediction:number[];error:(number|null)[];[key:string]:unknown}[];metrics:any;[key:string]:any};
 export const predictionKindLabels:Record<PredictionKind,string>={TIDE:'조위',CURRENT:'해수유동',WATER_TEMP:'수온'};
 export const modelLabel=(method:string)=>({PERSISTENCE:'Persistence · 관측값 유지',RIDGE:'Ridge · 선형 자기회귀',HIST_GRADIENT_BOOSTING:'HistGradientBoosting · 비선형',HISTGRADIENTBOOSTING:'HistGradientBoosting · 비선형'}[method]||method);
+export const extensionModelNotes:Record<string,string>={
+ ARIMA:'TRAIN에서 계수를 적합하고 각 기준시각의 과거 창으로 상태를 계산합니다. 미래 실측으로 재적합하지 않습니다.',
+ SARIMAX:'외생변수 없는 계절 상태공간 실험입니다. 계절 주기는 native 관측 단계이며 천문조나 기상 예보를 뜻하지 않습니다.',
+ TFT:'변수 선택·게이트·LSTM·시간 Attention을 사용합니다. 알려진 미래 입력은 상대시간·선택 지평이며 미래 실측은 제외합니다.',
+ iTransformer:'변수를 토큰으로 Attention을 수행합니다. 단일 변수는 토큰 1개이며 다변량·공간 분석 효과를 주장하지 않습니다.'
+};
+export function extensionModelPreset(context:LabContext){return ['Persistence','SeasonalNaive','Ridge','ARIMA','SARIMAX','TFT','iTransformer'].filter(id=>context.methods.some(method=>method.id===id&&method.status==='AVAILABLE'));}
 export const sha256=(value:unknown):value is string=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
 const object=(value:unknown):value is Record<string,any>=>Boolean(value)&&typeof value==='object'&&!Array.isArray(value);
 const identifier=(value:unknown):value is string=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(value);
@@ -74,7 +81,7 @@ export function readLabAnomaly(value:any,run:LabRun){
 }
 export function readLabHistory(value:any){
  if(!object(value)||value.schema_version!=='prediction-lab-history-1'||!validLabMarkers(value.markers)||!Array.isArray(value.runs)||value.runs.length>50||value.returned_rows!==value.runs.length||value.limit!==50)throw new Error('서버 보존 학습 이력의 읽기 전용 계약을 확인하지 못했습니다.');
- for(const row of value.runs)if(!object(row)||!identifier(row.run_id)||!['QUEUED','RUNNING','SUCCEEDED','FAILED','INVALID'].includes(row.status)||row.read_only!==true||row.development_only!==true||row.production_eligible!==false||['lab_id','lab_token','token','token_hash','token_sha256'].some(key=>key in row)||!['VERIFIED','NOT_COMPLETED','INVALID'].includes(row.integrity)||(row.status==='SUCCEEDED'&&(!sha256(row.snapshot_sha256)||row.integrity!=='VERIFIED')))throw new Error('서버 이력에 검증되지 않은 결과나 쓰기 권한 정보가 포함되었습니다.');return value;
+ for(const row of value.runs)if(!object(row)||!identifier(row.run_id)||!['QUEUED','RUNNING','SUCCEEDED','FAILED','INTERRUPTED','INVALID'].includes(row.status)||row.read_only!==true||row.development_only!==true||row.production_eligible!==false||['lab_id','lab_token','token','token_hash','token_sha256'].some(key=>key in row)||!['VERIFIED','NOT_COMPLETED','INVALID'].includes(row.integrity)||(row.status==='INTERRUPTED'&&(row.integrity!=='NOT_COMPLETED'||row.invalid_reason!=='WORKER_INTERRUPTED'))||(row.status==='SUCCEEDED'&&(!sha256(row.snapshot_sha256)||row.integrity!=='VERIFIED')))throw new Error('서버 이력에 검증되지 않은 결과나 쓰기 권한 정보가 포함되었습니다.');return value;
 }
 export function draftForChoice(choice:LabChoice,cutoff?:string):LabDraft {
  const start=nativeLiteral(choice.available_start),availableEnd=nativeLiteral(String(choice.default_config?.end||choice.available_end));

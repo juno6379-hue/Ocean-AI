@@ -55,7 +55,7 @@ class RunBody(EmptyBody):
     horizons_minutes:list[StrictInt]|None=None
     alphas:list[StrictFloat]=Field(default_factory=lambda:[.1,1.,10.],max_length=4)
     current_encoding:Literal['RAW_SCALAR','RAW_POLAR_NUMERIC_DEGREES_CONDITIONAL']='RAW_SCALAR'
-    model_ids:list[str]=Field(default_factory=lambda:['Persistence','Ridge','HistGradientBoosting'],max_length=14)
+    model_ids:list[str]=Field(default_factory=lambda:['Persistence','Ridge','HistGradientBoosting'],max_length=18)
     device:Literal['CPU','GPU']='CPU'
     epochs:StrictInt=5
     seasonal_period_minutes:StrictInt=1440

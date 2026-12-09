@@ -1,8 +1,8 @@
 {
   "schema_version": "ocean-ai-documentation-status-2",
-  "as_of": "2026-12-09T04:32:36.941608+00:00",
+  "as_of": "2026-12-09T06:00:06.981717+00:00",
   "code_revision": null,
-  "scope": "repository docs/01 through docs/44 plus operations recovery appendix85",
+  "scope": "repository docs/01 through docs/45 plus operations recovery appendix85",
   "verification": {
     "backend_tests": {
       "passed": 1106,
@@ -1598,6 +1598,81 @@
       "actual-execution.json": "6cb9dfbcba53be8a67d463bcc9424000d7e2498cd771c4de09834cd442bc7bc6",
       "serving-anomaly-validation.json": "5780de0d81c96b4c93816386b9ba87c79a8d9e9cac907465deb9d6239a9c1561"
     },
-    "browser_pixel_limitation": "Windows Computer Use capture failed twice: window capture timed out: timed out waiting on channel. Real API, model replay and frontend regression passed; pixel comparison was not completed."
+    "browser_pixel_limitation": "Windows Computer Use capture failed twice: window capture timed out: timed out waiting on channel. Real API, model replay and frontend regression passed; pixel comparison was not completed.",
+    "historical_initial_experiment": true,
+    "superseded_by": "45_PREDICTION_EXTENSION_IMPLEMENTATION.md"
+  },
+  "prediction_lab_extension": {
+    "status": "FOUR_FAMILIES_IMPLEMENTED_ACTUAL_TRAIN_EVALUATION_TEST_SERVING_VERIFIED",
+    "checked_at": "2026-12-09T06:00:06.981717+00:00",
+    "documentation": "45_PREDICTION_EXTENSION_IMPLEMENTATION.md",
+    "results": "45_PREDICTION_EXTENSION_RESULTS.json",
+    "metrics": "45_PREDICTION_EXTENSION_METRICS.csv",
+    "new_forecast_families": [
+      "ARIMA",
+      "SARIMAX",
+      "TFT",
+      "iTransformer"
+    ],
+    "available_forecast_families": 18,
+    "actual_tasks": 3,
+    "new_configurations": 27,
+    "horizon_metric_rows": 261,
+    "maximum_horizon_minutes": 4320,
+    "selection": "VALIDATION_ONLY",
+    "test_used_to_reselect": false,
+    "neural_training_epochs": 3,
+    "lookback_steps": 24,
+    "tft_implementation": "APACHE_2_0_PYTORCH_ARCHITECTURE_ADAPTATION_POINT_HEAD_SPARSE_HORIZONS",
+    "itransformer_commit": "c2426e68ca13f74aaec08045c5c724d8ad328124",
+    "sarimax_exogenous_covariates": false,
+    "time_basis": "NATIVE_SOURCE_CLOCK_UNVERIFIED_TIMEZONE",
+    "physical_units_approved": false,
+    "forecast_quality_acceptance": "NOT_APPROVED_WATER_ARIMA_TEST_BELOW_PERSISTENCE_SARIMAX_WEAK",
+    "independent_checks": 1359420,
+    "raw_parquet_locators_checked": 106,
+    "official_statistical_forecast_comparisons": 456,
+    "new_family_actual_api_deploy_replay_future_verified": 4,
+    "rollback_verified": true,
+    "restart_replay_verified": true,
+    "operational_writes": 0,
+    "operational_model_count": 0,
+    "regression": {
+      "backend_full": {
+        "passed": 1281,
+        "failed": 1,
+        "skipped": 1,
+        "seconds": 457.31,
+        "failure": "Existing test_raw_forecast_development_server.py Windows folder os.replace WinError5"
+      },
+      "backend_failed_module_recheck": {
+        "passed": 20,
+        "failed": 0,
+        "seconds": 7.71,
+        "source_changed": false
+      },
+      "frontend_full": {
+        "passed": 211,
+        "failed": 0,
+        "skipped": 0
+      },
+      "build": "PASS",
+      "lint_errors": 0,
+      "existing_lint_warnings": 2
+    },
+    "browser_pixel_validation": "NOT_COMPLETED_WINDOW_CAPTURE_TIMEOUT",
+    "evidence_sha256": {
+      "actual-execution.json": "95d56f469436fbc5af7e9c9e36b586f133c28f4dbbf2aab77a8016733ca195de",
+      "actual-independent-verification.json": "47559186ee2ef29a894b5d11a5580530ac52f616439091e3a1613b22b35a38a7",
+      "frontend-strict-verification.json": "6265e3f807dc501592def47a370bd2cdad362ea3aefb2b3856177c196826f235",
+      "serving-validation.json": "f7251261e18b1abf9b01115659ce2af90b4d1d7ba0c219eae3a2a0e97e478192",
+      "final-delivery-validation.json": "13c0d7d931088e1856e2ab9a242006b595e34b096fa2dc86b6b8b90cd26e47e9",
+      "backend-full-regression.log": "31371effe8f048d8759e972a1e4d7a1efcbd94684a199912a3aa35f37b591983",
+      "backend-release-regression-recheck.log": "a6b703c5986e5ee54877dd90ec43ce1ec00019399ebfe16de00581dc7acbdc79",
+      "frontend-full-regression.log": "142a2dc8a00ecfb97a7f9f9c8d2cfa8ebc5ad246322f627a8b48d1e1e284a4dc",
+      "frontend-build.log": "e547d7ae37e67de9d3fbfa7ab406a1b92069e8828c991c1249d110a22a63a133",
+      "frontend-lint.log": "ed23b79be9e4c892b3c07b4bb08aaed18c8129def50b1119a0f8e36d7699fda1"
+    },
+    "strict_frontend_actual_response_packets": 24
   }
 }

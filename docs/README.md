@@ -1,10 +1,12 @@
 # Ocean-AI 현행 문서 안내
 
-기준일: **2026-12-09**. 이 폴더의 01~44 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 실제48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
+기준일: **2026-12-09**. 이 폴더의 01~45 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 최초48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md), 추가4종·27후보는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
 
 ## 현재 확인 결과
 
-12/9 **해양 예측 모델**(`/forecasting`)과 MLOps의 **학습·예측 비교**(`/mlops?workspace=prediction`)를 같은 실험실로 연결했다. 실제 조위·수온·고정 관측소 유동에14종 예측 모델·16개 설정을 각각 실행해 총48개 후보를 비교했다. 실제 분/시간 지평(최대72시간), Validation 선정·독립 TEST·시험 배포·실측/잔차 비교·미래 예측·Challenger/Rollback·서버 보존 이력을 검증했다. 전체 backend1204 passed/1 skipped, 최종 이력 묶음17 passed(중복 포함), frontend207 passed, build PASS다. 원천 물리 사실은 미승인이며 개발 결과는 운영 Registry와 분리한다. 수온Persistence 선정·72시간 유동 성능 미달·Harmonic 불안정과 미구현 모델은 [44](44_PREDICTION_MODEL_EVALUATION.md)를 확인한다.
+12/9 추가 지시의 **ARIMA/SARIMAX·TFT·iTransformer 4종**을 실제 구현하여 가용 예측 계열을 **18종**으로 확장했다. 동일 시간순 분할과 lookback24로 3업무·27설정 학습/평가를 실행했다. 신규4종 각각의 실제 HTTP 배포·재추론·미래 예측·Rollback, 재시작 유지와 1,359,420개 독립 수치 검사를 통과했다. frontend211건·build PASS. backend 전체1281건 통과/1건 실패/1건 제외 후 Windows 폴더 교체 오류가 났던 배포 모듈20건을 소스 변경 없이 재실행해 통과했다. 최초 실패와 화면 캡처 제한도 보존한다. 수온 ARIMA의 TEST 기준선 미달·SARIMAX의 큰 오차를 숨기지 않으며 운영 승인은 별도다. 최신 근거는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)를 따른다.
+
+최초 12/9 실험에서는 **해양 예측 모델**(`/forecasting`)과 MLOps의 **학습·예측 비교**(`/mlops?workspace=prediction`)를 같은 실험실로 연결했다. 실제 조위·수온·고정 관측소 유동에14종 예측 모델·16개 설정을 각각 실행해 총48개 후보를 비교했다. 실제 분/시간 지평(최대72시간), Validation 선정·독립 TEST·시험 배포·실측/잔차 비교·미래 예측·Challenger/Rollback·서버 보존 이력을 검증했다. 전체 backend1204 passed/1 skipped, 최종 이력 묶음17 passed(중복 포함), frontend207 passed, build PASS다. 원천 물리 사실은 미승인이며 개발 결과는 운영 Registry와 분리한다. 수온Persistence 선정·72시간 유동 성능 미달·Harmonic 불안정과 미구현 모델은 [44](44_PREDICTION_MODEL_EVALUATION.md)를 확인한다.
 
 12/7에는 A/B/C 에이전트의 화면 구현과 상호 검토 후 총괄이 전체 frontend **195건**, 관련 backend **63건**, TypeScript/Vite build와 실제 API 검증을 완료했다. 시설 유형별 기호·색상을 통일하고 관측소 코드와 이미지 바이트를 확인한 실제 공식 사진을 연결했다. 사진 확보 수와 미공개·공유·응답 실패는 [42](42_REFERENCE_UI_EXECUTION.md)를 따른다. 브라우저 자동조작은 현재 URL 검증 안전장치에서 중단되어 최종 화면 캡처·픽셀 대조는 미완료다. 이 작업에서 운영 DB 관측·승인·모델 자료는 변경하지 않았다.
 
@@ -86,3 +88,5 @@
 ## 상세 구현 및 과거 기록
 
 [승인 원천 계약과 모델 실행 연결](../ocean-ai-platform/docs/82_SOURCE_CONTRACT_AND_MODEL_EXECUTION_RELEASE.md)은 구현 세부 사항을 설명한다. [플랫폼 문서 폴더](../ocean-ai-platform/docs/)에는 날짜별 실행 기록과 과거 설계가 함께 보존되어 있다. 그 기록의 과거 완료율·건수·PID·경로를 현재 상태로 재사용하지 않는다. 현재 설치 절차는 이 폴더의 [02](02_SETUP_AND_INSTALLATION.md), API는 [04](04_API_SPECIFICATION.md), 운영 판정은 [24](24_P0_END_TO_END_PROGRESS.md)를 기준으로 확인한다.
+
+- [45. ARIMA/SARIMAX·TFT·iTransformer 실제 구현·27후보 평가](45_PREDICTION_EXTENSION_IMPLEMENTATION.md) · [지평별 CSV](45_PREDICTION_EXTENSION_METRICS.csv) · [정확한 실행 결과 JSON](45_PREDICTION_EXTENSION_RESULTS.json)

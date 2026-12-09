@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/google-research/google-research",
+  "commit": "5b09c22d73a9d35eb6c5d2a99b95677a45053466",
+  "upstream_file": "tft/libs/tft_model.py",
+  "upstream_sha256": "53f0046e12b9b79ffea096516b2278774e65d760df684f97600341b9abef9a2c",
+  "upstream_url": "https://raw.githubusercontent.com/google-research/google-research/5b09c22d73a9d35eb6c5d2a99b95677a45053466/tft/libs/tft_model.py",
+  "license": "Apache-2.0",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "paper": "https://arxiv.org/abs/1912.09363",
+  "implementation": "Independent PyTorch architecture adaptation; no upstream TensorFlow runtime or training scripts vendored.",
+  "deviations": [
+    "Point forecast trained by existing adapter MSE rather than original quantile output and quantile loss.",
+    "Selected irregular horizons use sparse decoder tokens with explicit relative native-time and interval features, rather than a dense regular decoder grid.",
+    "No absolute clock/calendar, future observed values or external future covariates supplied.",
+    "No source static covariates by default: zero input context with learned GRN constants."
+  ]
+}

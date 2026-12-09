@@ -1,0 +1,18 @@
+Temporal Fusion Transformer architecture reference
+
+Bryan Lim, Sercan O. Arik, Nicolas Loeff and Tomas Pfister:
+Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting.
+https://arxiv.org/abs/1912.09363
+
+Original TensorFlow implementation: Copyright 2026 The Google Research Authors.
+https://github.com/google-research/google-research/tree/5b09c22d73a9d35eb6c5d2a99b95677a45053466/tft
+Original implementation license: Apache License, Version 2.0 (see LICENSE).
+
+Ocean-AI modification notice:
+backend/app/ml/tft_forecaster.py is a new PyTorch architecture adaptation.
+No upstream TensorFlow runtime or training scripts are executed or included.
+It implements TFT variable selection, GRNs, gated residual paths, LSTM
+encoder/decoder, static enrichment and shared-value interpretable attention.
+It uses a point head for the existing adapter's MSE loss and sparse selected
+horizon tokens. It does not reproduce the original quantile benchmark.
+Exact references, hashes and deviations are recorded in provenance.json.

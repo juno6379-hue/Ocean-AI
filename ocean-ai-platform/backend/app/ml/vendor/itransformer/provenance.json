@@ -1,0 +1,134 @@
+{
+  "repository": "https://github.com/thuml/iTransformer",
+  "commit": "c2426e68ca13f74aaec08045c5c724d8ad328124",
+  "license": "MIT",
+  "retrieved_at": "2026-12-09T05:39:17.372382+00:00",
+  "files": [
+    {
+      "file": "iTransformer.py",
+      "source_path": "model/iTransformer.py",
+      "url": "https://raw.githubusercontent.com/thuml/iTransformer/c2426e68ca13f74aaec08045c5c724d8ad328124/model/iTransformer.py",
+      "original_copy": "upstream_original/iTransformer.py",
+      "original_sha256": "6f34777a5a12c253a293f79e7e1fd5b6f79ac100b443951e051e269e7e2542db",
+      "vendored_sha256": "84975075bc49bec6db0631f973a472f8934b9c524ffb87162cb3e353af97d5bc",
+      "preserved_original_classes": [
+        "Model"
+      ],
+      "modifications": [
+        "provenance header",
+        "package-relative imports",
+        "One mathematically equivalent out-of-place normalization division for PyTorch 2.12 input-gradient compatibility"
+      ]
+    },
+    {
+      "file": "Embed.py",
+      "source_path": "layers/Embed.py",
+      "url": "https://raw.githubusercontent.com/thuml/iTransformer/c2426e68ca13f74aaec08045c5c724d8ad328124/layers/Embed.py",
+      "original_copy": "upstream_original/Embed.py",
+      "original_sha256": "2de7e5049a696d320a23a8bdb6e08e823cf7fa3f246a0a49555fcd729c5c8398",
+      "vendored_sha256": "105f1a59c66eed6584cf4c13cb804ad4e3e31d9e5fed754a30fde11ec6138fa7",
+      "preserved_original_classes": [
+        "DataEmbedding_inverted"
+      ],
+      "modifications": [
+        "provenance header",
+        "package-relative imports",
+        "excluded unrelated classes and unused optional imports"
+      ]
+    },
+    {
+      "file": "SelfAttention_Family.py",
+      "source_path": "layers/SelfAttention_Family.py",
+      "url": "https://raw.githubusercontent.com/thuml/iTransformer/c2426e68ca13f74aaec08045c5c724d8ad328124/layers/SelfAttention_Family.py",
+      "original_copy": "upstream_original/SelfAttention_Family.py",
+      "original_sha256": "38ac67428d528b8e145e4944ca059b40629a8446c891142602d5aaadc38dfd9e",
+      "vendored_sha256": "b2501938d928d66d1fe40f3f755e39ad9f98d89b6849cc5ff5d8c6e0f4ca56f0",
+      "preserved_original_classes": [
+        "FullAttention",
+        "AttentionLayer"
+      ],
+      "modifications": [
+        "provenance header",
+        "package-relative imports",
+        "excluded unrelated classes and unused optional imports"
+      ]
+    },
+    {
+      "file": "Transformer_EncDec.py",
+      "source_path": "layers/Transformer_EncDec.py",
+      "url": "https://raw.githubusercontent.com/thuml/iTransformer/c2426e68ca13f74aaec08045c5c724d8ad328124/layers/Transformer_EncDec.py",
+      "original_copy": "upstream_original/Transformer_EncDec.py",
+      "original_sha256": "985c31f4ae187b08afaa9663dc960a40544b2ec33ab55389ceab3930edc1ce02",
+      "vendored_sha256": "962f128478a2714cae29ffb903b9f01d75166dc5c1cd0e0642c74686981b19bd",
+      "preserved_original_classes": [
+        "EncoderLayer",
+        "Encoder"
+      ],
+      "modifications": [
+        "provenance header",
+        "package-relative imports",
+        "excluded unrelated classes and unused optional imports"
+      ]
+    },
+    {
+      "file": "masking.py",
+      "source_path": "utils/masking.py",
+      "url": "https://raw.githubusercontent.com/thuml/iTransformer/c2426e68ca13f74aaec08045c5c724d8ad328124/utils/masking.py",
+      "original_copy": "upstream_original/masking.py",
+      "original_sha256": "02f453e52cfaec65e34132923add80e7132f188706680fa86d7bd884976e09ef",
+      "vendored_sha256": "213873410161e3610c79f6f0e5f31213e8ea980aaf1e8e9f16d4deac36594bf9",
+      "preserved_original_classes": [
+        "TriangularCausalMask"
+      ],
+      "modifications": [
+        "provenance header",
+        "package-relative imports",
+        "excluded unrelated classes and unused optional imports"
+      ]
+    },
+    {
+      "file": "LICENSE",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/thuml/iTransformer/c2426e68ca13f74aaec08045c5c724d8ad328124/LICENSE",
+      "original_sha256": "29d2a4c09fa577780522219dc248466977f77cd420354c5e9a0e86550be2b849",
+      "vendored_sha256": "29d2a4c09fa577780522219dc248466977f77cd420354c5e9a0e86550be2b849",
+      "modifications": []
+    }
+  ],
+  "algorithm_changes": [],
+  "scope": "Original Model, inverted variable embedding, variate self-attention, encoder FFN/LayerNorm, linear horizon projection, causal sample normalization/denormalization. No generic Transformer substitution.",
+  "excluded_optional_dependencies": [
+    "reformer_pytorch (unrelated Reformer layer)",
+    "einops (unrelated model families)"
+  ],
+  "runtime_dependencies": [
+    "torch",
+    "numpy"
+  ],
+  "output_contract": "Original pred_len is count H of explicitly declared selected horizon slots; wrapper flattens B,H,D horizon-major. Sparse slots are not interpreted as contiguous native steps.",
+  "historical_covariates": "No fabricated covariates or timestamp tokens. Model receives only caller-validated historical observation channels.",
+  "single_variable_limitation": "D=1 gives one variate token; attention cannot establish cross-variable or spatial relationships.",
+  "citation": {
+    "title": "iTransformer: Inverted Transformers Are Effective for Time Series Forecasting",
+    "paper": "https://arxiv.org/abs/2310.06625",
+    "venue": "ICLR 2024",
+    "authors": [
+      "Yong Liu",
+      "Tengge Hu",
+      "Haoran Zhang",
+      "Haixu Wu",
+      "Shiyu Wang",
+      "Lintao Ma",
+      "Mingsheng Long"
+    ]
+  },
+  "compatibility_changes": [
+    {
+      "file": "iTransformer.py",
+      "original": "x_enc /= stdev",
+      "adapted": "x_enc = x_enc / stdev",
+      "reason": "Original in-place operation invalidates torch autograd saved tensors when input.requires_grad=True on PyTorch 2.12. Parameter-only training remains valid. No normalization formula or model architecture changes.",
+      "verification": "Exact original forward/parameter-gradient comparison; input-gradient comparison against original run under torch.autograd.graph.allow_mutation_on_saved_tensors."
+    }
+  ]
+}

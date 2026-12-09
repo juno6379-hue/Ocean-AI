@@ -8,6 +8,7 @@ before deserializing an estimator. They must never be accepted as user uploads.
 from __future__ import annotations
 
 import hashlib
+import copy
 import importlib.metadata
 import io
 import json
@@ -25,8 +26,10 @@ import numpy as np
 FORMAT = "ocean-development-prediction-adapter-v1"
 _TORCH_LOCK = threading.Lock()
 _BASE = ("Persistence", "SeasonalNaive", "MovingAverage", "Harmonic", "Ridge",
-         "RandomForest", "HistGradientBoosting", "XGBoost", "LightGBM", "LSTM", "GRU", "TCN", "PatchTST", "CNNLSTM")
-_NEURAL = {"LSTM", "GRU", "TCN", "PatchTST", "CNNLSTM"}
+         "RandomForest", "HistGradientBoosting", "XGBoost", "LightGBM", "LSTM", "GRU", "TCN", "PatchTST", "CNNLSTM",
+         "ARIMA", "SARIMAX", "TFT", "iTransformer")
+_NEURAL = {"LSTM", "GRU", "TCN", "PatchTST", "CNNLSTM", "TFT", "iTransformer"}
+_STATISTICAL = {"ARIMA", "SARIMAX"}
 _DETECTORS = ("IsolationForest", "OneClassSVM")
 _SOURCES = {
     "numpy": ("https://numpy.org/doc/stable/", "BSD-3-Clause"),
@@ -34,12 +37,9 @@ _SOURCES = {
     "torch": ("https://docs.pytorch.org/docs/stable/notes/serialization.html", "BSD-3-Clause"),
     "xgboost": ("https://xgboost.readthedocs.io/en/stable/python/python_api.html", "Apache-2.0"),
     "lightgbm": ("https://lightgbm.readthedocs.io/en/stable/Python-API.html", "MIT"),
+    "statsmodels": ("https://www.statsmodels.org/stable/statespace.html", "BSD-3-Clause"),
 }
 _BLOCKED = {
-    "ARIMA": ("statsmodels is installed but the bounded native-clock multi-horizon fit/update/serialization adapter is not implemented.", "https://www.statsmodels.org/stable/generated/statsmodels.tsa.arima.model.ARIMA.html"),
-    "SARIMAX": ("Verified exogenous availability and native-clock seasonal forecasting adapter are not implemented.", "https://www.statsmodels.org/stable/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html"),
-    "TFT": ("Known-future covariate contract and verified TFT adapter are not implemented.", "https://github.com/google-research/google-research/tree/master/tft"),
-    "iTransformer": ("Original-author implementation has not been ported or tested against this native-clock contract.", "https://github.com/thuml/iTransformer"),
     "ConvLSTM": ("Verified space-time grid, masks, and spatial observation split are missing.", "https://arxiv.org/abs/1506.04214"),
     "GNN": ("Station-edge or mesh topology, spatial holdout, and graph adapter are missing.", "https://pytorch-geometric.readthedocs.io/en/latest/"),
     "STGCN": ("Verified time-dependent station graph/edge geometry, spatial split and original ST-GCN port are missing.", "https://github.com/VeritasYin/STGCN_IJCAI-18"),
@@ -65,6 +65,7 @@ def available_models():
     result = []
     for model in _BASE + _DETECTORS:
         package = ("torch" if model in _NEURAL else
+                   "statsmodels" if model in _STATISTICAL else
                    "xgboost" if model == "XGBoost" else
                    "lightgbm" if model == "LightGBM" else
                    "numpy" if model in _BASE[:4] else "scikit-learn")
@@ -73,10 +74,16 @@ def available_models():
         if model == "PatchTST":
             source = "https://github.com/yuqinie98/PatchTST/tree/204c21efe0b39603ad6e2ca640ef5896646ab1a9"
             license_id = "Apache-2.0; RevIN MIT; PyTorch BSD-3-Clause"
+        elif model == "TFT":
+            source = "https://github.com/google-research/google-research/tree/5b09c22d73a9d35eb6c5d2a99b95677a45053466/tft"
+            license_id = "Apache-2.0 PyTorch adaptation; PyTorch BSD-3-Clause"
+        elif model == "iTransformer":
+            source = "https://github.com/thuml/iTransformer/tree/c2426e68ca13f74aaec08045c5c724d8ad328124"
+            license_id = "MIT; PyTorch BSD-3-Clause"
         result.append({"id": model, "model_id": model,
                        "status": "AVAILABLE" if version else "UNAVAILABLE",
                        "reason": None if version else f"Required package {package} is not installed.",
-                       "category": "NEURAL" if package == "torch" else "BASELINE" if model in _BASE[:4] else "MACHINE_LEARNING",
+                       "category": "NEURAL" if package == "torch" else "STATISTICAL" if model in _STATISTICAL else "BASELINE" if model in _BASE[:4] else "MACHINE_LEARNING",
                        "task": "ANOMALY_DETECTION" if model in _DETECTORS else "FORECASTING",
                        "library": package, "library_version": version, "license": license_id,
                        "source_url": source, "runtime": "CPU", "adapter_version": FORMAT})
@@ -256,6 +263,10 @@ class PredictionAdapter:
             self.harmonic_operator = basis(steps) @ np.linalg.pinv(past, rcond=1e-7)
             self.fit_summary["harmonic_period_hours"] = periods.tolist()
             self.fit_summary["harmonic_policy"] = "LOCAL_WINDOW_LEAST_SQUARES_ENGINEERING_PERIODS_NO_UTC_OR_DATUM_CLAIM"
+        elif self.model_id in _STATISTICAL:
+            from app.ml.statistical_forecasters import fit_statistical_forecaster
+            self.model = fit_statistical_forecaster(self.model_id, x, y, self.config, progress_callback)
+            self.fit_summary.update(self.model.fit_summary)
         elif self.model_id in _NEURAL:
             self._fit_neural(scaled_x, scaled_y, progress_callback)
         elif self.model_id != "Persistence":
@@ -357,7 +368,11 @@ class PredictionAdapter:
                 with torch.random.fork_rng(devices=[]):
                     torch.manual_seed(self.seed)
                     self.model = _neural_model(self.model_id, self.observation_dimensions, self.n_targets, self.hidden_size,
-                                               self.lookback_steps, self.parameters).to(self.device)
+                                               self.lookback_steps, self.parameters, self.config).to(self.device)
+                    architecture = getattr(self.model, "model_metadata", None)
+                    if architecture is not None:
+                        self.fit_summary["architecture_details"] = _json_safe(architecture)
+                        self.runtime["architecture_provenance"] = _json_safe(architecture)
                     optimizer = torch.optim.Adam(self.model.parameters(), lr=0.003)
                     xx = torch.as_tensor(x.reshape(-1, self.lookback_steps, self.observation_dimensions), dtype=torch.float32, device=self.device)
                     yy = torch.as_tensor(y, dtype=torch.float32, device=self.device)
@@ -388,7 +403,8 @@ class PredictionAdapter:
                                 raise ValueError("Neural validation loss is not finite")
                             if validation_loss < best - 1e-7:
                                 best, stale = validation_loss, 0
-                                best_state = {k: v.detach().cpu().clone() for k, v in self.model.state_dict().items()}
+                                best_state = {k: v.detach().cpu().clone() if isinstance(v, torch.Tensor) else copy.deepcopy(v)
+                                              for k, v in self.model.state_dict().items()}
                             else:
                                 stale += 1
                         event = {"epoch": epoch, "train_loss": loss_sum / len(xx), "validation_loss": validation_loss,
@@ -423,6 +439,8 @@ class PredictionAdapter:
             result = cube[:, self.lookback_steps - 1 + offsets, :].reshape(len(x), -1)
         elif self.model_id == "Harmonic":
             result = np.einsum("hl,nld->nhd", self.harmonic_operator, cube).reshape(len(x), -1)
+        elif self.model_id in _STATISTICAL:
+            result = self.model.predict(x)
         elif self.model_id in _NEURAL:
             import torch
             xx = torch.as_tensor(self.prepare_features(x).reshape(cube.shape), dtype=torch.float32)
@@ -484,7 +502,9 @@ class PredictionAdapter:
         payload = io.BytesIO()
         with zipfile.ZipFile(payload, "w", compression=zipfile.ZIP_DEFLATED) as envelope:
             envelope.writestr("metadata.json", json.dumps(metadata, allow_nan=False, separators=(",", ":")))
-            if self.model_id in _NEURAL:
+            if self.model_id in _STATISTICAL:
+                envelope.writestr("statistical.json", json.dumps(self.model.to_state(), allow_nan=False, separators=(",", ":")))
+            elif self.model_id in _NEURAL:
                 import torch
                 state = io.BytesIO()
                 torch.save(self.model.state_dict(), state)
@@ -528,10 +548,15 @@ class PredictionAdapter:
             for key in ("x_mean", "x_scale", "y_mean", "y_scale"):
                 setattr(adapter, key, np.asarray(metadata[key], dtype=np.float64))
             adapter.runtime, adapter.fit_summary = metadata["runtime"], metadata["fit_summary"]
-            if adapter.model_id in _NEURAL:
+            if adapter.model_id in _STATISTICAL:
+                from app.ml.statistical_forecasters import FixedCoefficientForecaster
+                if adapter.runtime["libraries"].get("statsmodels") != _version("statsmodels"):
+                    raise ValueError("Artifact runtime version mismatch for statsmodels")
+                adapter.model = FixedCoefficientForecaster.from_state(json.loads(envelope.read("statistical.json")))
+            elif adapter.model_id in _NEURAL:
                 import torch
                 adapter.model = _neural_model(adapter.model_id, adapter.observation_dimensions, adapter.n_targets, adapter.hidden_size,
-                                              adapter.lookback_steps, adapter.parameters)
+                                              adapter.lookback_steps, adapter.parameters, adapter.config)
                 adapter.model.load_state_dict(torch.load(io.BytesIO(envelope.read("state.pt")), map_location="cpu", weights_only=True))
                 adapter.model.eval()
             elif "estimator.joblib" in envelope.namelist():
@@ -552,8 +577,17 @@ class PredictionAdapter:
         return {**receipt, "health": reloaded.health_check(), "deployment_scope": "LOCAL_DEVELOPMENT_ARTIFACT", "production_approved": False}
 
 
-def _neural_model(model_id, input_dimensions, output_dimensions, hidden_size, lookback_steps=None, parameters=None):
+def _neural_model(model_id, input_dimensions, output_dimensions, hidden_size, lookback_steps=None, parameters=None, config=None):
     import torch
+
+    if model_id == "TFT":
+        from app.ml.tft_forecaster import build_tft
+        return build_tft(input_dimensions, output_dimensions, hidden_size, lookback_steps, parameters, config)
+    if model_id == "iTransformer":
+        from app.ml.itransformer_forecaster import build_itransformer
+        return build_itransformer(input_dimensions=input_dimensions, output_dimensions=output_dimensions,
+            lookback_steps=lookback_steps, hidden_size=hidden_size, parameters=parameters,
+            horizons_minutes=(config or {}).get("horizons_minutes"), cadence_seconds=(config or {}).get("cadence_seconds"))
 
     if model_id == "PatchTST":
         from types import SimpleNamespace

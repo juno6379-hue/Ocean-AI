@@ -6,6 +6,14 @@ import {context,choice,run,release,comparison,prediction,anomaly,hash,historyPac
 const lab=await import(compile(resolve(frontend,'data/predictionLab.ts'))),client=await import(compile(resolve(frontend,'api/client.ts')));
 const applied=()=>lab.applyLabDraft(lab.draftForChoice(choice,'2026-07-09 15:41:20'),context());
 
+test('New statistical and Transformer presets follow server availability and keep the shared split contract',()=>{
+ const catalogue=context();catalogue.methods.push(...['ARIMA','SARIMAX','TFT','iTransformer'].map(id=>({id,status:'AVAILABLE',task:'FORECASTING'})),{id:'SeasonalNaive',status:'UNAVAILABLE',task:'FORECASTING'});
+ const ids=lab.extensionModelPreset(catalogue);assert.deepEqual(ids,['Persistence','Ridge','ARIMA','SARIMAX','TFT','iTransformer']);
+ const draft={...lab.draftForChoice(choice,'2026-07-09 15:41:20'),model_ids:ids};const config=lab.applyLabDraft(draft,catalogue);
+ assert.deepEqual(config.model_ids,ids);assert.equal(config.end,'2026-07-09 15:41:20');assert.match(lab.extensionModelNotes.TFT,/미래 실측/);assert.match(lab.extensionModelNotes.iTransformer,/토큰 1개/);
+ catalogue.methods.find(method=>method.id==='TFT').status='BLOCKED';assert.equal(lab.extensionModelPreset(catalogue).includes('TFT'),false);assert.throws(()=>lab.applyLabDraft(draft,catalogue),/후보 모델/);
+});
+
 test('Prediction lab retains native clock literals and atomically fixes chronological partitions within an inherited cutoff',()=>{
  assert.equal(lab.nativeLiteral('2026-07-01T00:00'),'2026-07-01 00:00:00');assert.equal(lab.validNative('2026-07-09T15:41:20+09:00'),false);assert.equal(lab.validNative('2026-02-30 00:00:00'),false);
  const draft=lab.draftForChoice(choice,'2026-07-09 15:41:20'),config=lab.applyLabDraft(draft,context());
@@ -47,4 +55,7 @@ test('Preserved global history is readable metadata and cannot supply a session 
  const job=run(applied()),packet=historyPacket(job,release(job));assert.equal(lab.readLabHistory(packet),packet);
  assert.throws(()=>lab.readLabHistory({...packet,runs:packet.runs.map(row=>({...row,lab_token:'forbidden-capability'}))}),/쓰기 권한/);
  assert.throws(()=>lab.readLabHistory({...packet,runs:packet.runs.map(row=>({...row,integrity:'INVALID'}))}),/검증되지 않은/);
+ const interrupted={...packet.runs[0],run_id:'run-interrupted',status:'INTERRUPTED',integrity:'NOT_COMPLETED',invalid_reason:'WORKER_INTERRUPTED'};
+ assert.equal(lab.readLabHistory({...packet,runs:[...packet.runs,interrupted],returned_rows:2}).runs.length,2);
+ assert.throws(()=>lab.readLabHistory({...packet,runs:[{...interrupted,integrity:'VERIFIED'}],returned_rows:1}),/검증되지 않은/);
 });

@@ -159,8 +159,8 @@ def test_invalid_values_width_horizon_and_unported_architecture_fail_explicitly(
         fit_model("Ridge", x[:, 1:], y, config)
     with pytest.raises(ValueError, match="exact native cadence"):
         fit_model("Ridge", x, y, {**config, "horizons_minutes": [0.5, 3, 6]})
-    with pytest.raises(ValueError, match="not been ported"):
-        PredictionAdapter("iTransformer", config)
+    with pytest.raises(ValueError, match="grid"):
+        PredictionAdapter("ConvLSTM", config)
     with pytest.raises(ValueError, match="CPU only"):
         fit_model("Ridge", x, y, {**config, "device": "cuda"})
     blocked = next(m for m in available_models() if m["id"] == "ConvLSTM")

@@ -1,6 +1,6 @@
 # 43. 해양 예측 모델 실험실과 다중 모델 실행체계
 
-기준일: 2026-12-09. 사용자가 지시한 조위·해수유동·수온의 실제 학습·평가·시험 배포·실측 비교를 구현한다. 추가 지시의 기준모델·머신러닝·딥러닝·Transformer·시공간/물리 융합 모델은 실제 Adapter와 입력이 갖춰진 범위부터 실행한다. 모델 이름 목록, 구현 가능성, 실제 fitting·평가·배포 검증을 서로 구분한다.
+기준일: 2026-12-09. 추가 ARIMA/SARIMAX·TFT·iTransformer 구현·실행과 최신 상태는 [45번 보고서](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)를 따른다. 사용자가 지시한 조위·해수유동·수온의 실제 학습·평가·시험 배포·실측 비교를 구현한다. 추가 지시의 기준모델·머신러닝·딥러닝·Transformer·시공간/물리 융합 모델은 실제 Adapter와 입력이 갖춰진 범위부터 실행한다. 모델 이름 목록, 구현 가능성, 실제 fitting·평가·배포 검증을 서로 구분한다.
 
 ## 목표 화면과 기존 구조
 
@@ -58,7 +58,7 @@ TRAIN → VALIDATION → TEST의 원문 시각 경계를 명시한다. 예측 �
 
 각 Adapter는 `validate_inputs`, `prepare_features`, `fit`, `predict`, `evaluate`, `save_artifact`, `load_artifact`, `benchmark`, `deploy`, `health_check`의 공통 계약을 제공한다. 가용 라이브러리·구현·입력 준비와 실제 실행 성공을 구분한다. 모델별 exact 설정·seed·원천/분할 SHA·라이브러리 버전·라이선스·환경·Epoch/Loss를 산출물에 기록한다.
 
-실제 실행한 예측 Adapter는 **14종**이다: Persistence, Seasonal Naive, Moving Average, Harmonic, Ridge, Random Forest, HistGradientBoosting, XGBoost, LightGBM, LSTM, GRU, TCN, CNN-LSTM, PatchTST. 각각 조위·수온·유동에 fitting/예측·저장·재로드를 수행했다. Ridge alpha 3개를 포함해 업무별 16개 설정, 전체 **48개 후보**를 비교했다. 지표는 [평가 보고서](44_PREDICTION_MODEL_EVALUATION.md), [JSON](43_MULTIMODEL_PREDICTION_LAB.json), [지평별 CSV](44_PREDICTION_MODEL_METRICS.csv)에 보존한다.
+최초 실제 실행한 예측 Adapter는 **14종**이다: Persistence, Seasonal Naive, Moving Average, Harmonic, Ridge, Random Forest, HistGradientBoosting, XGBoost, LightGBM, LSTM, GRU, TCN, CNN-LSTM, PatchTST. 각각 조위·수온·유동에 fitting/예측·저장·재로드를 수행했다. Ridge alpha 3개를 포함해 업무별 16개 설정, 전체 **48개 후보**를 비교했다. 추가 4종과 기존 3개 비교 기준을 27설정으로 실행하여 현재 가용 예측 계열은 **18종**이다. 최초 실험 지표는 [평가 보고서](44_PREDICTION_MODEL_EVALUATION.md), [JSON](43_MULTIMODEL_PREDICTION_LAB.json), [지평별 CSV](44_PREDICTION_MODEL_METRICS.csv)에 보존한다.
 
 PatchTST는 원저자 commit `204c21efe0b39603ad6e2ca640ef5896646ab1a9`의 supervised Model/backbone/layers/RevIN을 이식했다. 상대 import·출처 주석 외 알고리즘 본문을 유지하며 Apache-2.0과 RevIN MIT 라이선스·원본/이식 SHA를 `app/ml/vendor/patchtst/provenance.json`에 보존한다. 원래 head를 명시한 horizon-major target에 학습시키는 wrapper를 사용한다. 특정 논문 benchmark 성능 재현을 의미하지 않는다.
 
@@ -66,8 +66,8 @@ IsolationForest와 OneClassSVM은 별도 **이상탐지 Adapter 2종**이다. TR
 
 | 후속 후보/과업 | 추가로 필요한 입력 또는 구현 |
 |---|---|
-| ARIMA/SARIMAX | 명시적인 일정 관측주기·계절주기와 상태공간 예측/재시작 Adapter |
-| TFT·iTransformer | 원저자 Adapter 이식·회귀, 알려진 미래 공변량/변수 계약과 입력 형태 검증 |
+| ARIMA/SARIMAX | 실제 statsmodels·native-grid·고정계수 Kalman·JSON 재시작 구현/실행. 외생변수·승인 계절성은 미사용. [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md) 참조 |
+| TFT·iTransformer | 실제 TFT PyTorch adaptation·원저자 iTransformer 이식/회귀/학습/재로드. 입력·원본 대비 편차는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md) 참조 |
 | GNN·ST-GCN | 관측소/격자 topology·좌표·공간 holdout·센서 유효기간과 전용 graph Adapter |
 | ConvLSTM | 고정 공간 격자·유효 mask·다중 시각 tensor와 공간 분할 |
 | Physics-guided ML | 확정 물리 단위·기준면·수심/수치모델·경계조건·물리 제약 정의 |
@@ -102,7 +102,7 @@ IsolationForest와 OneClassSVM은 별도 **이상탐지 Adapter 2종**이다. TR
 | `POST /sessions/{lab}/runs/{run}/rollback` | active release SHA와 보존 release ID 확인 후 로컬 복귀 |
 | `POST /sessions/{lab}/runs/{run}/anomaly` | 동결 자료의 IF/OCSVM fitting·calibration·TEST score·residual 근거 |
 
-학습 요청은 `request_key`, `expected_session_revision`, `catalog_sha256`, `choice_id`, `month`, `start`, `train_end`, `validation_end`, `end`, `lookback_steps`, `horizons_minutes`, `model_ids`, `device`, `epochs`, `parameters`를 고정한다. 종료 경계는 exclusive다. 중복 request key는 멱등 재생하며 같은 세션의 병행 작업을 차단한다. 세션당 최대30개 run·동시32개 세션, 작업 큐 최대4개·학습 worker1개, 최대80,000 원천 행·120 lookback·10지평·14모델 계열·30epoch다. stale revision/모델/release·변경 자료는409, 잘못된 입력422, 제한 초과429다.
+학습 요청은 `request_key`, `expected_session_revision`, `catalog_sha256`, `choice_id`, `month`, `start`, `train_end`, `validation_end`, `end`, `lookback_steps`, `horizons_minutes`, `model_ids`, `device`, `epochs`, `parameters`를 고정한다. 종료 경계는 exclusive다. 중복 request key는 멱등 재생하며 같은 세션의 병행 작업을 차단한다. 세션당 최대30개 run·동시32개 세션, 작업 큐 최대4개·학습 worker1개, 최대80,000 원천 행·120 lookback·10지평·18모델 계열·30epoch다. stale revision/모델/release·변경 자료는409, 잘못된 입력422, 제한 초과429다.
 
 글로벌 이력은 토큰 없이 요약을 읽지만 세션·토큰/해시·파일 경로·원시 행을 노출하거나 다른 세션의 쓰기를 허용하지 않는다. 운영 승인·배포·Rollback은 기존 MLOps gate가 별도로 관리한다.
 
@@ -112,7 +112,7 @@ IsolationForest와 OneClassSVM은 별도 **이상탐지 Adapter 2종**이다. TR
 |---|---|---|
 | 1 기준·ML | Persistence/SeasonalNaive/Ridge/HGB/XGB/LGBM·MovingAverage/Harmonic/RF 실제 실행 | 물리 사실·수용 기준과 TRAIN 기반 Harmonic 개선 |
 | 2 딥러닝 | LSTM/GRU/TCN/CNN-LSTM 실제 CPU fitting·독립 TEST·재로드 | 여러 기간·관측소·사건별 성능 검증·충분한 학습 예산 |
-| 3 Transformer | 원저자 PatchTST 실제 실행 | TFT/iTransformer 포팅·회귀·공변량/다변량 계약 미완료 |
+| 3 Transformer | PatchTST·TFT·iTransformer 실제 실행 | TFT는 MSE point/sparse decoder adaptation, scalar/dimension 제한. 외부 미래/정적 공변량과 다중 관측소 검증은 추가 필요 |
 | 4 시공간 | 입력 요구·차단 사유 명시 | HF 공간장·grid/graph·공간 holdout·GNN/ST-GCN/ConvLSTM 구현 필요 |
 | 5 물리 융합 | 입력 요구·차단 사유 명시 | 천문조/수치모델/기상의 issued-at·단위·기준면·유효시각과 잔차 보정 Adapter 필요 |
 | 이상탐지 | IF/OCSVM 실제 점수·calibration·TEST·원문/residual 연결 | AE/VAE/TranAD/streaming Drift 미구현. 정답·기준센서·동일 범위 근거가 없으면 평가/Fusion 차단 |

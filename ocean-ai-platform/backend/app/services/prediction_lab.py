@@ -13,7 +13,7 @@ import numpy as np
 
 ROOT=Path(os.getenv('PREDICTION_LAB_ROOT',r'D:\AI_Observation\outputs\prediction-lab'))
 VERSION='prediction-lab-1'
-LIMITS=dict(max_rows=80000,max_lookback_steps=120,max_horizon_minutes=4320,min_train=60,min_validation=20,min_test=20,max_pending_jobs=4,max_epochs=30,max_model_families=14,max_feature_values=12000000)
+LIMITS=dict(max_rows=80000,max_lookback_steps=120,max_horizon_minutes=4320,min_train=60,min_validation=20,min_test=20,max_pending_jobs=4,max_epochs=30,max_model_families=18,max_feature_values=12000000)
 HORIZONS=[1,10,30,60,180,360,720,1440,2880,4320]
 _LOCK=RLock()
 _EXECUTOR=ThreadPoolExecutor(max_workers=1,thread_name_prefix='actual-prediction-lab')
@@ -393,7 +393,7 @@ def _fit(snapshot,selection,folder,progress):
         for index,(method,parameters) in enumerate(specs):
             model_id=method.lower()+'-'+digest(parameters)[:12]
             x=_family_x(examples,method)
-            config=dict(lookback_steps=selection['lookback_steps'],observation_dimensions=len(metadata['components']),target_dimensions=y.shape[1],horizon_minutes=selection['horizon_minutes'],horizons_minutes=selection['horizons_minutes'],cadence_seconds=metadata['cadence_seconds'],train_origin_times=[examples[int(i)]['origin_time'] for i in train],native_base_time=examples[0]['origin_time'],parameters=parameters,device='cuda' if selection['device']=='GPU' else 'cpu',epochs=selection['epochs'],seed=20261209,x_validation=x[validation],y_validation=y[validation],val_origin_times=[row['origin_time'] for row in val_examples],seasonal_auxiliary=method=='SeasonalNaive',seasonal_period_minutes=selection['seasonal_period_minutes'])
+            config=dict(lookback_steps=selection['lookback_steps'],observation_dimensions=len(metadata['components']),target_dimensions=y.shape[1],horizon_minutes=selection['horizon_minutes'],horizons_minutes=selection['horizons_minutes'],cadence_seconds=metadata['cadence_seconds'],train_origin_times=[examples[int(i)]['origin_time'] for i in train],train_end=selection['train_end'],native_base_time=examples[0]['origin_time'],parameters=parameters,device='cuda' if selection['device']=='GPU' else 'cpu',epochs=selection['epochs'],seed=20261209,x_validation=x[validation],y_validation=y[validation],val_origin_times=[row['origin_time'] for row in val_examples],seasonal_auxiliary=method=='SeasonalNaive',seasonal_period_minutes=selection['seasonal_period_minutes'])
             def callback(value=None,**extra):
                 info=value if isinstance(value,dict) else dict(value=value)
                 safe={k:v for k,v in {**info,**extra}.items() if isinstance(v,(int,float,str,bool,type(None))) and not isinstance(v,float) or isinstance(v,float) and math.isfinite(v)}

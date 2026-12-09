@@ -25,6 +25,37 @@ async function click(node){assert.ok(node,'Expected button');await act(async()=>
 async function change(node,value){assert.ok(node,'Expected input');await act(async()=>{Object.getOwnPropertyDescriptor(Object.getPrototypeOf(node),'value').set.call(node,value);node.dispatchEvent(new Event('input',{bubbles:true}));node.dispatchEvent(new Event('change',{bubbles:true}));});await flush();}
 async function train(){await click(button('조건 적용'));assert.equal(button('실제 학습·평가 시작').disabled,false);await click(button('실제 학습·평가 시작'));await flush();}
 
+test('Extension models render as selectable candidates and the preset reaches the actual training request',async()=>{
+ try{
+  await mount((request,respond)=>{if(request.url.pathname.endsWith('/context')){const packet=context();packet.methods.push(...['ARIMA','SARIMAX','TFT','iTransformer','SeasonalNaive'].map(id=>({id,status:'AVAILABLE',task:'FORECASTING',library:'fixture-contract'})));return json(packet);}return respond();});
+  for(const id of ['ARIMA','SARIMAX','TFT','iTransformer'])assert.equal(labelled('후보 모델 '+id).disabled,false);
+  await change(labelled('모델별 추가 설정 JSON'),'{"HistGradientBoosting":{"max_iter":10}}');
+  await click(button('신규 4종 + 기준모델 선택'));assert.equal(labelled('모델별 추가 설정 JSON').value,'{}');
+  await change(labelled('모델별 추가 설정 JSON'),'{"TFT":{"n_heads":4}}');
+  await change(labelled('신경망 Epoch'),'3');await click(button('해수유동'));await click(button('조위'));
+  assert.equal(labelled('후보 모델 TFT').checked,true);assert.equal(labelled('신경망 Epoch').value,'3');assert.equal(labelled('모델별 추가 설정 JSON').value,'{"TFT":{"n_heads":4}}');
+  for(const id of ['ARIMA','SARIMAX','TFT','iTransformer','SeasonalNaive'])assert.equal(labelled('후보 모델 '+id).checked,true);
+  assert.equal(labelled('후보 모델 HistGradientBoosting').checked,false);assert.match(container.textContent,/미래 실측은 제외/);assert.match(container.textContent,/다변량·공간 분석 효과/);
+  await train();const request=requests.find(request=>request.init.method==='POST'&&request.url.pathname.endsWith('/runs'));
+  assert.deepEqual(request.body.model_ids,['Persistence','SeasonalNaive','Ridge','ARIMA','SARIMAX','TFT','iTransformer']);assert.deepEqual(request.body.parameters,{TFT:{n_heads:4}});assert.equal(request.body.end,'2026-07-09 15:41:20');
+ }finally{await dispose();}
+});
+
+test('A worker interruption remains visible without hiding other verified history rows',async()=>{
+ const saved=run({start:'2026-07-01 00:00:00',end:'2026-07-09 15:41:20',train_end:'2026-07-05 00:00:00',validation_end:'2026-07-07 00:00:00',horizons_minutes:[60],choice_id:context().choices[0].choice_id});
+ try{await mount((request,respond)=>{if(!request.url.pathname.endsWith('/history'))return respond();const packet=historyPacket(saved,release(saved));packet.runs.push({...packet.runs[0],run_id:'run-interrupted',status:'INTERRUPTED',integrity:'NOT_COMPLETED',invalid_reason:'WORKER_INTERRUPTED'});packet.returned_rows=packet.runs.length;return json(packet);});
+  const panel=container.querySelector('.plab-server-history');assert.match(panel.textContent,/작업 중단/);assert.match(panel.textContent,/WORKER_INTERRUPTED/);assert.match(panel.textContent,/VERIFIED/);assert.equal(container.querySelector('[role="alert"]'),null);
+ }finally{await dispose();}
+});
+
+test('Pending history reads show loading and reserve empty text for a verified empty response',async()=>{
+ let unblock;
+ try{await mount((request,respond)=>request.url.pathname.endsWith('/history')?new Promise(resolve=>{unblock=()=>resolve(json({schema_version:'prediction-lab-history-1',runs:[],returned_rows:0,limit:50,markers}));}):respond());
+  const panel=container.querySelector('.plab-server-history');assert.match(panel.textContent,/이력을 확인하고 있습니다/);assert.doesNotMatch(panel.textContent,/이력이 아직 없습니다/);
+  await act(async()=>unblock());await flush();assert.match(panel.textContent,/이력이 아직 없습니다/);assert.doesNotMatch(panel.textContent,/이력을 확인하고 있습니다/);
+ }finally{await dispose();}
+});
+
 test('Integrated prediction lab uses actual scope and an atomic cutoff, shows blocked models and never mounts the legacy baseline',async()=>{
  try{await mount();assert.match(container.textContent,/해양 예측 모델 실험실/);assert.equal(requests.length,2);assert.equal(requests[0].url.searchParams.get('month'),'2026-07');assert.equal(labelled('TEST 종료 · 제외').value,'2026-07-09T15:41:20');assert.equal(button('실제 학습·평가 시작').disabled,true);assert.equal(labelled('후보 모델 PatchTST').disabled,true);assert.equal(labelled('후보 모델 IsolationForest').disabled,true);assert.match(container.textContent,/Spatial topology/);assert.equal([...labelled('학습 실행 장치').options].find(option=>option.value==='GPU').disabled,true);
   await change(labelled('TEST 종료 · 제외'),'2026-07-10T00:00:00');await click(button('조건 적용'));assert.match(container.textContent,/기준시각 이후 자료/);assert.equal(requests.length,2);
