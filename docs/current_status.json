@@ -1,8 +1,8 @@
 {
   "schema_version": "ocean-ai-documentation-status-2",
-  "as_of": "2026-12-09T12:07:25.615444+00:00",
+  "as_of": "2026-12-09T13:11:48.947646+00:00",
   "code_revision": null,
-  "scope": "repository docs/01 through docs/48 plus operations recovery appendix85",
+  "scope": "repository docs/01 through docs/49 plus operations recovery appendix85",
   "verification": {
     "backend_tests": {
       "passed": 1106,
@@ -4186,5 +4186,4361 @@
     "metrics_rows": 780,
     "csv_max_data_rows_per_file": 10000,
     "csv_manifest_policy": "ONLY_LISTED_FILES_ARE_CURRENT_UNLINKED_PREVIOUS_FILES_ARE_HISTORICAL"
+  },
+  "fusion_typed_spatial_comparison": {
+    "schema_version": "fusion-publication-1",
+    "as_of": "2026-12-09T13:11:48.947646+00:00",
+    "status": "PARTIAL_SCOPE_NOT_UNIVERSAL_OR_OPERATIONAL_OPTIMUM",
+    "cases": [
+      {
+        "campaign_id": "fusion-0424cecdc4bb1b44f066c42a",
+        "status": "RUNNING",
+        "phase": "TRAIN_VALIDATION",
+        "plan_sha256": "0424cecdc4bb1b44f066c42a83075e67028b6f8bdeaf1358cbbf71ad896586de",
+        "environment_sha256": "d16eb42b47611a3df3c5dad693db5dc7cd8d28ba084cce1ace5d2d1e1d2189c3",
+        "protocol": {
+          "batch_size": 128,
+          "cadence_seconds": 3600,
+          "hidden_size": 16,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "learning_rate": 0.001,
+          "max_epochs": 300,
+          "min_epochs": 30,
+          "no_future_neighbor_observations": true,
+          "patience": 20,
+          "seeds": [
+            20261209,
+            20261210,
+            20261211
+          ],
+          "selection": "MEAN_VALIDATION_LOSS_ACROSS_ALL_THREE_PREDECLARED_SEEDS",
+          "source_scaling": "TRAIN_ONLY",
+          "station_generalization": "KNOWN_NODES_ONLY_HOLDOUT_NOT_EXECUTED",
+          "test_used_for_selection": false,
+          "unseen_test_claimed": false
+        },
+        "total_candidates": 132,
+        "completed_candidates": 84,
+        "failed_candidates": 0,
+        "selection_frozen": false,
+        "test_evaluated": false,
+        "report_sha256": null,
+        "current_model_id": "fm-97ca287ef76cbb48adb210f3",
+        "training": {
+          "best_epoch": 33,
+          "best_validation_loss": 0.013856935827096972,
+          "device": "cpu",
+          "epoch": 33,
+          "epochs_without_significant_improvement": 0,
+          "learning_rate": 0.0005,
+          "loss_unit": "TRAIN_STANDARDIZED_MSE",
+          "min_epochs": 30,
+          "model_id": "iTransformer",
+          "next_learning_rate": 0.0005,
+          "node_id": "TW_0075",
+          "patience": 20,
+          "stage": "EPOCH",
+          "train_loss": 0.018890593081474564,
+          "validation_loss": 0.013856935827096972
+        },
+        "dataset": {
+          "dataset_id": "fusion-6ffe94e025a0c8181631d359",
+          "manifest_sha256": "4b8232b5cd32ddd279551a1148c75652c356e44aed47644e9fd27268cb0821b4",
+          "target_type": "SCALAR",
+          "representation": "SCALAR",
+          "target_components": [
+            "SALINITY"
+          ],
+          "features": [
+            {
+              "item": "SALINITY",
+              "key": "SALINITY",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WATER_TEMP",
+              "key": "WATER_TEMP",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "AIR_PRES",
+              "key": "AIR_PRES",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_SPEED",
+              "key": "WIND_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "CURRENT_SPEED",
+              "key": "CURRENT_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_X",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            },
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_Y",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            }
+          ],
+          "node_ids": [
+            "TW_0075",
+            "TW_0089",
+            "TW_0090"
+          ],
+          "nodes": [
+            {
+              "station": "TW_0075",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 33.2345,
+                "longitude": 126.409555
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "a6c7ba34b50e47da79b14f59766e781a088d0761620a2d7cb93be5914f93ea43"
+              }
+            },
+            {
+              "station": "TW_0089",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 37.808972,
+                "longitude": 128.931889
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "ab483f62caca6128f8c1760e9e446511f2eca092031a5021b5791aaac1a36cab"
+              }
+            },
+            {
+              "station": "TW_0090",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 35.164722,
+                "longitude": 129.219444
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "87511900bb07d4f8b87755806f5cf9394ca518a68f492be0dd6fe3e06c0db46e"
+              }
+            }
+          ],
+          "lookback_steps": 24,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "clock_basis": "NATIVE_UNCONFIRMED_HOUR_END",
+          "window": {
+            "end": "2026-07-01T00:00:00",
+            "start": "2023-01-01T00:00:00",
+            "train_end": "2025-01-01T00:00:00",
+            "validation_end": "2026-01-01T00:00:00"
+          },
+          "split_counts": {
+            "TRAIN": 1267,
+            "VALIDATION": 1314
+          },
+          "split_coverage": {
+            "TRAIN": [
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-01",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 0.0,
+                "month": "2023-02",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-03",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-04",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-05",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-06",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-07",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-08",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-09",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-10",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-11",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-12",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2024-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 696,
+                "fraction": 0.9870689655172413,
+                "month": "2024-02",
+                "qualified": true,
+                "qualified_joint_hours": 687
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9865591397849462,
+                "month": "2024-03",
+                "qualified": true,
+                "qualified_joint_hours": 734
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9902777777777778,
+                "month": "2024-04",
+                "qualified": true,
+                "qualified_joint_hours": 713
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.956989247311828,
+                "month": "2024-05",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9875,
+                "month": "2024-06",
+                "qualified": true,
+                "qualified_joint_hours": 711
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6317204301075269,
+                "month": "2024-07",
+                "qualified": true,
+                "qualified_joint_hours": 470
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6384408602150538,
+                "month": "2024-08",
+                "qualified": true,
+                "qualified_joint_hours": 475
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8638888888888889,
+                "month": "2024-09",
+                "qualified": true,
+                "qualified_joint_hours": 622
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9959677419354839,
+                "month": "2024-10",
+                "qualified": true,
+                "qualified_joint_hours": 741
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 1.0,
+                "month": "2024-11",
+                "qualified": true,
+                "qualified_joint_hours": 720
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2024-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ],
+            "VALIDATION": [
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 1.0,
+                "month": "2025-02",
+                "qualified": true,
+                "qualified_joint_hours": 672
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-03",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.6166666666666667,
+                "month": "2025-04",
+                "qualified": true,
+                "qualified_joint_hours": 444
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.8951612903225806,
+                "month": "2025-05",
+                "qualified": true,
+                "qualified_joint_hours": 666
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8958333333333334,
+                "month": "2025-06",
+                "qualified": true,
+                "qualified_joint_hours": 645
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-07",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-08",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9888888888888889,
+                "month": "2025-09",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9919354838709677,
+                "month": "2025-10",
+                "qualified": true,
+                "qualified_joint_hours": 738
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9972222222222222,
+                "month": "2025-11",
+                "qualified": true,
+                "qualified_joint_hours": 718
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2025-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ]
+          },
+          "source_units_approved": false
+        },
+        "independently_verified": false,
+        "execution_environment": {
+          "cpu_threads": 1,
+          "libraries": {
+            "duckdb": "1.5.6",
+            "numpy": "2.4.6",
+            "scikit-learn": "1.8.0",
+            "torch": "2.12.0"
+          },
+          "models": [
+            {
+              "family": "Persistence",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.4.6",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Persistence",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://numpy.org/doc/stable/"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "Ridge",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Ridge",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "HistGradientBoosting",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "HistGradientBoosting",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "LSTM",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "LSTM",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "GRU",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "GRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "iTransformer",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "MIT; PyTorch BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "iTransformer",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://github.com/thuml/iTransformer/tree/c2426e68ca13f74aaec08045c5c724d8ad328124"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGRU",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalGRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalCNN_NoGraph",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalCNN_NoGraph",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGNN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "TemporalGNN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "STGCN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "STGCN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "ConvLSTM",
+              "model_id": "ConvLSTM",
+              "reason": "Point-station coordinates cannot be relabeled as an observed regular raster.",
+              "reason_codes": [
+                "NO_VERIFIED_REGULAR_SPATIAL_GRID_WITH_CELL_LINEAGE"
+              ],
+              "scopes": [],
+              "status": "BLOCKED"
+            }
+          ],
+          "python": "3.14.2",
+          "source_sha256": {
+            "app/ml/adapter_registry.py": "6604b3b10c42067c54dfe734c4e3694fbcea7402c8bab1591885b52aac1adc12",
+            "app/ml/anomaly_artifact.py": "7ffbf90f96bd89e6006d9527b9f3d7f3fe7880785e24377db4f1f9ee6f79f774",
+            "app/ml/candidate_authority.py": "d0515d0128a8896193993e8007f0bff1a7d9895a9ff4623d77ed173f2148a0e5",
+            "app/ml/comparison_runner.py": "011c5a8c081cdb9bc4e1874fe8fd6fe573f9928d8404b3eb6f07718030003a94",
+            "app/ml/evaluator.py": "189c7b223b88c56005f4e9c226156a3e2a58b9c3b00f961193c40ad3a3ccc936",
+            "app/ml/feature_generator.py": "27d8a94b091e32449486fd1fcbd9360cc5c7126c36b85f3b4dc31837ab7ac4ce",
+            "app/ml/fusion/__init__.py": "665ab6026b8d2854e4ce8f4bbf2328d55759fef8e5ac57dd0a6eaf3ea7855de0",
+            "app/ml/fusion/adapters.py": "cc41fbc41094e38b07c5e3521127ee9f992a053c6db125e1e33560172296afbc",
+            "app/ml/fusion/graphs.py": "4e9dd0cb004a0eee87d17b6b8b20615948df88cecfcf2cefb0c957abb3c01079",
+            "app/ml/fusion/metrics.py": "7d02f1df20fecfd9326d9514504b5c0a0267e0495785bce8176291b422b2e026",
+            "app/ml/itransformer_forecaster.py": "5473abedabd2beb553c046b03f9a127a1182475f6fd728f8d35fc4a33021d784",
+            "app/ml/job_queue.py": "82540fc9ed1ff73cd561a9e0d2d0bc46691dc3015c1e80850bb6798939b338bf",
+            "app/ml/long_term_forecasters.py": "4429c31bef8581c03aa3c179a3f368e3549064d2993088409b47ec8783579c66",
+            "app/ml/model_registry.py": "56832f329303f6866f750f02073f0b47b4caa79905f785ff7ac374d5f24f733d",
+            "app/ml/prediction_adapters.py": "7a50b482688588ea03f71462365b4ae7e6515c52d43221da9c46547502be8ac3",
+            "app/ml/protocols.py": "106dda680dcb53e24054de84221699abfa2624aa81bad7462c34a6466362989f",
+            "app/ml/raw_forecast_development_server.py": "c450c21cff763af1bd99d85b1addb3a63bf248a0832866cb3b61fb831e59af02",
+            "app/ml/serving.py": "dc42ced80718c8f1ff1c83f2bc7eafb5b9e1b698a5f90931f65e7d08c872cbaf",
+            "app/ml/statistical_forecasters.py": "20ebaff25612111d10269aa31faa7aaed48af7a57f38f5d67125ec32248d1cac",
+            "app/ml/tft_forecaster.py": "020e003a2cedd3974b4fb546a855d8e3acf196538986ef41416d3d3259da8215",
+            "app/ml/trainer.py": "b503723e581ef48dd3a08fd573033b6f00ad08a0c53df89129bd74b575303c74",
+            "app/ml/typed_adapters.py": "c828c8b1496c1588d79c65aac2c5adc2b41ad834b46f5207de080d6a2bd038a8",
+            "app/services/fusion_benchmark.py": "5a8a73d4808b093ccad87ddd917d6511e7dd1260cee0ac5f847baf0a39ea0baf",
+            "app/services/fusion_dataset.py": "7767be5749ad57bd8c88797584c809cc37638012abbe452f669ae18dab30c8d9",
+            "app/services/fusion_reliability.py": "0c65d4c6bfa2c125a24df41fe1eb280c037812ae60156715a55a99f86542e0ac"
+          },
+          "training_only_scaling": true
+        }
+      },
+      {
+        "campaign_id": "fusion-045e39d3347137daae90d4b5",
+        "status": "RUNNING",
+        "phase": "TRAIN_VALIDATION",
+        "plan_sha256": "045e39d3347137daae90d4b5f86f61f2dd72c27168b9fecfb51501162a739a5d",
+        "environment_sha256": "d16eb42b47611a3df3c5dad693db5dc7cd8d28ba084cce1ace5d2d1e1d2189c3",
+        "protocol": {
+          "batch_size": 128,
+          "cadence_seconds": 3600,
+          "hidden_size": 16,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "learning_rate": 0.001,
+          "max_epochs": 300,
+          "min_epochs": 30,
+          "no_future_neighbor_observations": true,
+          "patience": 20,
+          "seeds": [
+            20261209,
+            20261210,
+            20261211
+          ],
+          "selection": "MEAN_VALIDATION_LOSS_ACROSS_ALL_THREE_PREDECLARED_SEEDS",
+          "source_scaling": "TRAIN_ONLY",
+          "station_generalization": "KNOWN_NODES_ONLY_HOLDOUT_NOT_EXECUTED",
+          "test_used_for_selection": false,
+          "unseen_test_claimed": false
+        },
+        "total_candidates": 132,
+        "completed_candidates": 79,
+        "failed_candidates": 0,
+        "selection_frozen": false,
+        "test_evaluated": false,
+        "report_sha256": null,
+        "current_model_id": "fm-09df1841af8b232e932154c7",
+        "training": {
+          "best_epoch": 9,
+          "best_validation_loss": 0.5046396759305128,
+          "device": "cpu",
+          "epoch": 9,
+          "epochs_without_significant_improvement": 0,
+          "learning_rate": 0.001,
+          "loss_unit": "TRAIN_STANDARDIZED_MSE",
+          "min_epochs": 30,
+          "model_id": "GRU",
+          "next_learning_rate": 0.001,
+          "patience": 20,
+          "stage": "EPOCH",
+          "train_loss": 0.4834435184914261,
+          "validation_loss": 0.5046396759305128
+        },
+        "dataset": {
+          "dataset_id": "fusion-f7690dfe62839409a18354db",
+          "manifest_sha256": "c049a0144e9c946ae193e27321428510706330712f9ac3867a356f458ad4ccdf",
+          "target_type": "SCALAR",
+          "representation": "SCALAR",
+          "target_components": [
+            "CURRENT_SPEED"
+          ],
+          "features": [
+            {
+              "item": "CURRENT_SPEED",
+              "key": "CURRENT_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WATER_TEMP",
+              "key": "WATER_TEMP",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "SALINITY",
+              "key": "SALINITY",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "AIR_PRES",
+              "key": "AIR_PRES",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_SPEED",
+              "key": "WIND_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_X",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            },
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_Y",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            }
+          ],
+          "node_ids": [
+            "TW_0075",
+            "TW_0089",
+            "TW_0090"
+          ],
+          "nodes": [
+            {
+              "station": "TW_0075",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 33.2345,
+                "longitude": 126.409555
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "a6c7ba34b50e47da79b14f59766e781a088d0761620a2d7cb93be5914f93ea43"
+              }
+            },
+            {
+              "station": "TW_0089",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 37.808972,
+                "longitude": 128.931889
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "ab483f62caca6128f8c1760e9e446511f2eca092031a5021b5791aaac1a36cab"
+              }
+            },
+            {
+              "station": "TW_0090",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 35.164722,
+                "longitude": 129.219444
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "87511900bb07d4f8b87755806f5cf9394ca518a68f492be0dd6fe3e06c0db46e"
+              }
+            }
+          ],
+          "lookback_steps": 24,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "clock_basis": "NATIVE_UNCONFIRMED_HOUR_END",
+          "window": {
+            "end": "2026-07-01T00:00:00",
+            "start": "2023-01-01T00:00:00",
+            "train_end": "2025-01-01T00:00:00",
+            "validation_end": "2026-01-01T00:00:00"
+          },
+          "split_counts": {
+            "TRAIN": 1267,
+            "VALIDATION": 1314
+          },
+          "split_coverage": {
+            "TRAIN": [
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-01",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 0.0,
+                "month": "2023-02",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-03",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-04",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-05",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-06",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-07",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-08",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-09",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-10",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-11",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-12",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2024-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 696,
+                "fraction": 0.9870689655172413,
+                "month": "2024-02",
+                "qualified": true,
+                "qualified_joint_hours": 687
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9865591397849462,
+                "month": "2024-03",
+                "qualified": true,
+                "qualified_joint_hours": 734
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9902777777777778,
+                "month": "2024-04",
+                "qualified": true,
+                "qualified_joint_hours": 713
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.956989247311828,
+                "month": "2024-05",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9875,
+                "month": "2024-06",
+                "qualified": true,
+                "qualified_joint_hours": 711
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6317204301075269,
+                "month": "2024-07",
+                "qualified": true,
+                "qualified_joint_hours": 470
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6384408602150538,
+                "month": "2024-08",
+                "qualified": true,
+                "qualified_joint_hours": 475
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8638888888888889,
+                "month": "2024-09",
+                "qualified": true,
+                "qualified_joint_hours": 622
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9959677419354839,
+                "month": "2024-10",
+                "qualified": true,
+                "qualified_joint_hours": 741
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 1.0,
+                "month": "2024-11",
+                "qualified": true,
+                "qualified_joint_hours": 720
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2024-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ],
+            "VALIDATION": [
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 1.0,
+                "month": "2025-02",
+                "qualified": true,
+                "qualified_joint_hours": 672
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-03",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.6166666666666667,
+                "month": "2025-04",
+                "qualified": true,
+                "qualified_joint_hours": 444
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.8951612903225806,
+                "month": "2025-05",
+                "qualified": true,
+                "qualified_joint_hours": 666
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8958333333333334,
+                "month": "2025-06",
+                "qualified": true,
+                "qualified_joint_hours": 645
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-07",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-08",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9888888888888889,
+                "month": "2025-09",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9919354838709677,
+                "month": "2025-10",
+                "qualified": true,
+                "qualified_joint_hours": 738
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9972222222222222,
+                "month": "2025-11",
+                "qualified": true,
+                "qualified_joint_hours": 718
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2025-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ]
+          },
+          "source_units_approved": false
+        },
+        "independently_verified": false,
+        "execution_environment": {
+          "cpu_threads": 1,
+          "libraries": {
+            "duckdb": "1.5.6",
+            "numpy": "2.4.6",
+            "scikit-learn": "1.8.0",
+            "torch": "2.12.0"
+          },
+          "models": [
+            {
+              "family": "Persistence",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.4.6",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Persistence",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://numpy.org/doc/stable/"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "Ridge",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Ridge",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "HistGradientBoosting",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "HistGradientBoosting",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "LSTM",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "LSTM",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "GRU",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "GRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "iTransformer",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "MIT; PyTorch BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "iTransformer",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://github.com/thuml/iTransformer/tree/c2426e68ca13f74aaec08045c5c724d8ad328124"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGRU",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalGRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalCNN_NoGraph",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalCNN_NoGraph",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGNN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "TemporalGNN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "STGCN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "STGCN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "ConvLSTM",
+              "model_id": "ConvLSTM",
+              "reason": "Point-station coordinates cannot be relabeled as an observed regular raster.",
+              "reason_codes": [
+                "NO_VERIFIED_REGULAR_SPATIAL_GRID_WITH_CELL_LINEAGE"
+              ],
+              "scopes": [],
+              "status": "BLOCKED"
+            }
+          ],
+          "python": "3.14.2",
+          "source_sha256": {
+            "app/ml/adapter_registry.py": "6604b3b10c42067c54dfe734c4e3694fbcea7402c8bab1591885b52aac1adc12",
+            "app/ml/anomaly_artifact.py": "7ffbf90f96bd89e6006d9527b9f3d7f3fe7880785e24377db4f1f9ee6f79f774",
+            "app/ml/candidate_authority.py": "d0515d0128a8896193993e8007f0bff1a7d9895a9ff4623d77ed173f2148a0e5",
+            "app/ml/comparison_runner.py": "011c5a8c081cdb9bc4e1874fe8fd6fe573f9928d8404b3eb6f07718030003a94",
+            "app/ml/evaluator.py": "189c7b223b88c56005f4e9c226156a3e2a58b9c3b00f961193c40ad3a3ccc936",
+            "app/ml/feature_generator.py": "27d8a94b091e32449486fd1fcbd9360cc5c7126c36b85f3b4dc31837ab7ac4ce",
+            "app/ml/fusion/__init__.py": "665ab6026b8d2854e4ce8f4bbf2328d55759fef8e5ac57dd0a6eaf3ea7855de0",
+            "app/ml/fusion/adapters.py": "cc41fbc41094e38b07c5e3521127ee9f992a053c6db125e1e33560172296afbc",
+            "app/ml/fusion/graphs.py": "4e9dd0cb004a0eee87d17b6b8b20615948df88cecfcf2cefb0c957abb3c01079",
+            "app/ml/fusion/metrics.py": "7d02f1df20fecfd9326d9514504b5c0a0267e0495785bce8176291b422b2e026",
+            "app/ml/itransformer_forecaster.py": "5473abedabd2beb553c046b03f9a127a1182475f6fd728f8d35fc4a33021d784",
+            "app/ml/job_queue.py": "82540fc9ed1ff73cd561a9e0d2d0bc46691dc3015c1e80850bb6798939b338bf",
+            "app/ml/long_term_forecasters.py": "4429c31bef8581c03aa3c179a3f368e3549064d2993088409b47ec8783579c66",
+            "app/ml/model_registry.py": "56832f329303f6866f750f02073f0b47b4caa79905f785ff7ac374d5f24f733d",
+            "app/ml/prediction_adapters.py": "7a50b482688588ea03f71462365b4ae7e6515c52d43221da9c46547502be8ac3",
+            "app/ml/protocols.py": "106dda680dcb53e24054de84221699abfa2624aa81bad7462c34a6466362989f",
+            "app/ml/raw_forecast_development_server.py": "c450c21cff763af1bd99d85b1addb3a63bf248a0832866cb3b61fb831e59af02",
+            "app/ml/serving.py": "dc42ced80718c8f1ff1c83f2bc7eafb5b9e1b698a5f90931f65e7d08c872cbaf",
+            "app/ml/statistical_forecasters.py": "20ebaff25612111d10269aa31faa7aaed48af7a57f38f5d67125ec32248d1cac",
+            "app/ml/tft_forecaster.py": "020e003a2cedd3974b4fb546a855d8e3acf196538986ef41416d3d3259da8215",
+            "app/ml/trainer.py": "b503723e581ef48dd3a08fd573033b6f00ad08a0c53df89129bd74b575303c74",
+            "app/ml/typed_adapters.py": "c828c8b1496c1588d79c65aac2c5adc2b41ad834b46f5207de080d6a2bd038a8",
+            "app/services/fusion_benchmark.py": "5a8a73d4808b093ccad87ddd917d6511e7dd1260cee0ac5f847baf0a39ea0baf",
+            "app/services/fusion_dataset.py": "7767be5749ad57bd8c88797584c809cc37638012abbe452f669ae18dab30c8d9",
+            "app/services/fusion_reliability.py": "0c65d4c6bfa2c125a24df41fe1eb280c037812ae60156715a55a99f86542e0ac"
+          },
+          "training_only_scaling": true
+        }
+      },
+      {
+        "campaign_id": "fusion-13dff8e43bf2972e29cb041c",
+        "status": "RUNNING",
+        "phase": "TRAIN_VALIDATION",
+        "plan_sha256": "13dff8e43bf2972e29cb041cef71b8f130e214a79cfb6bc5fd1fe682485c8beb",
+        "environment_sha256": "d16eb42b47611a3df3c5dad693db5dc7cd8d28ba084cce1ace5d2d1e1d2189c3",
+        "protocol": {
+          "batch_size": 128,
+          "cadence_seconds": 3600,
+          "hidden_size": 16,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "learning_rate": 0.001,
+          "max_epochs": 300,
+          "min_epochs": 30,
+          "no_future_neighbor_observations": true,
+          "patience": 20,
+          "seeds": [
+            20261209,
+            20261210,
+            20261211
+          ],
+          "selection": "MEAN_VALIDATION_LOSS_ACROSS_ALL_THREE_PREDECLARED_SEEDS",
+          "source_scaling": "TRAIN_ONLY",
+          "station_generalization": "KNOWN_NODES_ONLY_HOLDOUT_NOT_EXECUTED",
+          "test_used_for_selection": false,
+          "unseen_test_claimed": false
+        },
+        "total_candidates": 132,
+        "completed_candidates": 75,
+        "failed_candidates": 0,
+        "selection_frozen": false,
+        "test_evaluated": false,
+        "report_sha256": null,
+        "current_model_id": "fm-fd3786a1a0c6fb45f288b18e",
+        "training": {
+          "best_epoch": 222,
+          "best_validation_loss": 0.010064772703037052,
+          "device": "cpu",
+          "epoch": 224,
+          "epochs_without_significant_improvement": 2,
+          "learning_rate": 0.0005,
+          "loss_unit": "TRAIN_STANDARDIZED_MSE",
+          "min_epochs": 30,
+          "model_id": "GRU",
+          "next_learning_rate": 0.0005,
+          "node_id": "TW_0075",
+          "patience": 20,
+          "stage": "EPOCH",
+          "train_loss": 0.004777423886217665,
+          "validation_loss": 0.010551516680738674
+        },
+        "dataset": {
+          "dataset_id": "fusion-1b839c50be537f91d8c91d8a",
+          "manifest_sha256": "05c308054820d55772fd0e12a5598e4dc2d4eea83a3229847639a6a8f52fdbac",
+          "target_type": "SCALAR",
+          "representation": "SCALAR",
+          "target_components": [
+            "WATER_TEMP"
+          ],
+          "features": [
+            {
+              "item": "WATER_TEMP",
+              "key": "WATER_TEMP",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "SALINITY",
+              "key": "SALINITY",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "AIR_PRES",
+              "key": "AIR_PRES",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_SPEED",
+              "key": "WIND_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "CURRENT_SPEED",
+              "key": "CURRENT_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_X",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            },
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_Y",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            }
+          ],
+          "node_ids": [
+            "TW_0075",
+            "TW_0089",
+            "TW_0090"
+          ],
+          "nodes": [
+            {
+              "station": "TW_0075",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 33.2345,
+                "longitude": 126.409555
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "a6c7ba34b50e47da79b14f59766e781a088d0761620a2d7cb93be5914f93ea43"
+              }
+            },
+            {
+              "station": "TW_0089",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 37.808972,
+                "longitude": 128.931889
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "ab483f62caca6128f8c1760e9e446511f2eca092031a5021b5791aaac1a36cab"
+              }
+            },
+            {
+              "station": "TW_0090",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 35.164722,
+                "longitude": 129.219444
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "87511900bb07d4f8b87755806f5cf9394ca518a68f492be0dd6fe3e06c0db46e"
+              }
+            }
+          ],
+          "lookback_steps": 24,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "clock_basis": "NATIVE_UNCONFIRMED_HOUR_END",
+          "window": {
+            "end": "2026-07-01T00:00:00",
+            "start": "2023-01-01T00:00:00",
+            "train_end": "2025-01-01T00:00:00",
+            "validation_end": "2026-01-01T00:00:00"
+          },
+          "split_counts": {
+            "TRAIN": 1267,
+            "VALIDATION": 1314
+          },
+          "split_coverage": {
+            "TRAIN": [
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-01",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 0.0,
+                "month": "2023-02",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-03",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-04",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-05",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-06",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-07",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-08",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-09",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-10",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-11",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-12",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2024-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 696,
+                "fraction": 0.9870689655172413,
+                "month": "2024-02",
+                "qualified": true,
+                "qualified_joint_hours": 687
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9865591397849462,
+                "month": "2024-03",
+                "qualified": true,
+                "qualified_joint_hours": 734
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9902777777777778,
+                "month": "2024-04",
+                "qualified": true,
+                "qualified_joint_hours": 713
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.956989247311828,
+                "month": "2024-05",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9875,
+                "month": "2024-06",
+                "qualified": true,
+                "qualified_joint_hours": 711
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6317204301075269,
+                "month": "2024-07",
+                "qualified": true,
+                "qualified_joint_hours": 470
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6384408602150538,
+                "month": "2024-08",
+                "qualified": true,
+                "qualified_joint_hours": 475
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8638888888888889,
+                "month": "2024-09",
+                "qualified": true,
+                "qualified_joint_hours": 622
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9959677419354839,
+                "month": "2024-10",
+                "qualified": true,
+                "qualified_joint_hours": 741
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 1.0,
+                "month": "2024-11",
+                "qualified": true,
+                "qualified_joint_hours": 720
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2024-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ],
+            "VALIDATION": [
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 1.0,
+                "month": "2025-02",
+                "qualified": true,
+                "qualified_joint_hours": 672
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-03",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.6166666666666667,
+                "month": "2025-04",
+                "qualified": true,
+                "qualified_joint_hours": 444
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.8951612903225806,
+                "month": "2025-05",
+                "qualified": true,
+                "qualified_joint_hours": 666
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8958333333333334,
+                "month": "2025-06",
+                "qualified": true,
+                "qualified_joint_hours": 645
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-07",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-08",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9888888888888889,
+                "month": "2025-09",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9919354838709677,
+                "month": "2025-10",
+                "qualified": true,
+                "qualified_joint_hours": 738
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9972222222222222,
+                "month": "2025-11",
+                "qualified": true,
+                "qualified_joint_hours": 718
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2025-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ]
+          },
+          "source_units_approved": false
+        },
+        "independently_verified": false,
+        "execution_environment": {
+          "cpu_threads": 1,
+          "libraries": {
+            "duckdb": "1.5.6",
+            "numpy": "2.4.6",
+            "scikit-learn": "1.8.0",
+            "torch": "2.12.0"
+          },
+          "models": [
+            {
+              "family": "Persistence",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.4.6",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Persistence",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://numpy.org/doc/stable/"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "Ridge",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Ridge",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "HistGradientBoosting",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "HistGradientBoosting",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "LSTM",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "LSTM",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "GRU",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "GRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "iTransformer",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "MIT; PyTorch BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "iTransformer",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://github.com/thuml/iTransformer/tree/c2426e68ca13f74aaec08045c5c724d8ad328124"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGRU",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalGRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalCNN_NoGraph",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalCNN_NoGraph",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGNN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "TemporalGNN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "STGCN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "STGCN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "ConvLSTM",
+              "model_id": "ConvLSTM",
+              "reason": "Point-station coordinates cannot be relabeled as an observed regular raster.",
+              "reason_codes": [
+                "NO_VERIFIED_REGULAR_SPATIAL_GRID_WITH_CELL_LINEAGE"
+              ],
+              "scopes": [],
+              "status": "BLOCKED"
+            }
+          ],
+          "python": "3.14.2",
+          "source_sha256": {
+            "app/ml/adapter_registry.py": "6604b3b10c42067c54dfe734c4e3694fbcea7402c8bab1591885b52aac1adc12",
+            "app/ml/anomaly_artifact.py": "7ffbf90f96bd89e6006d9527b9f3d7f3fe7880785e24377db4f1f9ee6f79f774",
+            "app/ml/candidate_authority.py": "d0515d0128a8896193993e8007f0bff1a7d9895a9ff4623d77ed173f2148a0e5",
+            "app/ml/comparison_runner.py": "011c5a8c081cdb9bc4e1874fe8fd6fe573f9928d8404b3eb6f07718030003a94",
+            "app/ml/evaluator.py": "189c7b223b88c56005f4e9c226156a3e2a58b9c3b00f961193c40ad3a3ccc936",
+            "app/ml/feature_generator.py": "27d8a94b091e32449486fd1fcbd9360cc5c7126c36b85f3b4dc31837ab7ac4ce",
+            "app/ml/fusion/__init__.py": "665ab6026b8d2854e4ce8f4bbf2328d55759fef8e5ac57dd0a6eaf3ea7855de0",
+            "app/ml/fusion/adapters.py": "cc41fbc41094e38b07c5e3521127ee9f992a053c6db125e1e33560172296afbc",
+            "app/ml/fusion/graphs.py": "4e9dd0cb004a0eee87d17b6b8b20615948df88cecfcf2cefb0c957abb3c01079",
+            "app/ml/fusion/metrics.py": "7d02f1df20fecfd9326d9514504b5c0a0267e0495785bce8176291b422b2e026",
+            "app/ml/itransformer_forecaster.py": "5473abedabd2beb553c046b03f9a127a1182475f6fd728f8d35fc4a33021d784",
+            "app/ml/job_queue.py": "82540fc9ed1ff73cd561a9e0d2d0bc46691dc3015c1e80850bb6798939b338bf",
+            "app/ml/long_term_forecasters.py": "4429c31bef8581c03aa3c179a3f368e3549064d2993088409b47ec8783579c66",
+            "app/ml/model_registry.py": "56832f329303f6866f750f02073f0b47b4caa79905f785ff7ac374d5f24f733d",
+            "app/ml/prediction_adapters.py": "7a50b482688588ea03f71462365b4ae7e6515c52d43221da9c46547502be8ac3",
+            "app/ml/protocols.py": "106dda680dcb53e24054de84221699abfa2624aa81bad7462c34a6466362989f",
+            "app/ml/raw_forecast_development_server.py": "c450c21cff763af1bd99d85b1addb3a63bf248a0832866cb3b61fb831e59af02",
+            "app/ml/serving.py": "dc42ced80718c8f1ff1c83f2bc7eafb5b9e1b698a5f90931f65e7d08c872cbaf",
+            "app/ml/statistical_forecasters.py": "20ebaff25612111d10269aa31faa7aaed48af7a57f38f5d67125ec32248d1cac",
+            "app/ml/tft_forecaster.py": "020e003a2cedd3974b4fb546a855d8e3acf196538986ef41416d3d3259da8215",
+            "app/ml/trainer.py": "b503723e581ef48dd3a08fd573033b6f00ad08a0c53df89129bd74b575303c74",
+            "app/ml/typed_adapters.py": "c828c8b1496c1588d79c65aac2c5adc2b41ad834b46f5207de080d6a2bd038a8",
+            "app/services/fusion_benchmark.py": "5a8a73d4808b093ccad87ddd917d6511e7dd1260cee0ac5f847baf0a39ea0baf",
+            "app/services/fusion_dataset.py": "7767be5749ad57bd8c88797584c809cc37638012abbe452f669ae18dab30c8d9",
+            "app/services/fusion_reliability.py": "0c65d4c6bfa2c125a24df41fe1eb280c037812ae60156715a55a99f86542e0ac"
+          },
+          "training_only_scaling": true
+        }
+      },
+      {
+        "campaign_id": "fusion-b8bb720ecc81174871e4ff8a",
+        "status": "RUNNING",
+        "phase": "TRAIN_VALIDATION",
+        "plan_sha256": "b8bb720ecc81174871e4ff8a0ae8e690b8e2fb1dd705425303e0f4ea17c3741d",
+        "environment_sha256": "d16eb42b47611a3df3c5dad693db5dc7cd8d28ba084cce1ace5d2d1e1d2189c3",
+        "protocol": {
+          "batch_size": 128,
+          "cadence_seconds": 3600,
+          "hidden_size": 16,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "learning_rate": 0.001,
+          "max_epochs": 300,
+          "min_epochs": 30,
+          "no_future_neighbor_observations": true,
+          "patience": 20,
+          "seeds": [
+            20261209,
+            20261210,
+            20261211
+          ],
+          "selection": "MEAN_VALIDATION_LOSS_ACROSS_ALL_THREE_PREDECLARED_SEEDS",
+          "source_scaling": "TRAIN_ONLY",
+          "station_generalization": "KNOWN_NODES_ONLY_HOLDOUT_NOT_EXECUTED",
+          "test_used_for_selection": false,
+          "unseen_test_claimed": false
+        },
+        "total_candidates": 132,
+        "completed_candidates": 76,
+        "failed_candidates": 0,
+        "selection_frozen": false,
+        "test_evaluated": false,
+        "report_sha256": null,
+        "current_model_id": "fm-285b1add8f403439d704fac8",
+        "training": {
+          "best_epoch": 18,
+          "best_validation_loss": 0.4997861404850784,
+          "device": "cpu",
+          "epoch": 18,
+          "epochs_without_significant_improvement": 0,
+          "learning_rate": 0.001,
+          "loss_unit": "TRAIN_STANDARDIZED_MSE",
+          "min_epochs": 30,
+          "model_id": "GRU",
+          "next_learning_rate": 0.001,
+          "node_id": "TW_0090",
+          "patience": 20,
+          "stage": "EPOCH",
+          "train_loss": 0.4354995804079518,
+          "validation_loss": 0.4997861404850784
+        },
+        "dataset": {
+          "dataset_id": "fusion-4d2427329f0b56282e69a7bc",
+          "manifest_sha256": "a8d11e01e19852ac3142ef43cab75aa03d097181b125984d77e6de54a08decf6",
+          "target_type": "VECTOR",
+          "representation": "VECTOR_UV",
+          "target_components": [
+            "CURRENT_NUMERIC_X",
+            "CURRENT_NUMERIC_Y"
+          ],
+          "features": [
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_X",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            },
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_Y",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            },
+            {
+              "item": "WATER_TEMP",
+              "key": "WATER_TEMP",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "SALINITY",
+              "key": "SALINITY",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "AIR_PRES",
+              "key": "AIR_PRES",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_SPEED",
+              "key": "WIND_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "CURRENT_SPEED",
+              "key": "CURRENT_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            }
+          ],
+          "node_ids": [
+            "TW_0075",
+            "TW_0089",
+            "TW_0090"
+          ],
+          "nodes": [
+            {
+              "station": "TW_0075",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 33.2345,
+                "longitude": 126.409555
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "a6c7ba34b50e47da79b14f59766e781a088d0761620a2d7cb93be5914f93ea43"
+              }
+            },
+            {
+              "station": "TW_0089",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 37.808972,
+                "longitude": 128.931889
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "ab483f62caca6128f8c1760e9e446511f2eca092031a5021b5791aaac1a36cab"
+              }
+            },
+            {
+              "station": "TW_0090",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 35.164722,
+                "longitude": 129.219444
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "87511900bb07d4f8b87755806f5cf9394ca518a68f492be0dd6fe3e06c0db46e"
+              }
+            }
+          ],
+          "lookback_steps": 24,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "clock_basis": "NATIVE_UNCONFIRMED_HOUR_END",
+          "window": {
+            "end": "2026-07-01T00:00:00",
+            "start": "2023-01-01T00:00:00",
+            "train_end": "2025-01-01T00:00:00",
+            "validation_end": "2026-01-01T00:00:00"
+          },
+          "split_counts": {
+            "TRAIN": 1267,
+            "VALIDATION": 1314
+          },
+          "split_coverage": {
+            "TRAIN": [
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-01",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 0.0,
+                "month": "2023-02",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-03",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-04",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-05",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-06",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-07",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-08",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-09",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-10",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-11",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-12",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2024-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 696,
+                "fraction": 0.9870689655172413,
+                "month": "2024-02",
+                "qualified": true,
+                "qualified_joint_hours": 687
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9865591397849462,
+                "month": "2024-03",
+                "qualified": true,
+                "qualified_joint_hours": 734
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9902777777777778,
+                "month": "2024-04",
+                "qualified": true,
+                "qualified_joint_hours": 713
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.956989247311828,
+                "month": "2024-05",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9875,
+                "month": "2024-06",
+                "qualified": true,
+                "qualified_joint_hours": 711
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6317204301075269,
+                "month": "2024-07",
+                "qualified": true,
+                "qualified_joint_hours": 470
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6384408602150538,
+                "month": "2024-08",
+                "qualified": true,
+                "qualified_joint_hours": 475
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8638888888888889,
+                "month": "2024-09",
+                "qualified": true,
+                "qualified_joint_hours": 622
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9959677419354839,
+                "month": "2024-10",
+                "qualified": true,
+                "qualified_joint_hours": 741
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 1.0,
+                "month": "2024-11",
+                "qualified": true,
+                "qualified_joint_hours": 720
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2024-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ],
+            "VALIDATION": [
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 1.0,
+                "month": "2025-02",
+                "qualified": true,
+                "qualified_joint_hours": 672
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-03",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.6166666666666667,
+                "month": "2025-04",
+                "qualified": true,
+                "qualified_joint_hours": 444
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.8951612903225806,
+                "month": "2025-05",
+                "qualified": true,
+                "qualified_joint_hours": 666
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8958333333333334,
+                "month": "2025-06",
+                "qualified": true,
+                "qualified_joint_hours": 645
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-07",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-08",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9888888888888889,
+                "month": "2025-09",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9919354838709677,
+                "month": "2025-10",
+                "qualified": true,
+                "qualified_joint_hours": 738
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9972222222222222,
+                "month": "2025-11",
+                "qualified": true,
+                "qualified_joint_hours": 718
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2025-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ]
+          },
+          "source_units_approved": false
+        },
+        "independently_verified": false,
+        "execution_environment": {
+          "cpu_threads": 1,
+          "libraries": {
+            "duckdb": "1.5.6",
+            "numpy": "2.4.6",
+            "scikit-learn": "1.8.0",
+            "torch": "2.12.0"
+          },
+          "models": [
+            {
+              "family": "Persistence",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.4.6",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Persistence",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://numpy.org/doc/stable/"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "Ridge",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Ridge",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "HistGradientBoosting",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "HistGradientBoosting",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "LSTM",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "LSTM",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "GRU",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "GRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "iTransformer",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "MIT; PyTorch BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "iTransformer",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://github.com/thuml/iTransformer/tree/c2426e68ca13f74aaec08045c5c724d8ad328124"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGRU",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalGRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalCNN_NoGraph",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalCNN_NoGraph",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGNN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "TemporalGNN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "STGCN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "STGCN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "ConvLSTM",
+              "model_id": "ConvLSTM",
+              "reason": "Point-station coordinates cannot be relabeled as an observed regular raster.",
+              "reason_codes": [
+                "NO_VERIFIED_REGULAR_SPATIAL_GRID_WITH_CELL_LINEAGE"
+              ],
+              "scopes": [],
+              "status": "BLOCKED"
+            }
+          ],
+          "python": "3.14.2",
+          "source_sha256": {
+            "app/ml/adapter_registry.py": "6604b3b10c42067c54dfe734c4e3694fbcea7402c8bab1591885b52aac1adc12",
+            "app/ml/anomaly_artifact.py": "7ffbf90f96bd89e6006d9527b9f3d7f3fe7880785e24377db4f1f9ee6f79f774",
+            "app/ml/candidate_authority.py": "d0515d0128a8896193993e8007f0bff1a7d9895a9ff4623d77ed173f2148a0e5",
+            "app/ml/comparison_runner.py": "011c5a8c081cdb9bc4e1874fe8fd6fe573f9928d8404b3eb6f07718030003a94",
+            "app/ml/evaluator.py": "189c7b223b88c56005f4e9c226156a3e2a58b9c3b00f961193c40ad3a3ccc936",
+            "app/ml/feature_generator.py": "27d8a94b091e32449486fd1fcbd9360cc5c7126c36b85f3b4dc31837ab7ac4ce",
+            "app/ml/fusion/__init__.py": "665ab6026b8d2854e4ce8f4bbf2328d55759fef8e5ac57dd0a6eaf3ea7855de0",
+            "app/ml/fusion/adapters.py": "cc41fbc41094e38b07c5e3521127ee9f992a053c6db125e1e33560172296afbc",
+            "app/ml/fusion/graphs.py": "4e9dd0cb004a0eee87d17b6b8b20615948df88cecfcf2cefb0c957abb3c01079",
+            "app/ml/fusion/metrics.py": "7d02f1df20fecfd9326d9514504b5c0a0267e0495785bce8176291b422b2e026",
+            "app/ml/itransformer_forecaster.py": "5473abedabd2beb553c046b03f9a127a1182475f6fd728f8d35fc4a33021d784",
+            "app/ml/job_queue.py": "82540fc9ed1ff73cd561a9e0d2d0bc46691dc3015c1e80850bb6798939b338bf",
+            "app/ml/long_term_forecasters.py": "4429c31bef8581c03aa3c179a3f368e3549064d2993088409b47ec8783579c66",
+            "app/ml/model_registry.py": "56832f329303f6866f750f02073f0b47b4caa79905f785ff7ac374d5f24f733d",
+            "app/ml/prediction_adapters.py": "7a50b482688588ea03f71462365b4ae7e6515c52d43221da9c46547502be8ac3",
+            "app/ml/protocols.py": "106dda680dcb53e24054de84221699abfa2624aa81bad7462c34a6466362989f",
+            "app/ml/raw_forecast_development_server.py": "c450c21cff763af1bd99d85b1addb3a63bf248a0832866cb3b61fb831e59af02",
+            "app/ml/serving.py": "dc42ced80718c8f1ff1c83f2bc7eafb5b9e1b698a5f90931f65e7d08c872cbaf",
+            "app/ml/statistical_forecasters.py": "20ebaff25612111d10269aa31faa7aaed48af7a57f38f5d67125ec32248d1cac",
+            "app/ml/tft_forecaster.py": "020e003a2cedd3974b4fb546a855d8e3acf196538986ef41416d3d3259da8215",
+            "app/ml/trainer.py": "b503723e581ef48dd3a08fd573033b6f00ad08a0c53df89129bd74b575303c74",
+            "app/ml/typed_adapters.py": "c828c8b1496c1588d79c65aac2c5adc2b41ad834b46f5207de080d6a2bd038a8",
+            "app/services/fusion_benchmark.py": "5a8a73d4808b093ccad87ddd917d6511e7dd1260cee0ac5f847baf0a39ea0baf",
+            "app/services/fusion_dataset.py": "7767be5749ad57bd8c88797584c809cc37638012abbe452f669ae18dab30c8d9",
+            "app/services/fusion_reliability.py": "0c65d4c6bfa2c125a24df41fe1eb280c037812ae60156715a55a99f86542e0ac"
+          },
+          "training_only_scaling": true
+        }
+      },
+      {
+        "campaign_id": "fusion-bc3cec6d022d376b5da95748",
+        "status": "RUNNING",
+        "phase": "TRAIN_VALIDATION",
+        "plan_sha256": "bc3cec6d022d376b5da9574854c29625e42b32596ed656796ed70b4e033e682e",
+        "environment_sha256": "d16eb42b47611a3df3c5dad693db5dc7cd8d28ba084cce1ace5d2d1e1d2189c3",
+        "protocol": {
+          "batch_size": 128,
+          "cadence_seconds": 3600,
+          "hidden_size": 16,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "learning_rate": 0.001,
+          "max_epochs": 300,
+          "min_epochs": 30,
+          "no_future_neighbor_observations": true,
+          "patience": 20,
+          "seeds": [
+            20261209,
+            20261210,
+            20261211
+          ],
+          "selection": "MEAN_VALIDATION_LOSS_ACROSS_ALL_THREE_PREDECLARED_SEEDS",
+          "source_scaling": "TRAIN_ONLY",
+          "station_generalization": "KNOWN_NODES_ONLY_HOLDOUT_NOT_EXECUTED",
+          "test_used_for_selection": false,
+          "unseen_test_claimed": false
+        },
+        "total_candidates": 132,
+        "completed_candidates": 77,
+        "failed_candidates": 0,
+        "selection_frozen": false,
+        "test_evaluated": false,
+        "report_sha256": null,
+        "current_model_id": "fm-42cf1749f44660b4acd6b22f",
+        "training": {
+          "best_epoch": 82,
+          "best_validation_loss": 0.5579144465233818,
+          "device": "cpu",
+          "epoch": 84,
+          "epochs_without_significant_improvement": 2,
+          "learning_rate": 0.001,
+          "loss_unit": "TRAIN_STANDARDIZED_MSE",
+          "min_epochs": 30,
+          "model_id": "GRU",
+          "next_learning_rate": 0.001,
+          "node_id": "TW_0089",
+          "patience": 20,
+          "stage": "EPOCH",
+          "train_loss": 0.5231273371870346,
+          "validation_loss": 0.5579817826707977
+        },
+        "dataset": {
+          "dataset_id": "fusion-a7b273f322f0b976d2009e89",
+          "manifest_sha256": "79a2ca6c21b10958b5ee1a54b56d10a25ef7863cbb3c295af695dddf6e561a77",
+          "target_type": "CIRCULAR",
+          "representation": "CIRCULAR",
+          "target_components": [
+            "CURRENT_DIRECT_sin",
+            "CURRENT_DIRECT_cos"
+          ],
+          "features": [
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "CURRENT_DIRECT",
+              "key": "CURRENT_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "WATER_TEMP",
+              "key": "WATER_TEMP",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "SALINITY",
+              "key": "SALINITY",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "AIR_PRES",
+              "key": "AIR_PRES",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_SPEED",
+              "key": "WIND_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "CURRENT_SPEED",
+              "key": "CURRENT_SPEED",
+              "representation": "SCALAR_RAW_NATIVE",
+              "unit": null
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_sin",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_SIN",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": "WIND_DIRECT",
+              "key": "WIND_DIRECT_cos",
+              "representation": "CONDITIONAL_CIRCULAR_MEAN_COS",
+              "unit": "DIMENSIONLESS"
+            },
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_X",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            },
+            {
+              "item": {
+                "direction": "CURRENT_DIRECT",
+                "speed": "CURRENT_SPEED"
+              },
+              "key": "CURRENT_NUMERIC_Y",
+              "representation": "CONDITIONAL_EXACT_PAIR_NUMERIC_VECTOR",
+              "unit": null
+            }
+          ],
+          "node_ids": [
+            "TW_0075",
+            "TW_0089",
+            "TW_0090"
+          ],
+          "nodes": [
+            {
+              "station": "TW_0075",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 33.2345,
+                "longitude": 126.409555
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "a6c7ba34b50e47da79b14f59766e781a088d0761620a2d7cb93be5914f93ea43"
+              }
+            },
+            {
+              "station": "TW_0089",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 37.808972,
+                "longitude": 128.931889
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "ab483f62caca6128f8c1760e9e446511f2eca092031a5021b5791aaac1a36cab"
+              }
+            },
+            {
+              "station": "TW_0090",
+              "source": "GD_OBS_BU",
+              "grain": {
+                "depth_from": null,
+                "depth_step": null,
+                "depth_to": null
+              },
+              "coordinates": {
+                "latitude": 35.164722,
+                "longitude": 129.219444
+              },
+              "coordinate_evidence": {
+                "historic_sensor_location_approved": false,
+                "kind": "EXACT_CODE_LOCAL_STATION_REGISTRY_RESPONSE",
+                "reference_document_sha256": null,
+                "response_sha256": "9915242e44743453ad6885b71f054be218c399a2f472dc7b256001fbc01eaa2a",
+                "row_sha256": "87511900bb07d4f8b87755806f5cf9394ca518a68f492be0dd6fe3e06c0db46e"
+              }
+            }
+          ],
+          "lookback_steps": 24,
+          "horizons_minutes": [
+            60,
+            360,
+            1440
+          ],
+          "clock_basis": "NATIVE_UNCONFIRMED_HOUR_END",
+          "window": {
+            "end": "2026-07-01T00:00:00",
+            "start": "2023-01-01T00:00:00",
+            "train_end": "2025-01-01T00:00:00",
+            "validation_end": "2026-01-01T00:00:00"
+          },
+          "split_counts": {
+            "TRAIN": 1267,
+            "VALIDATION": 1314
+          },
+          "split_coverage": {
+            "TRAIN": [
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-01",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 0.0,
+                "month": "2023-02",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-03",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-04",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-05",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-06",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-07",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-08",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-09",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-10",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.0,
+                "month": "2023-11",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.0,
+                "month": "2023-12",
+                "qualified": false,
+                "qualified_joint_hours": 0
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2024-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 696,
+                "fraction": 0.9870689655172413,
+                "month": "2024-02",
+                "qualified": true,
+                "qualified_joint_hours": 687
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9865591397849462,
+                "month": "2024-03",
+                "qualified": true,
+                "qualified_joint_hours": 734
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9902777777777778,
+                "month": "2024-04",
+                "qualified": true,
+                "qualified_joint_hours": 713
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.956989247311828,
+                "month": "2024-05",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9875,
+                "month": "2024-06",
+                "qualified": true,
+                "qualified_joint_hours": 711
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6317204301075269,
+                "month": "2024-07",
+                "qualified": true,
+                "qualified_joint_hours": 470
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.6384408602150538,
+                "month": "2024-08",
+                "qualified": true,
+                "qualified_joint_hours": 475
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8638888888888889,
+                "month": "2024-09",
+                "qualified": true,
+                "qualified_joint_hours": 622
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9959677419354839,
+                "month": "2024-10",
+                "qualified": true,
+                "qualified_joint_hours": 741
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 1.0,
+                "month": "2024-11",
+                "qualified": true,
+                "qualified_joint_hours": 720
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2024-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ],
+            "VALIDATION": [
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-01",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 672,
+                "fraction": 1.0,
+                "month": "2025-02",
+                "qualified": true,
+                "qualified_joint_hours": 672
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-03",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.6166666666666667,
+                "month": "2025-04",
+                "qualified": true,
+                "qualified_joint_hours": 444
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.8951612903225806,
+                "month": "2025-05",
+                "qualified": true,
+                "qualified_joint_hours": 666
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.8958333333333334,
+                "month": "2025-06",
+                "qualified": true,
+                "qualified_joint_hours": 645
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-07",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 1.0,
+                "month": "2025-08",
+                "qualified": true,
+                "qualified_joint_hours": 744
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9888888888888889,
+                "month": "2025-09",
+                "qualified": true,
+                "qualified_joint_hours": 712
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9919354838709677,
+                "month": "2025-10",
+                "qualified": true,
+                "qualified_joint_hours": 738
+              },
+              {
+                "expected_hours": 720,
+                "fraction": 0.9972222222222222,
+                "month": "2025-11",
+                "qualified": true,
+                "qualified_joint_hours": 718
+              },
+              {
+                "expected_hours": 744,
+                "fraction": 0.9986559139784946,
+                "month": "2025-12",
+                "qualified": true,
+                "qualified_joint_hours": 743
+              }
+            ]
+          },
+          "source_units_approved": false
+        },
+        "independently_verified": false,
+        "execution_environment": {
+          "cpu_threads": 1,
+          "libraries": {
+            "duckdb": "1.5.6",
+            "numpy": "2.4.6",
+            "scikit-learn": "1.8.0",
+            "torch": "2.12.0"
+          },
+          "models": [
+            {
+              "family": "Persistence",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.4.6",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Persistence",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://numpy.org/doc/stable/"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "Ridge",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "Ridge",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "HistGradientBoosting",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "1.8.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "HistGradientBoosting",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://scikit-learn.org/stable/model_persistence.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "LSTM",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "LSTM",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "GRU",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "GRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://docs.pytorch.org/docs/stable/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "iTransformer",
+              "implementation": "FROZEN_ADAPTER_TYPED_WRAPPER",
+              "library_version": "2.12.0",
+              "license": "MIT; PyTorch BSD-3-Clause",
+              "minimum_nodes": 1,
+              "model_id": "iTransformer",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "url": "https://github.com/thuml/iTransformer/tree/c2426e68ca13f74aaec08045c5c724d8ad328124"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGRU",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalGRU",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalCNN_NoGraph",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 1,
+              "model_id": "TemporalCNN_NoGraph",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "LOCAL",
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "TemporalGNN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "TemporalGNN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "STGCN",
+              "implementation": "INDEPENDENT_ENGINEERING_VARIANT",
+              "library_version": null,
+              "license": "INDEPENDENT_SOURCE_PYTORCH_BSD3_NO_UPSTREAM_CODE_COPIED",
+              "minimum_nodes": 3,
+              "model_id": "STGCN",
+              "representations": [
+                "SCALAR",
+                "CIRCULAR",
+                "VECTOR_UV"
+              ],
+              "scopes": [
+                "POOLED"
+              ],
+              "sources": [
+                {
+                  "copied_source": false,
+                  "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE",
+                  "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18",
+                  "title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting",
+                  "upstream_license": "BSD-2-Clause",
+                  "url": "https://www.ijcai.org/proceedings/2018/0505.pdf"
+                },
+                {
+                  "copied_source": false,
+                  "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+                  "url": "https://arxiv.org/abs/1609.02907"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch GRU",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch Conv2d",
+                  "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html"
+                },
+                {
+                  "dependency_license": "BSD-3-Clause",
+                  "title": "PyTorch serialization and weights_only",
+                  "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html"
+                }
+              ],
+              "status": "AVAILABLE"
+            },
+            {
+              "family": "ConvLSTM",
+              "model_id": "ConvLSTM",
+              "reason": "Point-station coordinates cannot be relabeled as an observed regular raster.",
+              "reason_codes": [
+                "NO_VERIFIED_REGULAR_SPATIAL_GRID_WITH_CELL_LINEAGE"
+              ],
+              "scopes": [],
+              "status": "BLOCKED"
+            }
+          ],
+          "python": "3.14.2",
+          "source_sha256": {
+            "app/ml/adapter_registry.py": "6604b3b10c42067c54dfe734c4e3694fbcea7402c8bab1591885b52aac1adc12",
+            "app/ml/anomaly_artifact.py": "7ffbf90f96bd89e6006d9527b9f3d7f3fe7880785e24377db4f1f9ee6f79f774",
+            "app/ml/candidate_authority.py": "d0515d0128a8896193993e8007f0bff1a7d9895a9ff4623d77ed173f2148a0e5",
+            "app/ml/comparison_runner.py": "011c5a8c081cdb9bc4e1874fe8fd6fe573f9928d8404b3eb6f07718030003a94",
+            "app/ml/evaluator.py": "189c7b223b88c56005f4e9c226156a3e2a58b9c3b00f961193c40ad3a3ccc936",
+            "app/ml/feature_generator.py": "27d8a94b091e32449486fd1fcbd9360cc5c7126c36b85f3b4dc31837ab7ac4ce",
+            "app/ml/fusion/__init__.py": "665ab6026b8d2854e4ce8f4bbf2328d55759fef8e5ac57dd0a6eaf3ea7855de0",
+            "app/ml/fusion/adapters.py": "cc41fbc41094e38b07c5e3521127ee9f992a053c6db125e1e33560172296afbc",
+            "app/ml/fusion/graphs.py": "4e9dd0cb004a0eee87d17b6b8b20615948df88cecfcf2cefb0c957abb3c01079",
+            "app/ml/fusion/metrics.py": "7d02f1df20fecfd9326d9514504b5c0a0267e0495785bce8176291b422b2e026",
+            "app/ml/itransformer_forecaster.py": "5473abedabd2beb553c046b03f9a127a1182475f6fd728f8d35fc4a33021d784",
+            "app/ml/job_queue.py": "82540fc9ed1ff73cd561a9e0d2d0bc46691dc3015c1e80850bb6798939b338bf",
+            "app/ml/long_term_forecasters.py": "4429c31bef8581c03aa3c179a3f368e3549064d2993088409b47ec8783579c66",
+            "app/ml/model_registry.py": "56832f329303f6866f750f02073f0b47b4caa79905f785ff7ac374d5f24f733d",
+            "app/ml/prediction_adapters.py": "7a50b482688588ea03f71462365b4ae7e6515c52d43221da9c46547502be8ac3",
+            "app/ml/protocols.py": "106dda680dcb53e24054de84221699abfa2624aa81bad7462c34a6466362989f",
+            "app/ml/raw_forecast_development_server.py": "c450c21cff763af1bd99d85b1addb3a63bf248a0832866cb3b61fb831e59af02",
+            "app/ml/serving.py": "dc42ced80718c8f1ff1c83f2bc7eafb5b9e1b698a5f90931f65e7d08c872cbaf",
+            "app/ml/statistical_forecasters.py": "20ebaff25612111d10269aa31faa7aaed48af7a57f38f5d67125ec32248d1cac",
+            "app/ml/tft_forecaster.py": "020e003a2cedd3974b4fb546a855d8e3acf196538986ef41416d3d3259da8215",
+            "app/ml/trainer.py": "b503723e581ef48dd3a08fd573033b6f00ad08a0c53df89129bd74b575303c74",
+            "app/ml/typed_adapters.py": "c828c8b1496c1588d79c65aac2c5adc2b41ad834b46f5207de080d6a2bd038a8",
+            "app/services/fusion_benchmark.py": "5a8a73d4808b093ccad87ddd917d6511e7dd1260cee0ac5f847baf0a39ea0baf",
+            "app/services/fusion_dataset.py": "7767be5749ad57bd8c88797584c809cc37638012abbe452f669ae18dab30c8d9",
+            "app/services/fusion_reliability.py": "0c65d4c6bfa2c125a24df41fe1eb280c037812ae60156715a55a99f86542e0ac"
+          },
+          "training_only_scaling": true
+        }
+      }
+    ],
+    "requested_campaigns": 5,
+    "independently_verified_campaigns": 0,
+    "evidence_sha256": {
+      "data-code-freeze.json": "11571b93a02e96ec8f935501158836c82a2a7ebeade3f240c47d8d14e416f28b",
+      "fusion-model-implementation-verification.json": "8f3a9388a9b2f610342ea6d68f0719ad82eb004e56bc604aadb447554eb4b65b",
+      "independent-actual-salinity-lstm-validation.json": "d700e441da3fe62dc3a68989ec9b5d299f0daed65a6abadea0b26a1cf120de1e",
+      "independent-actual-validation-http-dom-verification.json": "981acdaa4c14f208208a152b5ee67f18b9b8b03251a8ac7e5b5b60470f59cb80",
+      "independent-actual-validation-http-verification.json": "6447dc187a5c4159578200798636e16b4d28770111b459ef0b7fe66781fdd730",
+      "independent-final-verifier-actual-pretest-source-check.json": "d5db1805aed4f7fbc4da88fa81159c0af967fa4bb408bef72c3800490ae5ecc1",
+      "independent-http-frozen-environment-verification.json": "8fd5b3ee9c11ba535def560185b6ddde5f025b1368a9c2090cff172c3905c5f7",
+      "independent-pretest-dataset-verification.json": "5867233ed22e285261a7a5f860304281192cddde76e7f29151c50af7b0bbf1b6",
+      "independent-reliability-actual-scalar-verification.json": "0b8f4bdbf6a27a0c826a87e53bade4fe3e79919565b6b3409ea9cc49611ac1ae",
+      "legacy-recovery/independent-legacy-eight-pretest-verification.json": "ba02e873bf663d42388f32c895bc4ca2bdc0d5805132da5d9d0041e192ae75a5"
+    },
+    "source": "ACTUAL",
+    "production_approved": false,
+    "operational_writes": 0,
+    "limitations": [
+      "Conditional raw numeric conventions; physical source approval remains separate.",
+      "Three known nodes and six TEST months do not establish full-year or unseen-station graph performance.",
+      "Pointwise block intervals and three fixed seeds do not prove a universal optimum."
+    ],
+    "input_readiness": {
+      "name": "49_FUSION_INPUT_READINESS.json",
+      "sha256": "2d06b63917a1b375abea76a0d1421905b7ca17a7ead473b1d9281f93e61e7c27",
+      "station_entities": 325,
+      "classification_counts": {
+        "LEGACY_MULTIVARIATE_READY_FROZEN_10Y": 17,
+        "LEGACY_TARGET_ONLY_RECOVERED_10Y": 8,
+        "MODERN_SOURCE_PRESENT_BUT_LONG_DURATION_UNPROVEN": 32,
+        "NO_RECONCILED_MODERN_SOURCE": 217,
+        "ONLY_OTHER_ITEMS_PRESENT": 44,
+        "TIDE_NUMERIC_PRESENT_BRIDGE_PENDING": 7
+      }
+    },
+    "csv_files": {
+      "49_FUSION_MODEL_METRICS": [],
+      "49_FUSION_STRATIFIED_METRICS": [],
+      "49_FUSION_MODEL_CONFIDENCE": []
+    },
+    "metric_rows": 0,
+    "stratified_rows": 0,
+    "confidence_rows": 0
   }
 }

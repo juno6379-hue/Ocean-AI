@@ -127,6 +127,16 @@ class AllObservationCompareBody(EmptyBody):
         return value
 
 
+class FusionCompareBody(EmptyBody):
+    expected_report_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    model_ids:list[str]=Field(min_length=1,max_length=30)
+    node_index:StrictInt=Field(default=0,ge=0,le=100)
+    horizon_hours:StrictInt=Field(default=1,ge=1,le=720)
+    split:Literal['VALIDATION','TEST']='TEST'
+    limit:StrictInt=Field(default=2000,ge=1,le=2000)
+    offset:StrictInt=Field(default=0,ge=0)
+
+
 def call(function,*args,**kwargs):
     try:return function(*args,**kwargs)
     except lab.LabError as error:
@@ -177,6 +187,51 @@ def get_all_observation_context():
                 dict(purpose='ANOMALY_DETECTION',status='INDEPENDENT_LABELS_REQUIRED',metrics=None,requirements=['독립적인 정상·이상 정답','사건 연결·오경보 평가 기준','기준 분포와 임계값']),
                 dict(purpose='QUALITY_CONTROL',status='QC_SEMANTICS_AND_LABELS_REQUIRED',metrics=None,requirements=['QC 의미·판본·시행기간','검토 라벨과 false-good 평가','원천·센서·시각 계약'])]}
     return call(read_context)
+
+
+@router.get('/fusion/context')
+def get_fusion_context():
+    from app.services import fusion_workspace
+    return call(fusion_workspace.context)
+
+
+@router.get('/fusion/recovery')
+def get_fusion_recovery():
+    from app.services import fusion_workspace
+    return call(fusion_workspace.recovery)
+
+
+@router.get('/fusion/reconciliation')
+def get_fusion_reconciliation():
+    from app.services import fusion_workspace
+    return call(fusion_workspace.reconciliation)
+
+
+@router.get('/fusion/campaigns')
+def get_fusion_campaigns():
+    from app.services import fusion_benchmark
+    return call(fusion_benchmark.list_campaigns)
+
+
+@router.get('/fusion/campaigns/{campaign_id}')
+def get_fusion_campaign(campaign_id:str):
+    from app.services import fusion_benchmark
+    return call(fusion_benchmark.get_campaign,campaign_id)
+
+
+@router.get('/fusion/campaigns/{campaign_id}/reliability')
+def get_fusion_reliability(campaign_id:str):
+    from app.services import fusion_workspace
+    return call(fusion_workspace.reliability,campaign_id)
+
+
+@router.post('/sessions/{lab_id}/fusion/{campaign_id}/compare')
+def post_fusion_compare(lab_id:str,campaign_id:str,body:FusionCompareBody,credential:str=Depends(token)):
+    from app.services import fusion_benchmark
+    def compare():
+        lab._session(lab_id,credential)
+        return fusion_benchmark.compare(campaign_id,**body.model_dump())
+    return call(compare)
 
 
 @router.get('/all-observations/campaigns')

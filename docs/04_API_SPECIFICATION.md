@@ -473,3 +473,20 @@ bootstrap은 300초, 세션은 4시간이며 각각 최대 256/64개로 제한�
 `AI_INSIGHTS_SAMPLE_ENABLED=false` 기본이며 development/test/local에서 명시 활성화한다. Authorization/cookie 혼용, QC token·다른 session·잘못된/만료 token은 401, flag 비활성·production/staging은 404, CAS/hash·승인/재개 gate·멱등 충돌은 409, 추가 query/body·엄격 정수 형식은 422, 본문 8 KiB 초과는 413, 용량 제한은 429다. 응답은 no-store이며 운영 source·SQL·모델 registry·학습 queue·Final QC 쓰기 0을 표시한다.
 
 bootstrap 300초·256개, session 4시간·64개, session 처리 128개 제한이다. QC/AI 예약 token은 실제 운영 Actor의 Bearer로 인정하지 않는다. `result_sha256`와 구조화 artifact/report hash는 canonical JSON SHA256, 다운로드 `markdown_sha256`는 명시된 `markdown_hash_kind=UTF8_BYTES_SHA256`의 파일 UTF-8 byte SHA256이다. 선택 표본의 시각·값·예측·비교 센서와 최신 표본을 구분하고, 16:00 대상 미래 예측을 마지막 실관측 15:00으로 덮어쓰지 않는다. 승인 후에도 APPROVED/blocked 상태이며 RESUME은 메모리 보고서만 READY로 바꾼다.
+
+
+## 12/9 다변량·통합·순환각·벡터·공간 비교 API
+
+개발 전용 `/api/prediction-lab` 하위 API이며 기존 운영 인증·Source Contract·Dataset Registry·배포 승인 경계를 유지한다. loopback과 명시한 개발 origin만 허용하고 Authorization/cookie 혼용·불필요 query는 거부한다. GET은 조회만 하며 응답은 `no-store`다. 실제 학습은 별도 CLI worker가 수행한다.
+
+| 경로 | Method | 계약 |
+|---|---|---|
+| `/fusion/context` | GET | 실제 준비 manifest·자료형·공통 관측소·TRAIN/VAL 건수·legacy 복구·325코드 재대조 요약·가용/차단 모델 |
+| `/fusion/recovery` | GET | 218항목·2,127채널의 원천/자료형별 입력조건 보완 목록과 SHA |
+| `/fusion/reconciliation` | GET | 325 legacy entity와 현대 원천의 exact-code 교차 대조·분류·부족 원인·필요 조치; 동일 코드의 물리 동일성을 승인하지 않음 |
+| `/fusion/campaigns` | GET | 실제 학습 실행 목록·진행·완료/실패 설정·TEST 개봉 여부 |
+| `/fusion/campaigns/{campaign_id}` | GET | 고정 데이터셋/환경/후보·seed·모델별 실제 Epoch/정지 이유·VAL 선정·TEST 지표 |
+| `/fusion/campaigns/{campaign_id}/reliability` | GET | report/selector/comparison SHA에 결합한 paired block 3/7/14일·2,000회·관측소/Macro 점별95% 구간과 월/계절 지표. 미완료409 |
+| `/sessions/{lab_id}/fusion/{campaign_id}/compare` | POST | memory capability `X-Prediction-Lab-Token`. `{expected_report_sha256,model_ids,node_index,horizon_hours,split,limit,offset}`. 모델1~30,행1~2000; 정확한 관측소·1/6/24h·VAL 또는 선정 후 TEST |
+
+캠페인 ID는 `fusion-`+24hex다. 비교 결과는 원문 native origin/target·pair ID·실측/모델별 예측의 실제 성분·같은 전체 평가 모집단의 지표와 manifest/report/comparison SHA를 포함한다. 표시 페이지의 지표로 바꾸지 않는다. 방향은 sin/cos·wrapped degree, 벡터는 조건부 숫자 X/Y 성분으로 유지하며 임의의 동/북 승인이나 선형 방향 R²를 만들지 않는다. 자세한 프로토콜·실제 실행 증거와 한계는 [49](49_FUSION_TYPED_SPATIAL_MODEL_COMPARISON.md)를 따른다.

@@ -95,3 +95,12 @@ worker CLI는 backend에서 `python -m app.scripts.model_training_worker --poll-
 실제3 native 원천의 동일 TEST각97쌍 비교에서 persistence가 세 TEST오차 모두 낮지만 VALIDATION으로 선정한 WATER_TEMP Ridge를 사후 변경하지 않는다. 격리 정상 권한 E2E는 source→v2→fixedpolicy→worker→독립 reviewer replay→registry→authenticated prediction→배포2회→approved rollback을 완주했다. fixture 모델2건과 원시 artifact는 운영 등록이 아니다. 현재 source/task 학습 준비0이며 source inventory의 운영 수null은 별도 serving readiness에서 검증한다. [29](29_DEVELOPMENT_STAGE_EXECUTION.md).
 
 후속 [개발용 학습·시험 배포](30_EXPERIMENTAL_TRAIN_DEPLOYMENT.md)는2026-07 GR 인천3항목 전체133,876행을 새 고정 날짜 분할로 비교했다. 각 TRAIN25,920행으로5개 Ridge alpha를 적합하고 VALIDATION8,640행의 MAE로 세 PERSISTENCE를 선정했다. TEST전체30,187쌍은 독립 sklearn 오라클과 일치했다. 16개 의존 파일을 고정한 별도8011 serving은 운영 champion/승인/registry와 별도이며 운영 모델 수0을 유지한다. UI의 시험 패널에서 실제 예측을 요청한다.
+
+
+## 12/9 다변량·관측소 통합·방향·벡터·그래프 확장
+
+새 비교는 `/forecasting?workspace=fusion`에 연결한다. 모델별 실제 학습·Validation, 공통 관측소/예측시간, LOCAL/POOLED·단/다변량, 고정3seed, 실측·예측·잔차·성능·신뢰구간을 같은 데이터셋에서 조회한다. TemporalGNN/STGCN은 실제 좌표 지점 그래프이며 각각 동일 temporal NoGraph 대조군을 둔다. 15개 leave-one-station-out Ridge 실험은 known-node 주 비교와 별도로 학습·선정에서 관측소를 제외한다.
+
+모든132후보가 종료된 뒤 seed 평균 Validation 오차로 group을 선정하고 불변 selector에 결합해 TEST를 처음 물질화한다. TEST 결과로 group/seed를 다시 선정하지 않는다. 신뢰도는 관측소 코드 동일 가중 Macro RMSE, 함께 짝지은 native 달력 블록 7일(3/14일 민감도),2,000회 점별95% 구간과 seed 변동으로 보강한다. 3seed 표준편차를 모집단 신뢰구간으로 해석하거나 다중비교 오류율 통제·모든 항목의 운영 최적 모델을 주장하지 않는다. 실제 건수·재로드·한계·회귀와 결과 집계는 [49](49_FUSION_TYPED_SPATIAL_MODEL_COMPARISON.md)에 기록한다.
+
+기존 47/48번 동결 실행과 별도 버전이며 source의 단위/시계/센서 물리 승인, 운영 ModelRegistry·Champion·serving·배포 쓰기는 수행하지 않는다. 복구된10년 단변량 입력과 새3노드 단기 입력을 이전17노드 장기 다변량 실험의 통과로 소급 변경하지 않는다.

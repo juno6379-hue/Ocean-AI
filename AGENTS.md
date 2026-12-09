@@ -11,4 +11,4 @@
 - 원문 관측 행, 모델 가중치, 로컬 세션 capability, 인증정보와 개인 환경설정은 Git에 넣지 않는다. 공개 가능한 집계 지표·프로토콜·증빙 해시와 소스만 반영한다. GitHub 코드 반영과 이 PC의 개발 시험 배포, 운영 모델 배포를 구분한다.
 - 활성 학습/observer가 있으면 repo 밖 실행 영수증과 캠페인 `observer/state.json`의 PID·시작시각·HEAD를 확인한다. observer의 Git 게시와 수동 코드 커밋을 동시에 진행하지 않는다. 코드 변경은 검증된 별도 변경 단위로 반영하고, 기존 동결 학습의 소스·환경과 완료 모델을 보존한다. 최신 CSV는 진행 JSON의 manifest에 선언된 파일·행 수·SHA로 읽고, 연결되지 않은 이전 CSV는 과거 체크포인트로 구분한다.
 
-현재 실행 범위: [전체 관측소 조위 장기 비교](docs/47_ALL_STATION_LONG_TERM_FORECAST.md), [전체 관측 항목 모델 탐색](docs/48_ALL_OBSERVATION_MODEL_SEARCH.md).
+현재 실행 범위: [전체 관측소 조위 장기 비교](docs/47_ALL_STATION_LONG_TERM_FORECAST.md), [전체 관측 항목 모델 탐색](docs/48_ALL_OBSERVATION_MODEL_SEARCH.md), [다변량·통합·방향·벡터·공간 비교](docs/49_FUSION_TYPED_SPATIAL_MODEL_COMPARISON.md).

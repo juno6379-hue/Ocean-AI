@@ -1,0 +1,19 @@
+{
+  "schema_version": "fusion-model-primary-sources-1",
+  "code_provenance": "INDEPENDENTLY_AUTHORED_ENGINEERING_VARIANTS_NO_UPSTREAM_SOURCE_COPIED",
+  "variant_disclosure": "TemporalGNN uses a per-node historical GRU and distance-kNN graph message passing with trainable edge gates. STGCN uses two causal gated temporal-graph-temporal blocks with first-order distance message mixing; it does not claim exact original Chebyshev STGCN numerical reproduction. Ablations retain their matching temporal architecture without graph mixing.",
+  "references": [
+    {"title": "Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting", "url": "https://www.ijcai.org/proceedings/2018/0505.pdf", "repository": "https://github.com/VeritasYin/STGCN_IJCAI-18", "upstream_license": "BSD-2-Clause", "license_url": "https://raw.githubusercontent.com/VeritasYin/STGCN_IJCAI-18/master/LICENSE", "copied_source": false},
+    {"title": "Semi-Supervised Classification with Graph Convolutional Networks", "url": "https://arxiv.org/abs/1609.02907", "copied_source": false},
+    {"title": "PyTorch GRU", "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.GRU.html", "dependency_license": "BSD-3-Clause"},
+    {"title": "PyTorch Conv2d", "url": "https://docs.pytorch.org/docs/2.12/generated/torch.nn.Conv2d.html", "dependency_license": "BSD-3-Clause"},
+    {"title": "PyTorch serialization and weights_only", "url": "https://docs.pytorch.org/docs/2.12/notes/serialization.html", "dependency_license": "BSD-3-Clause"}
+  ],
+  "limitations": [
+    "Current point coordinates are not approved historical station-location validity.",
+    "Geometric graph edges may cross land and are not approved ocean-flow connectivity.",
+    "No true source grid is available; station points are never rasterized and relabeled as ConvLSTM observations.",
+    "Degree labels do not establish true/magnetic north, from/to direction or approved physical vector axes.",
+    "Scalar base models retain the unchanged original adapter provenance and dependency license metadata in their nested artifacts."
+  ]
+}

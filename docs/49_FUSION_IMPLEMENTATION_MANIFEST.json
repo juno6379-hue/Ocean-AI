@@ -1,0 +1,191 @@
+{
+  "schema_version": "fusion-implementation-and-verification-manifest-1",
+  "as_of": "2026-12-09T13:14:21.478307+00:00",
+  "changed_source_files": [
+    {
+      "path": "ocean-ai-platform/backend/app/api/routes_prediction_lab.py",
+      "sha256": "5eb32837a80bd52a26d498586e02c7f7e9d7d9d9a3a06dbc4a47efd48c30b589"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/ml/fusion/__init__.py",
+      "sha256": "665ab6026b8d2854e4ce8f4bbf2328d55759fef8e5ac57dd0a6eaf3ea7855de0"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/ml/fusion/adapters.py",
+      "sha256": "cc41fbc41094e38b07c5e3521127ee9f992a053c6db125e1e33560172296afbc"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/ml/fusion/graphs.py",
+      "sha256": "4e9dd0cb004a0eee87d17b6b8b20615948df88cecfcf2cefb0c957abb3c01079"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/ml/fusion/metrics.py",
+      "sha256": "7d02f1df20fecfd9326d9514504b5c0a0267e0495785bce8176291b422b2e026"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/ml/fusion/sources.json",
+      "sha256": "452c43778cebba0c8adfaa1e31684635cd04c24f2cdc27fd02685cc7da8aea5e"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/scripts/prepare_fusion_datasets.py",
+      "sha256": "4d764dcd518597ae093ae328cec614ac26d0c5d500cfa9764996de581a5e4017"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/scripts/publish_fusion_model_reports.py",
+      "sha256": "fc7070e8f57c069a073f57d0e47793ab98cd1c477891a3727c6d0d1ced704ca0"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/scripts/run_fusion_benchmark.py",
+      "sha256": "05ff46990012da388c7745d706491f15dfec505d4c8a0293825a3024cf1c254c"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/scripts/run_fusion_station_holdout.py",
+      "sha256": "32dfe84b89a31de4b90520b5669cd985ac670ec280e5b4f0d1e9085fabba1fef"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/scripts/verify_fusion_model_reports.py",
+      "sha256": "4ec47de40120921452ae9deb0ca284f8fc38bdbdd764c5deed606a78bf294a75"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/services/fusion_benchmark.py",
+      "sha256": "5a8a73d4808b093ccad87ddd917d6511e7dd1260cee0ac5f847baf0a39ea0baf"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/services/fusion_dataset.py",
+      "sha256": "7767be5749ad57bd8c88797584c809cc37638012abbe452f669ae18dab30c8d9"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/services/fusion_legacy_dataset.py",
+      "sha256": "eec1e196a81a7705b715bba0536e2cc2eb562a6a2ad67219bc313769c3261518"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/services/fusion_readiness_reconciliation.py",
+      "sha256": "648200df27d5ee84bda9d3eff89234d20963e3bfaf482b92522317233a380f4b"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/services/fusion_reliability.py",
+      "sha256": "0c65d4c6bfa2c125a24df41fe1eb280c037812ae60156715a55a99f86542e0ac"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/services/fusion_station_holdout.py",
+      "sha256": "dba5030eff09a68560ff60443096cdea5ba4bef6c0c6c78b1d82d47213e1ba78"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/services/fusion_workspace.py",
+      "sha256": "38509ec092e02891d93031cffb3593c7e1f6d4388ac959198320f5ba91781612"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_benchmark.py",
+      "sha256": "1645b895585d34365dcd01184b2aa6c995c761028cb7392871d3515843af0efd"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_dataset.py",
+      "sha256": "0fc2dac9493a76edca57a324bccd26841ef65997a59027ecd2ca0baa5a4bf187"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_legacy_dataset.py",
+      "sha256": "11d8313601ae47e5f041f0ffd120514e34adbb23169192fa601beb58885dd3fd"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_model_routes.py",
+      "sha256": "2938438769bb2a6d1f27d7e8b2651c78c959008850b595577d2575b87e3f9062"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_models.py",
+      "sha256": "62790c2d77a0373071ce0aba80b879238a463f5dd319d249d8f3885183492953"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_readiness_reconciliation.py",
+      "sha256": "c63bcaaadde6ca34a2fee1f533420cd6b44a8cf804353934ce318c331f929a2a"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_reliability.py",
+      "sha256": "ffd5a2fdb15f261472698796c4b8a140b62025f89c27c5173cd37935fb4b6129"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_report_verification.py",
+      "sha256": "99ab2ad9ee2133e803302bade47ffb6661d7032d8a3c3555c7b39f661dfd242f"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_station_holdout.py",
+      "sha256": "4fa9228f6a1bf4686067e5ee295514a93bccb93dd2a51699ace4056c67f71b7c"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_workspace.py",
+      "sha256": "0d89dcb4eb79cc75c57e65713b7a7f02d2183d69fab63bec4e9792ef84f7fc3b"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_publish_fusion_model_reports.py",
+      "sha256": "8c2979bc03d1822d0d2093269c51b9f7bf6423737003c10c0552abbcc8d25f6f"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/src/components/AllObservationModelWorkspace.tsx",
+      "sha256": "dc6ed2bd72bc2f6b53b7c748aa446e3767301753dafd0c10234afe08ae01337e"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/src/components/FusionModelWorkspace.tsx",
+      "sha256": "f46b26535fc0d9f009925e61ad7bb3bbfa8ed7499d8ef9cd8e5ce9683d4c5c30"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/src/data/fusionModels.ts",
+      "sha256": "863ef2813643849e5cdb737a4d67990f0598b44c5153fe2599851d9e5d71baf7"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/src/data/predictionLab.ts",
+      "sha256": "f5912003a37a9e11b4aef3dd53ce45ddf2ffa2a02b057f72dce1f1f1efb0e8b1"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/src/pages/Forecasting.tsx",
+      "sha256": "71336613d146ea7b927a84d4f067ddbc2c4f857da98f0047ca520b17067a369e"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/tests/fusion-models.test.mjs",
+      "sha256": "b68bb12ef4df9604117a1c5fa96795001c5f514cfcfb1e21c6016409ee9973c8"
+    }
+  ],
+  "verification": {
+    "backend_full": {
+      "passed": 1836,
+      "skipped": 1
+    },
+    "frontend_full": {
+      "passed": 247
+    },
+    "fusion_targeted": {
+      "passed": 138
+    },
+    "frontend_fusion": {
+      "passed": 8
+    },
+    "build": "PASS",
+    "lint": {
+      "errors": 0,
+      "existing_warnings": 2,
+      "new_warnings": 0
+    },
+    "browser_pixel_verification": false,
+    "actual_validation_http": true,
+    "actual_react_dom_svg": true,
+    "independent_final_test_verification": "PENDING"
+  },
+  "private_log_hashes": {
+    "backend-regression.log": "875a7a8a865c9abc39736e53c6d3fbd25cc15660652e6bbb29f13c9edbca90d3",
+    "frontend-regression.log": "5ffb6231559c66ef825a13758eb02eef6ab1fde54a81330f84766e465a724591",
+    "frontend-build-final.log": "002f456731a1f69ddc775ddde2b7df4f70d086d5504ef96b0ab56a448baa6dfe",
+    "frontend-lint-final.log": "ed23b79be9e4c892b3c07b4bb08aaed18c8129def50b1119a0f8e36d7699fda1",
+    "fusion-final-tests.log": "501d2301305275720402fb20fcacbaada43dc962344a89984c1d5ac9548bb6e2",
+    "frontend-fusion-final.log": "65a2f7c36a5003fa98fe0c315b601c57bd20676c5639e3865ace3f659e1fffef"
+  },
+  "private_evidence_hashes": {
+    "holdout-and-final-verifier-implementation-verification.json": "4d9fb8ed6992e9d56a104767bd8a3a74d774637902609a7d1f35c1f3dff70366",
+    "independent-actual-salinity-lstm-validation.json": "d700e441da3fe62dc3a68989ec9b5d299f0daed65a6abadea0b26a1cf120de1e",
+    "independent-actual-validation-http-dom-verification.json": "981acdaa4c14f208208a152b5ee67f18b9b8b03251a8ac7e5b5b60470f59cb80",
+    "independent-actual-validation-http-verification.json": "6447dc187a5c4159578200798636e16b4d28770111b459ef0b7fe66781fdd730",
+    "independent-pretest-dataset-verification.json": "5867233ed22e285261a7a5f860304281192cddde76e7f29151c50af7b0bbf1b6",
+    "readiness-reconciliation-verification.json": "09e2e36eb5c521156e27f4cce23a512adead5701f1bf0b7a64098221f1aedda7",
+    "legacy-recovery/independent-legacy-eight-pretest-verification.json": "ba02e873bf663d42388f32c895bc4ca2bdc0d5805132da5d9d0041e192ae75a5"
+  },
+  "actual_training_status": "RUNNING_NOT_ALL_TESTS_CLOSED",
+  "operational_writes": 0,
+  "raw_observation_rows_or_weights_committed": false
+}
