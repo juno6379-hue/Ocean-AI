@@ -1,6 +1,14 @@
 # MLOps 버전·비교·등록·배포
 
-현행화: 2026-10-08 · [상세 릴리스 범위](../ocean-ai-platform/docs/82_SOURCE_CONTRACT_AND_MODEL_EXECUTION_RELEASE.md)
+현행화: 2026-12-09 · 운영 승인 경로는 [상세 릴리스 범위](../ocean-ai-platform/docs/82_SOURCE_CONTRACT_AND_MODEL_EXECUTION_RELEASE.md)를 따른다.
+
+## 개발용 다중 모델·장기 예측 화면
+
+`/forecasting`과 `/mlops?workspace=prediction`은 [다중 모델 실험실](43_MULTIMODEL_PREDICTION_LAB.md), [실제 후보 평가](44_PREDICTION_MODEL_EVALUATION.md), [ARIMA/SARIMAX·TFT·iTransformer 확장](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)을 연결한다. [계절별 단기 비교](46_SEASONAL_FORECAST_STUDY.md)는 별도 보존한다.
+
+최신 `/forecasting?workspace=long-term`은 실제 10년 이상 입력을 확인한 원천 코드에 12계열·7/14/30일·독립/통합·단/다변량·6종 Lookback·직접/잔차 비교를 실행한다. 같은 목표시각의 실측·모델별 예측·잔차 그래프, 설정·학습시간·Epoch, 전체 Macro 및 관측소·월별 TEST 지표를 연결한다. 현재 전체 4,803개 작업은 실행 중이고, 인천 대표 12계열 결과는 Validation이다. TEST 공개와 최종 선정·승인·배포가 완료된 것으로 해석하지 않는다. 정확한 기간·원천·학습 불가 사유·검증과 남은 작업은 [47번 실행 문서](47_ALL_STATION_LONG_TERM_FORECAST.md)를 따른다.
+
+개발 세션과 long-term campaign은 운영 Registry·승인 입력 큐와 분리한다. 아래의 승인·등록·serving 경로를 자동으로 통과시키지 않는다.
 
 ## 버전 추적과 후보의 근거
 

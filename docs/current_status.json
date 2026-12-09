@@ -1,8 +1,8 @@
 {
   "schema_version": "ocean-ai-documentation-status-2",
-  "as_of": "2026-12-09T06:59:55.201054+00:00",
+  "as_of": "2026-12-09T09:52:07.098158+00:00",
   "code_revision": null,
-  "scope": "repository docs/01 through docs/46 plus operations recovery appendix85",
+  "scope": "repository docs/01 through docs/47 plus operations recovery appendix85",
   "verification": {
     "backend_tests": {
       "passed": 1106,
@@ -1799,5 +1799,238 @@
       "frontend-study-verification.json": "1e96d54fec50ce99bca1a019fe68a3d685b58e4d333137129c6efae4a5685424",
       "actual-study-result.json": "b5fc12332993436c0a5caa931aea4999eb185cab2d2766f84a54d3c37f040126"
     }
+  },
+  "all_station_long_term_forecast": {
+    "schema_version": "all-station-long-term-progress-1",
+    "as_of": "2026-12-09T09:52:07.098158+00:00",
+    "status": "IN_PROGRESS_NOT_FULL_GRID_OR_TEST_COMPLETE",
+    "study_id": "long-study-d15c67f9335e199c7bf3",
+    "request_sha256": "d15c67f9335e199c7bf3438510d518c068dbdb47cb6bfa310767ffeb9b17fa1c",
+    "source_preparation_plan_sha256": "857c5acf8724a1ef6fff1d7844783f004ff73814602ff44cd8b56f6b2eb3f163",
+    "ui_url": "http://127.0.0.1:5174/forecasting?workspace=long-term&study=long-study-d15c67f9335e199c7bf3",
+    "requested": {
+      "station_entities": 325,
+      "minimum_training_years": 10,
+      "horizons_days": [
+        7,
+        14,
+        30
+      ],
+      "lookback_hours": [
+        6,
+        12,
+        24,
+        48,
+        72,
+        168
+      ],
+      "model_families": [
+        "Persistence",
+        "SeasonalNaive",
+        "Harmonic",
+        "Ridge",
+        "HistGradientBoosting",
+        "XGBoost",
+        "LightGBM",
+        "LSTM",
+        "GRU",
+        "TCN",
+        "PatchTST",
+        "iTransformer"
+      ],
+      "scopes": [
+        "LOCAL",
+        "POOLED"
+      ],
+      "features": [
+        "UNIVARIATE",
+        "MULTIVARIATE"
+      ],
+      "target_modes": [
+        "DIRECT",
+        "HARMONIC_RESIDUAL"
+      ]
+    },
+    "actual_progress": {
+      "completed_model_configurations": 1302,
+      "failed_jobs": 0,
+      "total_jobs": 4803,
+      "selection_frozen": false,
+      "test_evaluated": false,
+      "full_requested_scope_completed": false,
+      "source_files": 1278,
+      "attempted_files": 1278,
+      "verified_files": 1278,
+      "failed_files": 0,
+      "station_readiness_counts": {
+        "READY": 17,
+        "BLOCKED": 300,
+        "UNIVARIATE_ONLY_SEPARATE_STUDY_REQUIRED": 8
+      },
+      "source_complete": true,
+      "prefetch_counts_not_added_to_authoritative_counts": true,
+      "verified_source_bytes": 203421468563,
+      "source_rows": 432254937,
+      "prefit_workers": 2,
+      "prefit_only_train_validation": true,
+      "prefit_publisher_is_main_only": true
+    },
+    "representative_actual_validation": {
+      "station_code": "DT_0001",
+      "scope": "LOCAL",
+      "features": "UNIVARIATE",
+      "lookback_hours": 6,
+      "training_period_native": [
+        "2003-01-01 00:00:00",
+        "2016-01-01 00:00:00"
+      ],
+      "training_period_end_exclusive": true,
+      "actual_training_target_first": "2003-01-21 00:00:00",
+      "actual_training_target_last": "2015-12-31 00:00:00",
+      "effective_training_months": 156,
+      "train_windows": 2976,
+      "validation_windows": 247,
+      "validation_contexts": [
+        {
+          "horizon_days": 7,
+          "rows": 247,
+          "origin_first": "2016-01-01 00:00:00",
+          "origin_last": "2016-12-01 00:00:00",
+          "target_first": "2016-01-08 00:00:00",
+          "target_last": "2016-12-08 00:00:00",
+          "view_sha256": "3fecab1a6293782c7e876f3f21d2b9390144866fe640f783fe55028e84387a8c"
+        },
+        {
+          "horizon_days": 14,
+          "rows": 247,
+          "origin_first": "2016-01-01 00:00:00",
+          "origin_last": "2016-12-01 00:00:00",
+          "target_first": "2016-01-15 00:00:00",
+          "target_last": "2016-12-15 00:00:00",
+          "view_sha256": "920be29ed0317ed33d4dc57b76cc4368976670c4ea34b61429a7bf57bb214cd5"
+        },
+        {
+          "horizon_days": 30,
+          "rows": 247,
+          "origin_first": "2016-01-01 00:00:00",
+          "origin_last": "2016-12-01 00:00:00",
+          "target_first": "2016-01-31 00:00:00",
+          "target_last": "2016-12-31 00:00:00",
+          "view_sha256": "c57bf0ded0621024f7b4459511a1d11e24fcddfebd728a752f9e2cef91a66ac1"
+        }
+      ],
+      "model_families": 12,
+      "configurations": 14,
+      "metrics_csv": "47_LONG_TERM_REPRESENTATIVE_VALIDATION.csv",
+      "figure": "assets/long-term-forecast-20261209-representative-validation.png",
+      "neural_stopping": {
+        "LSTM": {
+          "epochs": 300,
+          "best_epoch": 300,
+          "stop_reason": "MAX_EPOCHS",
+          "converged": false
+        },
+        "GRU": {
+          "epochs": 46,
+          "best_epoch": 36,
+          "stop_reason": "VALIDATION_PATIENCE",
+          "converged": true
+        },
+        "TCN": {
+          "epochs": 184,
+          "best_epoch": 174,
+          "stop_reason": "VALIDATION_PATIENCE",
+          "converged": true
+        },
+        "PatchTST": {
+          "epochs": 62,
+          "best_epoch": 52,
+          "stop_reason": "VALIDATION_PATIENCE",
+          "converged": true
+        },
+        "iTransformer": {
+          "epochs": 262,
+          "best_epoch": 252,
+          "stop_reason": "VALIDATION_PATIENCE",
+          "converged": true
+        }
+      },
+      "test_report": false,
+      "production_approved": false,
+      "unit_approved": false,
+      "timezone_approved": false,
+      "physical_astronomical_forecast": false
+    },
+    "verification": {
+      "backend_full_regression": {
+        "passed": 1532,
+        "skipped": 1,
+        "warnings": 35,
+        "seconds": 543.37,
+        "log_sha256": "988b77e2c0b5c8254b7ccc24f180ca4e2df6971031e2bc961ca365a6d4b7e01f"
+      },
+      "frontend_regression": {
+        "passed": 232,
+        "log_sha256": "0bd21575cf45b43c805873b3e0dca723f154fe4935e563c01afc5deb28c74a8a"
+      },
+      "metrics_route_integration": {
+        "passed": 49,
+        "evidence": "metrics-route-integration-verification.json"
+      },
+      "final_metrics_runner_regression": {
+        "passed": 96,
+        "log_sha256": "9623c3f98bc234e179a9f39830fceb291bc4cd3c004f678cc7756d9e15a13fba"
+      },
+      "final_auth_read_regression": {
+        "passed": 79,
+        "log_sha256": "6e02fb35fd3cd18ecd872651ecfaf36e4287e98006de6b66a7a33385e6d02cd2"
+      },
+      "frontend_build": {
+        "passed": true,
+        "log_sha256": "306d296a0868e577f722dbc49474d3d1c7ee5d66f02c75050f0654cf38c7968e"
+      },
+      "evidence_sha256": {
+        "independent-DT0001-source-readiness-verification.json": "97b7ad72e828156b65e8ff81449283f5e586d74fe78b8fa12a1d83622dcb8cc5",
+        "independent-actual-local-baseline-verification.json": "d1be63ee861c486bd21f9750eb559a817964310cb90e0555786dd1b4b727c740",
+        "actual-ridge-closed-form-verification.json": "585a29929813196c07fbb70c58b72ae64af5a1783ccf21e0772b7d0d41c59093",
+        "parent-actual-api-source-verification.json": "fbbeb90536beccbb852eeaa47d422c7b5cafa8e47869d2e1fd06bc7f35bc3c9b",
+        "independent-actual-long-term-ui-http-dom-verification.json": "c75104553c6d20d2760ced359cb051b46b6405651caa5ad3ed80b641b3e84cff",
+        "independent-actual-long-term-ui-source-axis-verification.json": "dbcc4c248f094c02ac458de8f07ee68a2e12665eee3592ae7e8e1f5cde38b8dc",
+        "independent-actual-twelve-family-validation-verification.json": "30dcd78cc6167082388487211a5292adf541f36a0f9d1b6bb0cc57aebe9544e1",
+        "independent-tcn-cpu-inference-differential.json": "28a8abcf638d2b33825501edf20c963ba7d51732ccdbbb0db05e9b08b8bd53b7",
+        "atomic-cache-publication-test.json": "3cebf9e6c5ee6dfb46cef8e3cf8306589c3ffcf1c2910b550fc7b504045e4c32",
+        "atomic-cache-reader-verification.json": "ddf894dc1ef56e972d8a158c8bd529ca16c380c4cee926074695e6b3acfe22e7",
+        "prior-forecast-exposure-ledger.json": "b83557d598049c890271cf89242a8ca7b6817c0f6bd7ce88097ce5792be036ee",
+        "independent-actual-twelve-family-ui-http-dom-verification.json": "b635b05df32a7008cf4f17782fcd58d05a35668e7662919d9c3ef0a4ddce0c1f",
+        "independent-actual-twelve-family-verification-receipt.json": "a32070b5e5345b62dde0ccf05a0416cb17e7a3bdc162294f1008630c72b79b7d",
+        "independent-complete-source-strict-preflight-receipt.json": "99be43772e355f38d4cfd34e1865face1c017d40dd2abbb10567083067340e6a",
+        "source-cache-availability-profile.json": "c86f08bcb31e276cb06c86519bb24ac4627b326a03a119273f8ee688d274b8af",
+        "potential-duplicate-series-diagnostic.json": "7b5a621cf3868c3c9cd6262abfa6132bec80740c66ea9bbf0c6f828f65b92cda",
+        "atomic-io-verification.json": "f37ca25c4ae93f19c52fbcbfc8c946b5efd1c6d49f1829659d21178d77841c91",
+        "preparation-resume-io-policy.json": "aed3d6c22db4c3e114e456560a3254b349e17868569c477b49df1cfd56dea7f0",
+        "long-term-metrics-implementation-verification.json": "afe1a087f85c86a3dfcff4067dfefd85b51ab4be6e831f30ab82188829c8bfc5",
+        "independent-long-term-prefit-control-review.json": "cc96beb358ceca2f8fa0ddee4ae6908aed343379e73691f9f3aa54b68f06492f",
+        "actual-staged-prefit-verification.json": "b5c0e729a58f05cdbd365739f2bfaa471625fd622819424a8f4b0ecef2f957c1",
+        "actual-prefit-background-start.json": "007eb37212b151ad2be9da892aeebefd1279d68e753845f5bd086b342b8a7cb6",
+        "metrics-route-integration-verification.json": "6128afab451a6bf3a7649203e9e85ef4139528e200e3e71aeb2c02caabbb7fbf",
+        "parent-final-runtime-verification.json": "a86b7f5673659da4d07e5dc3b7b5dffb5ef20a00f795b1347231561a463dd8a5",
+        "independent-metrics-frontend-contract-review.json": "a7833b3a2d78d2fed276f47d66fb01d31f8ab7e7fb400e4b0a907dc3f1f29fda",
+        "independent-metrics-backend-frontend-cross-contract.json": "e45896a1827c7a9f0a212cd826024c107c489740ef74001bca379b526c4fa5af",
+        "independent-metrics-ui-final-cross-review-receipt.json": "7c11dda44f28c301684f9ff738b3f4e7f2a0d76fd2e22833df8181a190e46065"
+      },
+      "pixel_visual_verification": "NOT_PERFORMED_WINDOW_CAPTURE_TIMED_OUT",
+      "initial_parser_failed_attempts": 72,
+      "initial_failed_attempts_preserved_not_counted_as_verified": true
+    },
+    "limitations": [
+      "Source preparation is complete; full local/pooled experiment grid is still running.",
+      "Representative metrics are VALIDATION only; independent TEST and global model selection remain closed.",
+      "LSTM MAX_EPOCHS is not convergence or sufficient-training confirmation.",
+      "Harmonic is TRAIN-fitted engineering Fourier analysis, not approved physical astronomical tide.",
+      "PatchTST retains original channel independence; weather inputs do not influence its tide output.",
+      "CPU inference 6 threads reproduces stored TCN values exactly; other thread counts produced <=2 float32 ULP differences."
+    ],
+    "operational_writes": 0,
+    "production_approved": false
   }
 }

@@ -96,13 +96,18 @@ def available_models():
     return result
 
 
-def _matrix(values, name):
-    result = np.asarray(values, dtype=np.float64)
+def _matrix(values, name, *, profile=None):
+    result = np.asarray(values)
     if result.ndim != 2 or not result.shape[0] or not result.shape[1]:
         raise ValueError(f"{name} must be a nonempty two-dimensional matrix")
-    if result.size > 20_000_000 or result.shape[0] > 100_000 or result.shape[1] > 65_536:
+    long_term = profile == "LONG_TERM_STUDY_V1"
+    max_elements, max_rows = (150_000_000, 200_000) if long_term else (20_000_000, 100_000)
+    if result.size > max_elements or result.shape[0] > max_rows or result.shape[1] > 65_536:
         raise ValueError(f"{name} exceeds development resource bounds")
-    if not np.isfinite(result).all():
+    result = np.asarray(result, dtype=np.float64)
+    # Avoid an additional matrix-sized boolean allocation in the explicit large
+    # research profile. Existing generic/lab limits remain unchanged.
+    if any(not np.isfinite(result[at:at + 512]).all() for at in range(0, len(result), 512)):
         raise ValueError(f"{name} contains NaN or infinite values; no implicit imputation is allowed")
     return result
 
@@ -132,7 +137,7 @@ def _json_safe(value):
 def _neural_factory_parameters(config, parameters):
     """Keep legacy construction intact; study training controls are not model inputs."""
     result = dict(parameters or {})
-    if (config or {}).get("training_profile") == "SEASONAL_STUDY_V1":
+    if (config or {}).get("training_profile") in {"SEASONAL_STUDY_V1", "LONG_TERM_STUDY_V1"}:
         for key in ("batch_size", "patience", "epochs"):
             result.pop(key, None)
     return result
@@ -141,9 +146,9 @@ def _neural_factory_parameters(config, parameters):
 def _neural_training_protocol(config, parameters):
     """Freeze validated controls before training; never accept a TEST monitor."""
     profile = config.get("training_profile", "DEVELOPMENT_DEFAULT_V1")
-    if profile not in {"DEVELOPMENT_DEFAULT_V1", "SEASONAL_STUDY_V1"}:
+    if profile not in {"DEVELOPMENT_DEFAULT_V1", "SEASONAL_STUDY_V1", "LONG_TERM_STUDY_V1"}:
         raise ValueError("Unknown neural training_profile")
-    study = profile == "SEASONAL_STUDY_V1"
+    study = profile in {"SEASONAL_STUDY_V1", "LONG_TERM_STUDY_V1"}
     options = config.get("training_options", {})
     if not isinstance(options, dict):
         raise ValueError("training_options must be a mapping")
@@ -223,8 +228,16 @@ class PredictionAdapter:
         self.x_mean = self.x_scale = self.y_mean = self.y_scale = None
 
     def validate_inputs(self, x, y=None):
-        x = _matrix(x, "lag features")
+        x = _matrix(x, "lag features", profile=self.config.get("training_profile"))
         dimensions = _bounded(self.config.get("observation_dimensions"), 1, 1, 64, "observation_dimensions")
+        indices = list(range(dimensions))
+        if self.config.get("training_profile") == "LONG_TERM_STUDY_V1":
+            indices = self.config.get("target_variable_indices", [0])
+            if (not isinstance(indices, list) or not indices or len(set(indices)) != len(indices)
+                    or any(type(i) is not int or not 0 <= i < dimensions for i in indices)):
+                raise ValueError("Long-term target_variable_indices must select distinct historical variables")
+        self.target_variable_indices = indices
+        self.target_observation_dimensions = len(indices)
         lookback = _bounded(self.config.get("lookback_steps"), x.shape[1] // dimensions, 1, 65_536, "lookback_steps")
         auxiliary = self.model_id == "SeasonalNaive" and self.config.get("seasonal_auxiliary") is True
         if auxiliary and x.shape[1] != self.config.get("target_dimensions"):
@@ -234,8 +247,8 @@ class PredictionAdapter:
         if self.fitted and x.shape[1] != self.n_features:
             raise ValueError("Prediction feature width differs from fitted model")
         if y is not None:
-            y = _matrix(y, "targets")
-            if len(y) != len(x) or y.shape[1] % dimensions or y.shape[1] > 128:
+            y = _matrix(y, "targets", profile=self.config.get("training_profile"))
+            if len(y) != len(x) or y.shape[1] % self.target_observation_dimensions or y.shape[1] > 128:
                 raise ValueError("Targets must be horizon-major and align with lag rows")
             configured = self.config.get("target_dimensions", y.shape[1])
             if configured != y.shape[1]:
@@ -259,12 +272,15 @@ class PredictionAdapter:
         cadence = self.config.get("cadence_seconds")
         if isinstance(cadence, bool) or not isinstance(cadence, (int, float)) or not math.isfinite(cadence) or cadence <= 0:
             raise ValueError("Positive verified native cadence_seconds is required")
-        n_horizons = self.n_targets // self.observation_dimensions
+        n_horizons = self.n_targets // self.target_observation_dimensions
         horizons = self.config.get("horizons_minutes")
         if horizons is None:
             horizons = [self.config.get("horizon_minutes", cadence / 60)]
         if len(horizons) != n_horizons:
             raise ValueError("horizons_minutes length differs from horizon-major target count")
+        if self.config.get("training_profile") == "LONG_TERM_STUDY_V1":
+            if any(isinstance(h, bool) or not isinstance(h, (int, float)) or not 0 < h <= 43200 for h in horizons):
+                raise ValueError("Long-term horizons must be finite positive minutes <= 43200")
         steps = np.asarray(horizons, dtype=float) * 60 / cadence
         if not np.isfinite(steps).all() or np.any(steps <= 0) or not np.allclose(steps, np.round(steps), atol=1e-9, rtol=0):
             raise ValueError("Forecast horizons must be positive exact native cadence multiples")
@@ -391,7 +407,7 @@ class PredictionAdapter:
     def _fit_neural(self, x, y, callback):
         import torch
         protocol = _neural_training_protocol(self.config, self.parameters)
-        study = protocol["profile"] == "SEASONAL_STUDY_V1"
+        study = protocol["profile"] in {"SEASONAL_STUDY_V1", "LONG_TERM_STUDY_V1"}
         epochs, minimum, patience = protocol["maximum_epochs"], protocol["min_epochs"], protocol["patience"]
         batch = _bounded(self.parameters.get("batch_size"), 128, 8, 1024, "batch_size")
         self.hidden_size = _bounded(self.parameters.get("hidden_size"), 24, 4, 128, "hidden_size")
@@ -399,7 +415,7 @@ class PredictionAdapter:
         if requested not in {"cpu", "cuda", "auto"}:
             raise ValueError("device must be cpu, cuda, or auto")
         if study and requested != "cpu":
-            raise ValueError("SEASONAL_STUDY_V1 is a declared CPU-only training profile")
+            raise ValueError("Research study profiles are declared CPU-only training profiles")
         cuda = bool(torch.cuda.is_available())
         if requested == "cuda" and not cuda:
             raise ValueError("CUDA was requested but is not available")
@@ -429,11 +445,11 @@ class PredictionAdapter:
         if (validation_x is None) != (validation_y is None):
             raise ValueError("Both validation feature and target arrays are required")
         if study and validation_x is None:
-            raise ValueError("SEASONAL_STUDY_V1 requires frozen validation features and targets")
+            raise ValueError("Research study profiles require frozen validation features and targets")
         vx = vy = None
         if validation_x is not None:
-            vx = _matrix(validation_x, "validation features")
-            vy = _matrix(validation_y, "validation targets")
+            vx = _matrix(validation_x, "validation features", profile=self.config.get("training_profile"))
+            vy = _matrix(validation_y, "validation targets", profile=self.config.get("training_profile"))
             if vx.shape[1] != self.n_features or vy.shape != (len(vx), self.n_targets):
                 raise ValueError("Validation feature/target shape differs from training")
             vx, vy = (vx - self.x_mean) / self.x_scale, (vy - self.y_mean) / self.y_scale
@@ -582,9 +598,9 @@ class PredictionAdapter:
         if self.model_id == "SeasonalNaive" and self.config.get("seasonal_auxiliary") is True:
             return x.copy()
         cube = x.reshape(-1, self.lookback_steps, self.observation_dimensions)
-        horizons = self.n_targets // self.observation_dimensions
+        horizons = self.n_targets // self.target_observation_dimensions
         if self.model_id == "Persistence":
-            result = np.tile(cube[:, -1, :], (1, horizons))
+            result = np.tile(cube[:, -1, self.target_variable_indices], (1, horizons))
         elif self.model_id == "MovingAverage":
             result = np.tile(np.mean(cube[:, -self.window:, :], axis=1), (1, horizons))
         elif self.model_id == "SeasonalNaive":
@@ -742,18 +758,23 @@ def _neural_model(model_id, input_dimensions, output_dimensions, hidden_size, lo
         from app.ml.itransformer_forecaster import build_itransformer
         return build_itransformer(input_dimensions=input_dimensions, output_dimensions=output_dimensions,
             lookback_steps=lookback_steps, hidden_size=hidden_size, parameters=parameters,
-            horizons_minutes=(config or {}).get("horizons_minutes"), cadence_seconds=(config or {}).get("cadence_seconds"))
+            horizons_minutes=(config or {}).get("horizons_minutes"), cadence_seconds=(config or {}).get("cadence_seconds"),
+            training_profile=(config or {}).get("training_profile"), target_variable_indices=(config or {}).get("target_variable_indices"))
 
     if model_id == "PatchTST":
         from types import SimpleNamespace
         from app.ml.vendor.patchtst.PatchTST import Model
         p = parameters or {}
+        long_term = (config or {}).get("training_profile") == "LONG_TERM_STUDY_V1"
+        selected_indices = ((config or {}).get("target_variable_indices", [0])
+                            if long_term else list(range(input_dimensions)))
+        selected_horizons = output_dimensions // len(selected_indices)
         patch = _bounded(p.get("patch_len"), min(8, lookback_steps), 2, lookback_steps, "patch_len")
         stride = _bounded(p.get("stride"), max(1, patch // 2), 1, patch, "stride")
         heads = _bounded(p.get("n_heads"), 4, 1, 8, "n_heads")
         if hidden_size % heads:
             raise ValueError("PatchTST hidden_size must be divisible by n_heads")
-        config = SimpleNamespace(enc_in=input_dimensions, seq_len=lookback_steps, pred_len=output_dimensions // input_dimensions,
+        config = SimpleNamespace(enc_in=input_dimensions, seq_len=lookback_steps, pred_len=selected_horizons,
             e_layers=_bounded(p.get("n_layers"), 1, 1, 4, "n_layers"), n_heads=heads, d_model=hidden_size, d_ff=hidden_size * 2,
             dropout=0.0, fc_dropout=0.0, head_dropout=0.0, individual=False, patch_len=patch, stride=stride, padding_patch="end",
             revin=True, affine=True, subtract_last=False, decomposition=False, kernel_size=25)
@@ -762,9 +783,21 @@ def _neural_model(model_id, input_dimensions, output_dimensions, hidden_size, lo
             def __init__(self):
                 super().__init__()
                 self.core = Model(config, norm="LayerNorm")
+                self.model_metadata = {
+                    "architecture": "ORIGINAL_AUTHOR_PATCHTST_CHANNEL_INDEPENDENT",
+                    "output_mapping": "ORIGINAL_H_BY_INPUT_VARIABLE_OUTPUT_SELECT_DECLARED_TARGET_VARIABLES",
+                    "target_variable_indices": list(selected_indices),
+                    "input_variable_count": input_dimensions,
+                    "cross_variable_mixing": False,
+                    "multivariate_covariates_used": False,
+                    "effective_input_variable_indices": list(selected_indices),
+                    "effective_features": ["TIDE"] if long_term else ["INPUT_VARIABLE_" + str(i) for i in selected_indices],
+                    "comparison_role": "ORIGINAL_CHANNEL_INDEPENDENT_BASELINE" if long_term else "CHANNEL_INDEPENDENT_FORECASTS",
+                    "limitation": "OTHER_VARIABLE_TOKENS_CANNOT_AFFECT_SELECTED_TIDE_FORECAST",
+                }
 
             def forward(self, x):
-                return self.core(x).reshape(x.shape[0], -1)
+                return self.core(x)[:, :, selected_indices].reshape(x.shape[0], -1)
 
         return OriginalPatchTSTWrapper()
 

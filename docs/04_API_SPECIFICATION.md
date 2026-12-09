@@ -1,5 +1,16 @@
 # 04. API 명세
 
+2026-12-09 장기 비교 추가: `/forecasting?workspace=long-term`은 아래 API를 사용한다. 실제 기간·분할·공통 모집단과 미완료 범위는 [47번 실행 문서](47_ALL_STATION_LONG_TERM_FORECAST.md)를 따른다.
+
+| 경로 | Method | 주요 입력·결과 |
+|---|---|---|
+| `/api/prediction-lab/long-term-studies` | GET | 등록된 장기 비교의 실제 상태 목록 |
+| `/api/prediction-lab/long-term-studies/{study_id}` | GET | 전체 원천 준비, 실제 작업 진행, 공개 가능한 비교 view와 설정 메타데이터 |
+| `/api/prediction-lab/sessions/{lab_id}/long-term-studies/{study_id}/compare` | POST | 세션 전용 header, view·index·파일 SHA, 최대 12개 설정·2,000개 표본. 같은 시각의 실측·예측·전체 모집단 지표 |
+| `/api/prediction-lab/long-term-studies/{study_id}/metrics` | GET | 보고서 SHA, scope/features/lookback/목표 방식/지평, STATION·MACRO·MICRO, 관측소·목표 월. TEST 게시 전 409. 게시 후 해시 검증 Parquet의 파생 통계만 반환 |
+
+운영 Authorization/Cookie는 빈 값·중복 header를 포함해 거부한다. URL token·중복 query도 거부하며 정상 응답과 TEST 준비 상태 오류 응답은 `no-store`다. 학습 실행·전역 선정·TEST 발행은 로컬 CLI가 담당하고 이 조회 API로 운영 승인이나 학습 큐를 생성하지 않는다.
+
 2026-12-09 추가: `/api/prediction-lab` 개발 전용 namespace의 실제 원천 선택·다중 후보 학습·고정 분할/지평·시험 배포·TEST 비교·미래 예측·Challenger/Rollback·비지도 이상 점수를 [43번 API 표](43_MULTIMODEL_PREDICTION_LAB.md#api와-실행-순서)에 정리했다. `GET /context`, `GET /history`, `POST /sessions`, `/sessions/{lab}/runs` GET/POST, `/runs/{run}` GET, 하위 `deploy/compare/predict/rollback/anomaly` POST를 제공한다. 기능은 명시 활성화한 로컬 개발 환경에서만 열리고 자체 세션 capability는 `X-Prediction-Lab-Token`으로 전달한다. 운영 Authorization/Cookie·URL token을 거부하며 운영 Registry·승인 쓰기 권한을 제공하지 않는다. 실제 스키마·상한은 `/openapi.json`과 [router](../ocean-ai-platform/backend/app/api/routes_prediction_lab.py)를 따른다. [48개 실제 후보 평가](44_PREDICTION_MODEL_EVALUATION.md).
 
 2026-10-13 추가: `GET /api/source-contracts/auto-mapping/status`는 시스템 운영 정책의 활성 설정, 매핑 판본, 자동 APPROVED 계약 수, 등록 Binding 수, 실제 운영 관측 UTC 범위와 변수별 행 수를 반환한다. 등록 Binding은 보존 원장 건수이며 모든 계약이 현재 활성이라는 보장은 아니다. 계약 목록은 `approval_mode=SYSTEM_POLICY`, `approval_scope=OPERATIONAL_STANDARDIZATION_ONLY`를 사람의 전체 원천 검토와 구분한다. 상세·receipt GET은 시스템 receipt를 재검증하며, reviewer/admin만 같은 packet SHA를 지정해 REVOKED 처리할 수 있다. 철회는 적재 batch와 같은 PostgreSQL advisory lock을 사용한다. 자동 정책의 HTTP 승인·적재 endpoint는 없고 명시 활성화한 CLI가 실행한다. [운영 적재 기록](41_OPERATIONAL_AUTO_MAPPING.md), [공통 Schema 검토](40_COMMON_OBSERVATION_SCHEMA_REVIEW.md)를 따른다.

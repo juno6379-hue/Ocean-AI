@@ -16,12 +16,17 @@ def enabled(request:Request,response:Response):
         parsed=urlsplit(origin)
         if origin not in {x.strip() for x in settings.CORS_ORIGINS.split(',')} or parsed.hostname not in {'localhost','127.0.0.1','::1'} or parsed.scheme not in {'http','https'}:
             raise HTTPException(403,dict(code='LOCAL_DEVELOPMENT_ORIGIN_REQUIRED'))
-    if request.headers.get('authorization') or request.headers.get('cookie'):
+    if request.headers.getlist('authorization') or request.headers.getlist('cookie'):
         raise HTTPException(401,dict(code='OPERATIONAL_IDENTITY_NOT_ACCEPTED',operational_writes=0))
     if request.method!='GET' and request.query_params:
         raise HTTPException(422,dict(code='LAB_WRITE_QUERY_NOT_SUPPORTED'))
-    if request.method=='GET' and set(request.query_params)-({'month'} if request.url.path.endswith('/context') else set()):
-        raise HTTPException(422,dict(code='LAB_QUERY_NOT_SUPPORTED'))
+    if request.method=='GET':
+        allowed={'month'} if request.url.path.endswith('/context') else {
+            'expected_report_sha256','scope','features','lookback_hours','target_mode',
+            'horizon_days','station_code','period','aggregation','limit','offset'
+        } if '/long-term-studies/' in request.url.path and request.url.path.endswith('/metrics') else set()
+        if set(request.query_params)-allowed or any(len(request.query_params.getlist(key))!=1 for key in request.query_params):
+            raise HTTPException(422,dict(code='LAB_QUERY_NOT_SUPPORTED'))
     response.headers['Cache-Control']='no-store'
     response.headers['Referrer-Policy']='no-referrer'
 
@@ -98,10 +103,20 @@ class StudyCompareBody(EmptyBody):
     limit:StrictInt=Field(default=600,ge=1,le=2000)
 
 
+class LongTermCompareBody(EmptyBody):
+    view_id:str=Field(pattern=r'^[0-9a-f]{20}$')
+    expected_index_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    expected_file_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    experiment_keys:list[str]=Field(min_length=1,max_length=12)
+    limit:StrictInt=Field(default=2000,ge=1,le=2000)
+    offset:StrictInt=Field(default=0,ge=0)
+
+
 def call(function,*args,**kwargs):
     try:return function(*args,**kwargs)
     except lab.LabError as error:
-        raise HTTPException(error.status,dict(code=error.code,**lab.markers())) from None
+        raise HTTPException(error.status,dict(code=error.code,**lab.markers()),
+                            headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}) from None
 
 
 @router.get('/context')
@@ -123,6 +138,43 @@ def get_studies():
 def get_study(study_id:str):
     from app.services import forecast_study
     return call(forecast_study.get,study_id)
+
+
+@router.get('/long-term-studies')
+def get_long_term_studies():
+    from app.services import long_term_forecast_study
+    return call(long_term_forecast_study.list_studies)
+
+
+@router.get('/long-term-studies/{study_id}')
+def get_long_term_study(study_id:str):
+    from app.services import long_term_forecast_study
+    return call(long_term_forecast_study.get,study_id)
+
+
+@router.get('/long-term-studies/{study_id}/metrics')
+def get_long_term_metrics(study_id:str,
+        expected_report_sha256:str=Query(pattern=r'^[0-9a-f]{64}$'),
+        scope:Literal['LOCAL','POOLED']='LOCAL',
+        features:Literal['UNIVARIATE','MULTIVARIATE']='UNIVARIATE',
+        lookback_hours:int=Query(default=6,ge=6,le=168),
+        target_mode:Literal['DIRECT','HARMONIC_RESIDUAL']='DIRECT',
+        horizon_days:int=Query(default=7,ge=7,le=30),
+        station_code:str|None=Query(default=None,pattern=r'^[A-Za-z0-9_]{1,40}$'),
+        period:str|None=Query(default=None,pattern=r'^20[0-9]{2}-(?:0[1-9]|1[0-2])$'),
+        aggregation:Literal['STATION','MACRO','MICRO']='STATION',
+        limit:int=Query(default=200,ge=1,le=200),offset:int=Query(default=0,ge=0,le=10000000)):
+    from app.services import long_term_forecast_metrics
+    return call(long_term_forecast_metrics.metrics,study_id,expected_report_sha256=expected_report_sha256,
+        scope=scope,features=features,lookback_hours=lookback_hours,target_mode=target_mode,
+        horizon_days=horizon_days,station_code=station_code,period=period,
+        aggregation=aggregation,limit=limit,offset=offset)
+
+
+@router.post('/sessions/{lab_id}/long-term-studies/{study_id}/compare')
+def post_long_term_compare(lab_id:str,study_id:str,body:LongTermCompareBody,credential:str=Depends(token)):
+    from app.services import long_term_forecast_study
+    return call(long_term_forecast_study.compare,lab_id,credential,study_id,**body.model_dump())
 
 
 @router.post('/sessions/{lab_id}/studies/{study_id}/compare')

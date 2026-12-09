@@ -116,7 +116,13 @@ export function appliedMatchesDraft(applied:LabApplied|null,draft:LabDraft|null,
 
 /** This isolated namespace must never inherit the operator's Authorization token. */
 export async function predictionLabRequest(path:string,{token,body,signal}:{token?:string;body?:unknown;signal?:AbortSignal}={}) {
- if(!/^\/(history|context(?:\?month=20\d{2}-(?:0[1-9]|1[0-2]))?|studies(?:\/study-[0-9a-f]{20})?|sessions(?:\/[A-Za-z0-9_-]+(?:\/(?:runs(?:\/[A-Za-z0-9_-]+(?:\/(?:deploy|predict|compare|rollback|anomaly))?)?|studies\/study-[0-9a-f]{20}\/compare))?)?)$/.test(path))throw new Error('예측 실험실 요청 경로가 올바르지 않습니다.');
+ let metricsPath=false;
+ if(body===undefined&&path.startsWith('/long-term-studies/')){
+  const parsed=new URL(path,'http://prediction-lab.invalid');
+  const allowed=new Set(['expected_report_sha256','scope','features','lookback_hours','target_mode','horizon_days','station_code','period','aggregation','limit','offset']);
+  metricsPath=parsed.origin==='http://prediction-lab.invalid'&&/^\/long-term-studies\/long-study-[0-9a-f]{20}\/metrics$/.test(parsed.pathname)&&!parsed.hash&&sha256(parsed.searchParams.get('expected_report_sha256'))&&[...parsed.searchParams.keys()].every(key=>allowed.has(key)&&parsed.searchParams.getAll(key).length===1);
+ }
+ if(!/^\/(history|context(?:\?month=20\d{2}-(?:0[1-9]|1[0-2]))?|studies(?:\/study-[0-9a-f]{20})?|sessions(?:\/[A-Za-z0-9_-]+(?:\/(?:runs(?:\/[A-Za-z0-9_-]+(?:\/(?:deploy|predict|compare|rollback|anomaly))?)?|studies\/study-[0-9a-f]{20}\/compare))?)?)$/.test(path)&&!/^\/(?:long-term-studies(?:\/long-study-[0-9a-f]{20})?|sessions\/[A-Za-z0-9_-]+\/long-term-studies\/long-study-[0-9a-f]{20}\/compare)$/.test(path)&&!metricsPath)throw new Error('예측 실험실 요청 경로가 올바르지 않습니다.');
  const headers=new Headers({Accept:'application/json'});if(body!==undefined)headers.set('Content-Type','application/json');if(token)headers.set('X-Prediction-Lab-Token',token);
  const response=await fetch(API_BASE_URL+'/prediction-lab'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal});
  const result=await response.json().catch(()=>null);if(!response.ok){const detail=result?.detail;throw new Error((typeof detail==='string'?detail:detail?.code||result?.error?.code||`HTTP ${response.status}`)+' · 실험실 요청 실패');}return result;

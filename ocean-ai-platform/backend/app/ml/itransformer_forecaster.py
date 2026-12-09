@@ -54,7 +54,7 @@ def _real(value, name, low, high):
 
 
 def original_config(*, input_dimensions, output_dimensions, lookback_steps, hidden_size=24,
-                    parameters=None, horizons_minutes=None, cadence_seconds=None):
+                    parameters=None, horizons_minutes=None, cadence_seconds=None, training_profile=None):
     """Build original constructor arguments without substituting another architecture."""
     dimensions = _integer(input_dimensions, "input_dimensions", 1, 64)
     targets = _integer(output_dimensions, "output_dimensions", 1, 128)
@@ -65,7 +65,8 @@ def original_config(*, input_dimensions, output_dimensions, lookback_steps, hidd
     h_count = targets // dimensions
     if not isinstance(horizons_minutes, (list, tuple)) or len(horizons_minutes) != h_count:
         raise ValueError("Exactly H explicitly selected horizons_minutes are required")
-    horizons = [_real(value, "horizon_minutes", 1e-6, 4320) for value in horizons_minutes]
+    maximum = 43200 if training_profile == "LONG_TERM_STUDY_V1" else 4320
+    horizons = [_real(value, "horizon_minutes", 1e-6, maximum) for value in horizons_minutes]
     if horizons != sorted(set(horizons)):
         raise ValueError("Selected horizons must be unique and increasing")
     cadence = _real(cadence_seconds, "cadence_seconds", 1e-6, 86400)
@@ -98,11 +99,12 @@ class ITransformerForecaster(nn.Module):
     """Original inverted embedding + variate attention + time-axis projection."""
 
     def __init__(self, *, input_dimensions, output_dimensions, lookback_steps,
-                 hidden_size=24, parameters=None, horizons_minutes=None, cadence_seconds=None):
+                 hidden_size=24, parameters=None, horizons_minutes=None, cadence_seconds=None, training_profile=None):
         super().__init__()
         config, horizons, cadence = original_config(input_dimensions=input_dimensions,
             output_dimensions=output_dimensions, lookback_steps=lookback_steps, hidden_size=hidden_size,
-            parameters=parameters, horizons_minutes=horizons_minutes, cadence_seconds=cadence_seconds)
+            parameters=parameters, horizons_minutes=horizons_minutes, cadence_seconds=cadence_seconds,
+            training_profile=training_profile)
         provenance = upstream_provenance()
         self.input_dimensions = input_dimensions
         self.output_dimensions = output_dimensions
@@ -153,7 +155,37 @@ class ITransformerForecaster(nn.Module):
 
 
 def build_itransformer(*, input_dimensions, output_dimensions, lookback_steps,
-                       hidden_size=24, parameters=None, horizons_minutes=None, cadence_seconds=None):
-    return ITransformerForecaster(input_dimensions=input_dimensions, output_dimensions=output_dimensions,
+                       hidden_size=24, parameters=None, horizons_minutes=None, cadence_seconds=None,
+                       training_profile=None, target_variable_indices=None):
+    if training_profile != "LONG_TERM_STUDY_V1":
+        if target_variable_indices is not None:
+            raise ValueError("Target variable selection requires the explicit long-term research profile")
+        return ITransformerForecaster(input_dimensions=input_dimensions, output_dimensions=output_dimensions,
+            lookback_steps=lookback_steps, hidden_size=hidden_size, parameters=parameters,
+            horizons_minutes=horizons_minutes, cadence_seconds=cadence_seconds)
+    indices = [0] if target_variable_indices is None else target_variable_indices
+    if (not isinstance(indices, list) or not indices or len(set(indices)) != len(indices)
+            or any(type(i) is not int or not 0 <= i < input_dimensions for i in indices)
+            or output_dimensions % len(indices)):
+        raise ValueError("Long-term output mapping must select distinct input variable tokens")
+    horizons = output_dimensions // len(indices)
+    core = ITransformerForecaster(input_dimensions=input_dimensions, output_dimensions=horizons * input_dimensions,
         lookback_steps=lookback_steps, hidden_size=hidden_size, parameters=parameters,
-        horizons_minutes=horizons_minutes, cadence_seconds=cadence_seconds)
+        horizons_minutes=horizons_minutes, cadence_seconds=cadence_seconds, training_profile=training_profile)
+
+    class TargetVariableSelection(nn.Module):
+        """Retain original input-variable attention; supervise selected output variables."""
+
+        def __init__(self):
+            super().__init__()
+            self.core = core
+            self.model_metadata = {**core.model_metadata, "training_profile": training_profile,
+                "output_mapping": "ORIGINAL_H_BY_INPUT_VARIABLE_OUTPUT_SELECT_DECLARED_TARGET_VARIABLES",
+                "target_variable_indices": list(indices), "target_dimensions": output_dimensions,
+                "unselected_outputs_supervised": False,
+                "maximum_selected_horizon_minutes": 43200}
+
+        def forward(self, x):
+            return self.core(x).reshape(x.shape[0], horizons, input_dimensions)[:, :, indices].reshape(x.shape[0], output_dimensions)
+
+    return TargetVariableSelection()
