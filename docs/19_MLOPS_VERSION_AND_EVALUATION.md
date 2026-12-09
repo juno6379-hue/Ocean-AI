@@ -4,6 +4,10 @@
 
 ## 개발용 다중 모델·장기 예측 화면
 
+최신 **전체 관측 항목 비교**는 `/forecasting?workspace=all-observations`다. 218개 항목·2,127개 source/station/item/depth 채널을 보존하고 채널당 18계열·20설정을 동일 24h Lookback·1/6/24h origin/target으로 평가한다. 첫 수온·염분·유속 60설정은 실제 학습·2026년 1~6월 TEST·120회 fresh reload 검증을 마쳤다. Validation으로 고정한 지평별 선정, 실제 유효 TRAIN 월·창 수·Epoch·수렴 미확인·실측/예측/잔차와 전체 split 지표를 화면에 표시한다. TEST 결과로 재선정하지 않는다. 전체 큐는 실행 중이며 독립 검증 대기 결과는 공개 성능 CSV에서 제외한다. [48번 선정·검증·제한](48_ALL_OBSERVATION_MODEL_SEARCH.md) · [현행 진행](48_ALL_OBSERVATION_MODEL_PROGRESS.json) · [지평별](48_ALL_OBSERVATION_MODEL_METRICS.csv) · [월별 지표](48_ALL_OBSERVATION_MONTHLY_METRICS.csv).
+
+이 비교는 원문 숫자 기반의 채널별 단변량 개발 실험이다. 방향/벡터/프로파일·다중 관측소 pooling의 요구조건, 이상탐지·QC 독립 정답과 물리 원천 승인을 생략하지 않는다. 재현 검증은 담당 승인자의 운영 승인과 다르며 이 트랙에서 운영 Registry·배포 포인터를 자동 변경하지 않는다. 조위 10년 이상·7/14/30일 연구는 47번의 별도 프로토콜로 유지한다.
+
 `/forecasting`과 `/mlops?workspace=prediction`은 [다중 모델 실험실](43_MULTIMODEL_PREDICTION_LAB.md), [실제 후보 평가](44_PREDICTION_MODEL_EVALUATION.md), [ARIMA/SARIMAX·TFT·iTransformer 확장](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)을 연결한다. [계절별 단기 비교](46_SEASONAL_FORECAST_STUDY.md)는 별도 보존한다.
 
 최신 `/forecasting?workspace=long-term`은 실제 10년 이상 입력을 확인한 원천 코드에 12계열·7/14/30일·독립/통합·단/다변량·6종 Lookback·직접/잔차 비교를 실행한다. 같은 목표시각의 실측·모델별 예측·잔차 그래프, 설정·학습시간·Epoch, 전체 Macro 및 관측소·월별 TEST 지표를 연결한다. 현재 전체 4,803개 작업은 실행 중이고, 인천 대표 12계열 결과는 Validation이다. TEST 공개와 최종 선정·승인·배포가 완료된 것으로 해석하지 않는다. 정확한 기간·원천·학습 불가 사유·검증과 남은 작업은 [47번 실행 문서](47_ALL_STATION_LONG_TERM_FORECAST.md)를 따른다.

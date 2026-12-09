@@ -1,8 +1,12 @@
 # Ocean-AI 현행 문서 안내
 
-기준일: **2026-12-09**. 이 폴더의 01~47 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 최초48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md), 추가4종·27후보는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
+기준일: **2026-12-09**. 이 폴더의 01~48 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 최초48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md), 추가4종·27후보는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
 
 ## 현재 확인 결과
+
+12/9 **전체 관측 항목 모델 탐색**을 추가했다. 218개 항목·2,127채널을 원천/관측소/수심별로 보존하고 18계열·20설정을 공통 1·6·24h로 비교한다. 첫 수온·염분·유속 3채널의 **실제 60설정 학습·2026년 1~6월 TEST·120회 저장 모델 재로드**를 독립 검증했다. 전체 큐는 계속 실행 중이며 차단·검토 대기를 완료와 구분한다. 실측·예측·잔차와 실제 학습 조건은 `/forecasting?workspace=all-observations`에서 확인한다. [48 실행·선정 근거](48_ALL_OBSERVATION_MODEL_SEARCH.md) · [시점별 진행 JSON](48_ALL_OBSERVATION_MODEL_PROGRESS.json) · [지평별 지표](48_ALL_OBSERVATION_MODEL_METRICS.csv) · [월별 지표](48_ALL_OBSERVATION_MONTHLY_METRICS.csv) · [전체 항목 목록](48_ALL_OBSERVATION_ITEM_INVENTORY.csv). 원문 숫자 기반 개발 비교이며 물리 승인·운영 배포와 전체 항목 최적화는 아직 완료되지 않았다.
+
+아래 47번 이하의 수치·상태는 각 문서의 날짜 있는 체크포인트이며 새 전체 항목 트랙과 합산하지 않는다.
 
 12/9 전체 원천의 **10년 이상 장기 예측**을 준비했고 325개 메타데이터 entity 중 17개 원천 코드가 조건을 통과했다. 인천 대표 조건에서는 실제 13년 TRAIN과 같은 247개 Validation origin으로 요청한 **12계열·14설정의 7·14·30일 실측/예측/잔차**를 검증했다. 전체 **4,803개 작업은 계속 실행 중**이며 독립 TEST와 최종 선정은 아직 열지 않았다. LSTM 대표 조건은 300epoch 상한으로 수렴 미확인이다. [47 실행·검증 문서](47_ALL_STATION_LONG_TERM_FORECAST.md)·[현재 진행 집계](47_ALL_STATION_LONG_TERM_PROGRESS.json)·[Validation 지표](47_LONG_TERM_REPRESENTATIVE_VALIDATION.csv). `/forecasting?workspace=long-term`에서 실제 진행과 완료 모델 곡선을 확인한다.
 
@@ -75,6 +79,7 @@
 | 45 | [통계·Transformer 확장](45_PREDICTION_EXTENSION_IMPLEMENTATION.md) | ARIMA/SARIMAX·TFT·iTransformer 실제 구현·평가·시험 배포 |
 | 46 | [관측소·사계절 비교](46_SEASONAL_FORECAST_STUDY.md) | 2025년 3관측소·4개 월의 84설정·학습 충분성·고정 TEST 비교 |
 | 47 | [전체 관측소 장기 예측](47_ALL_STATION_LONG_TERM_FORECAST.md) | 실제 10년 조건·12계열·독립/통합·다변량·Lookback·실측/예측 UI·진행 상태 |
+| 48 | [전체 관측 항목 모델 탐색](48_ALL_OBSERVATION_MODEL_SEARCH.md) | 218항목·2,127채널·18계열·실제 학습/6개월 TEST·모델 재로드·실측/예측/잔차·지속 게시 |
 | 85 | [운영·문서 복구](85_OPERATIONS_RECOVERY_REVIEW.md) | backup·resume·dry-run 승격·보호된 rollback |
 
 관측현황의 기본 관측기간은 **2026년7월 단일 월**이다. QC 운영 대시보드는 backend 오늘 기준을 기본으로 구현·검증했고 명시된 과거 native cutoff도 유지한다. [36](36_QC_OPERATIONAL_DASHBOARD_EXECUTION.md)에 역할·19개 요구사항·11개 시험·실제 입력과 성능 한계를 기록했다. 보고서 국가망140개(공개120·제한20),선택 원천 보유코드,과거 누적 보유를 구분한다. 7월Parquet146개 전체hash·행정산은 통과했으나 월말 원천 부족,HF자료 미확인,2차QC통계 차이가 남았다. 판정은 [27](27_JULY_REPORT_PARQUET_MATCH.md)을 따른다.

@@ -1,5 +1,16 @@
 # 04. API 명세
 
+2026-12-09 전체 관측 항목 비교 추가: `/forecasting?workspace=all-observations`에서 원천별 실제 학습 상태·선정 모델·실측/예측/잔차를 조회한다. [48번 실행·검증](48_ALL_OBSERVATION_MODEL_SEARCH.md)을 따른다.
+
+| 경로 | Method | 주요 입력·결과 |
+|---|---|---|
+| `/api/prediction-lab/all-observations/context` | GET | `all-observation-model-context-1`. 218개 항목·2,127채널 전체, 월 목록·자료형·의미 근거·Adapter·목적별 정답 요구사항. 중복 coverage/채널 SQL 근거를 생략한 projection을 명시 |
+| `/api/prediction-lab/all-observations/campaigns` | GET | 고정 계획의 실제 캠페인 목록 |
+| `/api/prediction-lab/all-observations/campaigns/{campaign_id}` | GET | `all-observation-benchmark-1`. 처리/차단/실패·분할 창·실제 학습 설정/시간·Epoch·Validation 선정·TEST 공개 상태 |
+| `/api/prediction-lab/sessions/{lab_id}/all-observations/{campaign_id}/channels/{job_id}/compare` | POST | 전용 세션 header. `expected_report_sha256`, `model_ids` 1~30개, `horizon_hours` 정수 1/6/24, `split` VALIDATION/TEST, `limit` 최대 2,000, `offset` 0 이상. 전체 split 지표와 같은 origin/target의 실측·예측·잔차 |
+
+비교 SHA는 TEST에서 immutable report SHA, VALIDATION에서 pretest snapshot SHA다. TEST 미공개·해시/문맥 불일치는 오류로 반환하며 0점으로 대체하지 않는다. metadata GET은 학습·원문 조회·운영 쓰기를 하지 않는다. 명시 활성화한 loopback 개발 환경과 기존 `X-Prediction-Lab-Token`을 사용하고 Authorization/Cookie·URL token·알 수 없는 query를 거부한다. 운영 승인·Registry·Final QC를 기록하지 않는다. 상세 schema는 [router](../ocean-ai-platform/backend/app/api/routes_prediction_lab.py), 빠른 읽기는 [query helper](../ocean-ai-platform/backend/app/services/all_observation_query.py)를 따른다.
+
 2026-12-09 장기 비교 추가: `/forecasting?workspace=long-term`은 아래 API를 사용한다. 실제 기간·분할·공통 모집단과 미완료 범위는 [47번 실행 문서](47_ALL_STATION_LONG_TERM_FORECAST.md)를 따른다.
 
 | 경로 | Method | 주요 입력·결과 |

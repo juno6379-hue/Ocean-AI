@@ -9,8 +9,9 @@ import '../styles/mlopsLakeSupport.css';
 import PredictionLabWorkspace from '../components/PredictionLabWorkspace';
 import ForecastStudyWorkspace from '../components/ForecastStudyWorkspace';
 import LongTermForecastWorkspace from '../components/LongTermForecastWorkspace';
+import AllObservationModelWorkspace from '../components/AllObservationModelWorkspace';
 
-export default function Forecasting(){const [search]=useSearchParams();return search.get('workspace')==='long-term'?<LongTermForecastWorkspace/>:search.get('workspace')==='seasonal'?<ForecastStudyWorkspace/>:<PredictionLabWorkspace/>;}
+export default function Forecasting(){const [search]=useSearchParams();return search.get('workspace')==='all-observations'?<AllObservationModelWorkspace/>:search.get('workspace')==='long-term'?<LongTermForecastWorkspace/>:search.get('workspace')==='seasonal'?<ForecastStudyWorkspace/>:<PredictionLabWorkspace/>;}
 
 /** Existing raw-linked tide diagnostic retained for its API regression checks. */
 export function LegacyTideBaseline(){

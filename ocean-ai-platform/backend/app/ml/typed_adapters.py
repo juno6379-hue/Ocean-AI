@@ -109,8 +109,25 @@ def typed_metrics(actual, prediction, kind, origins=None):
         errors = haversine(expected, predicted)
         extra.update(metric_unit="meter_spherical_endpoint", geodesic_model="MEAN_RADIUS_SPHERE_APPROXIMATION", maximum_absolute_latitude=85)
     elif kind == "VECTOR_UV":
+        if actual.ndim != 2 or actual.shape[1] != 2 or not len(actual):
+            raise ComparisonBlocked("VECTOR_METRICS_REQUIRE_NONEMPTY_UV_PAIRS")
         errors = np.linalg.norm(difference, axis=1)
-        extra.update(u_rmse=float(np.sqrt(np.mean(difference[:, 0] ** 2))), v_rmse=float(np.sqrt(np.mean(difference[:, 1] ** 2))))
+        component_bias = np.mean(difference, axis=0)
+        mean_error_norm = float(np.mean(errors))
+        # Preserve the historical generic field for existing consumers. It was
+        # the mean error magnitude, not signed bias; the explicit v2 fields
+        # distinguish cancelling component errors from systematic vector bias.
+        extra.update(
+            u_rmse=float(np.sqrt(np.mean(difference[:, 0] ** 2))),
+            v_rmse=float(np.sqrt(np.mean(difference[:, 1] ** 2))),
+            u_bias=float(component_bias[0]), v_bias=float(component_bias[1]),
+            mean_vector_error_norm=mean_error_norm,
+            vector_bias_norm=float(np.linalg.norm(component_bias)),
+            legacy_bias_mean_vector_error_norm=mean_error_norm,
+            metric_semantics_version="VECTOR_UV_ERROR_METRICS_2",
+            bias_definition="LEGACY_MEAN_VECTOR_ERROR_NORM_NOT_SIGNED_COMPONENT_BIAS",
+            vector_bias_norm_definition="EUCLIDEAN_NORM_OF_MEAN_PREDICTION_MINUS_ACTUAL_UV",
+        )
     else:
         errors = difference
         if kind == "PROFILE_BINS":

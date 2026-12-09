@@ -2,7 +2,7 @@
 from urllib.parse import urlsplit
 from typing import Literal
 from fastapi import APIRouter,Depends,HTTPException,Request,Response,Query
-from pydantic import BaseModel,ConfigDict,Field,StrictInt,StrictFloat
+from pydantic import BaseModel,ConfigDict,Field,StrictInt,StrictFloat,field_validator
 from app.core.config import settings
 from app.services import prediction_lab as lab
 
@@ -21,7 +21,7 @@ def enabled(request:Request,response:Response):
     if request.method!='GET' and request.query_params:
         raise HTTPException(422,dict(code='LAB_WRITE_QUERY_NOT_SUPPORTED'))
     if request.method=='GET':
-        allowed={'month'} if request.url.path.endswith('/context') else {
+        allowed={'month'} if request.url.path=='/api/prediction-lab/context' else {
             'expected_report_sha256','scope','features','lookback_hours','target_mode',
             'horizon_days','station_code','period','aggregation','limit','offset'
         } if '/long-term-studies/' in request.url.path and request.url.path.endswith('/metrics') else set()
@@ -112,6 +112,21 @@ class LongTermCompareBody(EmptyBody):
     offset:StrictInt=Field(default=0,ge=0)
 
 
+class AllObservationCompareBody(EmptyBody):
+    expected_report_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    model_ids:list[str]=Field(min_length=1,max_length=30)
+    horizon_hours:Literal[1,6,24]=1
+    split:Literal['VALIDATION','TEST']='TEST'
+    limit:StrictInt=Field(default=2000,ge=1,le=2000)
+    offset:StrictInt=Field(default=0,ge=0)
+
+    @field_validator('horizon_hours',mode='before')
+    @classmethod
+    def explicit_hour(cls,value):
+        if type(value) is not int or value not in {1,6,24}:raise ValueError('Explicit 1/6/24 integer hours required')
+        return value
+
+
 def call(function,*args,**kwargs):
     try:return function(*args,**kwargs)
     except lab.LabError as error:
@@ -144,6 +159,45 @@ def get_study(study_id:str):
 def get_long_term_studies():
     from app.services import long_term_forecast_study
     return call(long_term_forecast_study.list_studies)
+
+
+@router.get('/all-observations/context')
+def get_all_observation_context():
+    from app.services import all_observation_data
+    from app.ml.prediction_adapters import available_models
+    def read_context():
+        try:result=all_observation_data.public_catalog()
+        except FileNotFoundError:raise lab.LabError('ALL_OBSERVATION_INVENTORY_NOT_READY',503) from None
+        except all_observation_data.DataError as error:raise lab.LabError(error.code,error.status_code) from None
+        channels=[{key:value for key,value in row.items() if key not in {'monthly_coverage','unit_evidence'}} for row in result['channels']]
+        return {**{key:value for key,value in result.items() if key!='choices'},'inventory_schema_version':result.get('schema_version'),'schema_version':'all-observation-model-context-1','methods':available_models(),'markers':lab.markers(),
+            'channels':channels,'inventory_projection':'ALL_CHANNELS_WITH_MONTH_LISTS_AND_ITEM_SEMANTIC_EVIDENCE',
+            'purpose_readiness':[
+                dict(purpose='FORECASTING',status='PER_CHANNEL_COMPARISON',metrics=['MAE','RMSE','Bias','R2','Skill vs Persistence'],requirements=['같은 origin/target의 공통 모집단','TRAIN에서만 적합','Validation 선정과 동결 TEST']),
+                dict(purpose='ANOMALY_DETECTION',status='INDEPENDENT_LABELS_REQUIRED',metrics=None,requirements=['독립적인 정상·이상 정답','사건 연결·오경보 평가 기준','기준 분포와 임계값']),
+                dict(purpose='QUALITY_CONTROL',status='QC_SEMANTICS_AND_LABELS_REQUIRED',metrics=None,requirements=['QC 의미·판본·시행기간','검토 라벨과 false-good 평가','원천·센서·시각 계약'])]}
+    return call(read_context)
+
+
+@router.get('/all-observations/campaigns')
+def get_all_observation_campaigns():
+    from app.services import all_observation_benchmark
+    return call(all_observation_benchmark.list_campaigns)
+
+
+@router.get('/all-observations/campaigns/{campaign_id}')
+def get_all_observation_campaign(campaign_id:str):
+    from app.services import all_observation_benchmark
+    return call(all_observation_benchmark.get_campaign,campaign_id)
+
+
+@router.post('/sessions/{lab_id}/all-observations/{campaign_id}/channels/{job_id}/compare')
+def post_all_observation_compare(lab_id:str,campaign_id:str,job_id:str,body:AllObservationCompareBody,credential:str=Depends(token)):
+    from app.services import all_observation_query
+    def compare():
+        lab._session(lab_id,credential)
+        return all_observation_query.compare(campaign_id,job_id,**body.model_dump())
+    return call(compare)
 
 
 @router.get('/long-term-studies/{study_id}')

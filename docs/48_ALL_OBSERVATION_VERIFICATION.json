@@ -1,0 +1,76 @@
+{
+  "schema_version": "all-observation-public-verification-checkpoint-1",
+  "as_of_utc": "2026-12-09",
+  "scope": "FIRST_THREE_CHANNELS_AND_INTEGRATED_IMPLEMENTATION_NOT_FULL_QUEUE_COMPLETION",
+  "actual_first_three": {
+    "model_configurations": 60,
+    "families": 18,
+    "fresh_model_reloads": 120,
+    "test_months": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06"
+    ],
+    "pixel_screenshot_verification": false,
+    "operational_writes": 0
+  },
+  "logs": {
+    "backend-regression.log": {
+      "sha256": "3ecdfef3e0591c813ee30d2b151df039ba24ce4eb07d7943ee89a611e4cfb17b",
+      "result": {
+        "passed": 1650,
+        "skipped": 1,
+        "warnings": 35
+      }
+    },
+    "backend-related-final.log": {
+      "sha256": "3821d86f50046b8dc9f4a7e975af0edca90945f3e72a7b2d3ecde2058f24b086",
+      "result": {
+        "passed": 100,
+        "warnings": 1
+      }
+    },
+    "frontend-regression-final.log": {
+      "sha256": "b03c04af720ff51247a6d8061b8ed67b4f5d120e2e6f148d7f47734565211843",
+      "result": {
+        "passed": 239,
+        "failed": 0
+      }
+    },
+    "frontend-build-final.log": {
+      "sha256": "bfa87f4400c51b5baab853215fee35c9e24701b3784b8fc065b5d46e17cd2710",
+      "result": {
+        "status": "PASS",
+        "chunk_size_warning": true
+      }
+    },
+    "frontend-lint-final.log": {
+      "sha256": "ed23b79be9e4c892b3c07b4bb08aaed18c8129def50b1119a0f8e36d7699fda1",
+      "result": {
+        "errors": 0,
+        "existing_warnings": 2
+      }
+    },
+    "backend-publication-final.log": {
+      "sha256": "708d4bc7288b2235da090246cf09952354b1c374dcf4f859f5d2ceeab9c948e7",
+      "result": {
+        "passed": 13,
+        "warnings": 1
+      }
+    }
+  },
+  "independent_receipts": {
+    "independent-final-three-channel-verification.json": "90ffb9304ab9bc72fbf70a100f49c20ad63b372408dec99469e34be5e80cf115",
+    "independent-publication-math-verification.json": "244d0a7097529ea5635e517b15bcde1cc4e9e07b44e6dba56b64b7a1e46c28c0",
+    "independent-root-final-runtime-check.json": "169012d5c71d7a6752eb1fe35d0c5a322072b4707e5cbe2fb6e72ae11cfda031"
+  },
+  "no_combined_test_count": "Related tests overlap with the full regression; counts must not be added. Later verifier/observer tests are a separate group.",
+  "limitations": [
+    "Unknown physical units, sensor lifecycle, source QC and available-at remain unapproved.",
+    "Source/raw numeric results are retrospective development comparisons.",
+    "Entire catalog optimization and operational deployment are incomplete."
+  ]
+}
