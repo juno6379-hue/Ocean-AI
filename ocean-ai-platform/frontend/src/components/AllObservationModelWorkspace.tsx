@@ -3,7 +3,8 @@ import {Link,useSearchParams} from 'react-router-dom';
 import {Activity,BrainCircuit,ChartLine,Database,Download,RefreshCw,ShieldCheck} from 'lucide-react';
 import {OceanEmptyState,OceanPageHeader,OceanPanel,OceanStatCard} from './OceanWorkspace';
 import {StudyLineChart} from './ForecastStudyWorkspace';
-import {downloadLab,nativeLiteral,predictionLabRequest,readLabSession,type LabSession} from '../data/predictionLab';
+import {downloadLab,nativeLiteral,predictionLabRequest} from '../data/predictionLab';
+import {comparisonSessionOwner} from '../data/comparisonSession';
 import {campaignId,defaultObservationModelIds,modelSearchStatus,observationComparisonCSV,observationItemLabel,observationModelLabel,readObservationCampaign,readObservationCampaignList,readObservationComparison,readObservationInventory} from '../data/allObservationModels';
 import '../styles/forecastStudy.css';
 import '../styles/longTermForecast.css';
@@ -16,7 +17,8 @@ const channelLabel=(j:any)=>`${observationItemLabel(j.item,j.item_label||j.label
 
 function ActualObservationComparison({campaign,job}:{campaign:any;job:any}){
  const [split,setSplit]=useState(job.test_evaluated?'TEST':'VALIDATION'),[hours,setHours]=useState(1),[keys,setKeys]=useState<string[]>([]),[packet,setPacket]=useState<any>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
- const session=useRef<LabSession|null>(null),pending=useRef<AbortController|null>(null),requestNumber=useRef(0),manual=useRef(false);
+ const session=useRef<ReturnType<typeof comparisonSessionOwner>|null>(null),pending=useRef<AbortController|null>(null),requestNumber=useRef(0),manual=useRef(false);
+ useEffect(()=>{const owned=comparisonSessionOwner();session.current=owned;return()=>{pending.current?.abort();session.current=null;void owned.dispose().catch(()=>{/* Server expiry bounds cleanup when the network is unavailable. */});};},[]);
  const fitted=job.models.filter((m:any)=>m.status==='SUCCEEDED');
  const modelKey=fitted.map((m:any)=>m.model_id).join('|');
  const fittedSnapshot=useRef<any[]>([]);fittedSnapshot.current=fitted;
@@ -27,10 +29,11 @@ function ActualObservationComparison({campaign,job}:{campaign:any;job:any}){
  useEffect(()=>{pending.current?.abort();requestNumber.current++;setPacket(null);setError('');setBusy(false);return()=>pending.current?.abort();},[contextKey]);
  const compare=async()=>{
   if(!expected||!keys.length||busy)return;const controller=new AbortController();pending.current=controller;const serial=++requestNumber.current;setBusy(true);setError('');setPacket(null);
-  try{if(!session.current)session.current=readLabSession(await predictionLabRequest('/sessions',{body:{},signal:controller.signal}));
-   const value=await predictionLabRequest(`/sessions/${session.current.lab_id}/all-observations/${campaign.campaign_id}/channels/${job.job_id}/compare`,{token:session.current.lab_token,body:{expected_report_sha256:expected,model_ids:keys,horizon_hours:hours,split,limit:2000,offset:0},signal:controller.signal});
+  const owner=session.current;if(!owner){setBusy(false);return;}
+  try{const receipt=await owner.acquire(controller.signal);if(controller.signal.aborted||serial!==requestNumber.current)return;
+   const value=await predictionLabRequest(`/sessions/${receipt.lab_id}/all-observations/${campaign.campaign_id}/channels/${job.job_id}/compare`,{token:receipt.lab_token,body:{expected_report_sha256:expected,model_ids:keys,horizon_hours:hours,split,limit:2000,offset:0},signal:controller.signal});
    if(!controller.signal.aborted&&serial===requestNumber.current)setPacket(readObservationComparison(value,campaign,job,split,hours,keys));
-  }catch(reason){if(!controller.signal.aborted&&serial===requestNumber.current)setError(reason instanceof Error?reason.message:'실측·모델 예측을 조회하지 못했습니다.');}
+  }catch(reason){if(reason instanceof Error&&/LAB_SESSION_EXPIRED/.test(reason.message))owner.forgetExpired();if(!controller.signal.aborted&&serial===requestNumber.current)setError(reason instanceof Error?reason.message:'실측·모델 예측을 조회하지 못했습니다.');}
   finally{if(!controller.signal.aborted&&serial===requestNumber.current)setBusy(false);}
  };
  const toggle=(key:string)=>{manual.current=true;if(!keys.includes(key)&&keys.length>=30){setError('한 그래프에 최대 30개 모델 설정을 선택할 수 있습니다.');return;}setKeys(old=>old.includes(key)?old.filter(v=>v!==key):[...old,key]);};

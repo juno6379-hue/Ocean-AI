@@ -9,6 +9,11 @@ const kinds=['SCALAR','CIRCULAR','VECTOR'];
 export const fusionKindLabel=(v:string)=>({SCALAR:'수치 관측값',CIRCULAR:'방향 · 순환각',VECTOR:'유속·유향 조건부 벡터'}[v]||v);
 export const fusionScopeLabel=(v:string)=>v==='LOCAL'?'관측소별 독립':'다중 관측소 통합';
 export const fusionFeatureLabel=(v:string)=>v==='UNIVARIATE'?'관측항목 단독':'기상·해양 공변량 결합';
+export function defaultFusionGroups(groups:any[],chosen?:string){
+ const important=groups.filter(m=>m.group_id===chosen||m.family==='Persistence'&&m.scope==='LOCAL'&&m.feature_set==='UNIVARIATE'||m.family==='Ridge'&&m.parameters?.alpha===1||['TemporalGNN','STGCN','TemporalGRU','TemporalCNN_NoGraph'].includes(m.family)&&m.feature_set==='MULTIVARIATE');
+ const selected=groups.find(m=>m.group_id===chosen);
+ return [...new Set([...(selected?[selected]:[]),...important].map(m=>m.group_id))].slice(0,10);
+}
 export const fusionModelLabel=(m:any)=>`${m.family} · ${fusionScopeLabel(m.scope)} · ${fusionFeatureLabel(m.feature_set)}${m.seed!==undefined?' · seed '+m.seed:''}`;
 export const wrappedAngle=(v:number)=>(v+180)%360<0?((v+180)%360)+180:((v+180)%360)-180;
 

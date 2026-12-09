@@ -2,14 +2,16 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {ChartLine,Download,Waves} from 'lucide-react';
 import {OceanEmptyState,OceanPanel} from './OceanWorkspace';
 import {StudyLineChart} from './ForecastStudyWorkspace';
-import {downloadLab,nativeLiteral,predictionLabRequest,readLabSession,type LabSession} from '../data/predictionLab';
+import {downloadLab,nativeLiteral,predictionLabRequest} from '../data/predictionLab';
+import {comparisonSessionOwner} from '../data/comparisonSession';
 import {longTermComparisonCSV,readLongTermComparison,readLongTermStudy,longTermFamilies} from '../data/longTermForecast';
 
 const colors:Record<string,string>={Persistence:'#8497b0',SeasonalNaive:'#3a9caa',Harmonic:'#b39037',Ridge:'#0879ff',HistGradientBoosting:'#7d9a15',XGBoost:'#ce6b38',LightGBM:'#33863c',LSTM:'#f2a119',GRU:'#c358b0',TCN:'#4355ba',PatchTST:'#21a6b5',iTransformer:'#9659ed'};
 const n=(v:any)=>typeof v==='number'&&Number.isFinite(v)?v.toLocaleString('ko-KR',{maximumSignificantDigits:6}):'—';
 export default function LongTermForecastComparison({study,onContextChange}:{study:any;onContextChange?:(value:any)=>void}){
  const [grain,setGrain]=useState<any>(null),[keys,setKeys]=useState<string[]>([]),[packet,setPacket]=useState<any>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
- const session=useRef<LabSession|null>(null),pending=useRef<AbortController|null>(null),requestNo=useRef(0),selectionContext=useRef(''),manualChoice=useRef(false),selectionSnapshot=useRef<any>(null);
+ const session=useRef<ReturnType<typeof comparisonSessionOwner>|null>(null),pending=useRef<AbortController|null>(null),requestNo=useRef(0),selectionContext=useRef(''),manualChoice=useRef(false),selectionSnapshot=useRef<any>(null);
+ useEffect(()=>{const owned=comparisonSessionOwner();session.current=owned;return()=>{pending.current?.abort();session.current=null;void owned.dispose().catch(()=>{/* Server expiry bounds cleanup when the network is unavailable. */});};},[]);
  const views=useMemo(()=>study.comparison_views||[],[study.comparison_views]),view=grain?views.find((v:any)=>['split','station_code','scope','features','lookback_hours','target_mode','horizon_days'].every(k=>v[k]===grain[k])):null;
  const comparisonContext=useMemo(()=>grain?{...Object.fromEntries(['split','station_code','scope','features','lookback_hours','target_mode','horizon_days'].map(key=>[key,grain[key]])),experiment_keys:keys}:null,[grain,keys]);
  useEffect(()=>{onContextChange?.(comparisonContext);},[comparisonContext,onContextChange]);
@@ -26,18 +28,18 @@ export default function LongTermForecastComparison({study,onContextChange}:{stud
   const models=view?.models||[],defaults=longTermFamilies.map(family=>models.find((m:any)=>m.family===family&&(family!=='Ridge'||m.config_id==='Ridge-a1'))||models.find((m:any)=>m.family===family)).filter(Boolean).map((m:any)=>m.experiment_key);
   setKeys(previous=>manualChoice.current?previous.filter(key=>models.some((m:any)=>m.experiment_key===key)):defaults.slice(0,12));
  },[contextKey]);
- useEffect(()=>()=>pending.current?.abort(),[]);
  const choose=(key:string,value:any)=>setGrain((old:any)=>({...old,[key]:value}));
  const compare=async()=>{
   if(!view||!keys.length||busy)return;
   const controller=new AbortController();pending.current=controller;const serial=++requestNo.current;
   setBusy(true);setPacket(null);setError('');let snapshot=study,selected=view;const chosen=[...keys];
+  const owner=session.current;if(!owner){setBusy(false);return;}
   try{
    for(let attempt=0;attempt<3;attempt++){
-    if(!session.current)session.current=readLabSession(await predictionLabRequest('/sessions',{body:{},signal:controller.signal}));
+    const receipt=await owner.acquire(controller.signal);
     if(controller.signal.aborted||serial!==requestNo.current)return;
     try{
-     const value=await predictionLabRequest(`/sessions/${session.current.lab_id}/long-term-studies/${study.study_id}/compare`,{token:session.current.lab_token,signal:controller.signal,body:{view_id:selected.view_id,expected_index_sha256:snapshot.comparison_index_sha256,expected_file_sha256:selected.file_sha256,experiment_keys:chosen,limit:2000,offset:0}});
+     const value=await predictionLabRequest(`/sessions/${receipt.lab_id}/long-term-studies/${study.study_id}/compare`,{token:receipt.lab_token,signal:controller.signal,body:{view_id:selected.view_id,expected_index_sha256:snapshot.comparison_index_sha256,expected_file_sha256:selected.file_sha256,experiment_keys:chosen,limit:2000,offset:0}});
      if(controller.signal.aborted||serial!==requestNo.current)return;
      setPacket(readLongTermComparison(value,snapshot,selected,chosen));return;
     }catch(reason){
@@ -48,7 +50,7 @@ export default function LongTermForecastComparison({study,onContextChange}:{stud
       if(!selected||chosen.some(key=>!selected.models.some((m:any)=>m.experiment_key===key)))throw new Error('선택 조건의 모델 결과가 갱신되었습니다. 조건을 다시 확인하세요.');
       continue;
      }
-     if(attempt<2&&/LAB_SESSION_EXPIRED/.test(message)){session.current=null;continue;}
+     if(attempt<2&&/LAB_SESSION_EXPIRED/.test(message)){owner.forgetExpired();continue;}
      throw reason;
     }
    }

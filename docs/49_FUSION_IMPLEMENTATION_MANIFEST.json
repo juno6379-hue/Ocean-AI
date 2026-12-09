@@ -1,10 +1,14 @@
 {
   "schema_version": "fusion-implementation-and-verification-manifest-1",
-  "as_of": "2026-12-09T13:39:25.946938+00:00",
+  "as_of": "2026-12-09T15:42:07.504106+00:00",
   "changed_source_files": [
     {
       "path": "ocean-ai-platform/backend/app/api/routes_prediction_lab.py",
-      "sha256": "36bd4fffee8d6746439faea208c113b04661c833bf15102b951959d06ec21119"
+      "sha256": "ca0959de72901f34b64abfad233ea663982b18a9973fb43bd988b7f0aa2e8d21"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/core/config.py",
+      "sha256": "33cf03b076547b79722787b817746dfe9162329c1876870d3ff4bb077220fc01"
     },
     {
       "path": "ocean-ai-platform/backend/app/ml/fusion/__init__.py",
@@ -36,7 +40,11 @@
     },
     {
       "path": "ocean-ai-platform/backend/app/scripts/publish_fusion_model_reports.py",
-      "sha256": "ef9a97e06762e25bcbf3e5280e6829d7b479f2ba97e95728994a3bbe0ce4c657"
+      "sha256": "f872137df45faa590d66fdad1049209b6a40199fb09a027e54173e9266dba7d0"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/scripts/publish_observation_model_reports.py",
+      "sha256": "4d3f639ad35052f2b64b1c79eee4c7e113b93cf1f886d270a3ce3a3eb0314085"
     },
     {
       "path": "ocean-ai-platform/backend/app/scripts/run_fusion_benchmark.py",
@@ -83,6 +91,14 @@
       "sha256": "f878996597953eedf523bff05fef6ff60a60bc78b002587006976a60e4b7ce60"
     },
     {
+      "path": "ocean-ai-platform/backend/app/services/prediction_lab.py",
+      "sha256": "90c140db149e9faf42d5dfe0f0509e1a727d973aebe9151f99f4bbe8932ffa70"
+    },
+    {
+      "path": "ocean-ai-platform/backend/app/services/prediction_lab_lifecycle.py",
+      "sha256": "ef3c43409e7c1e642ea39674a5c764c46f1a3048e7dc90b1e66f828b30fa41ad"
+    },
+    {
       "path": "ocean-ai-platform/backend/tests/test_fusion_benchmark.py",
       "sha256": "1645b895585d34365dcd01184b2aa6c995c761028cb7392871d3515843af0efd"
     },
@@ -93,6 +109,10 @@
     {
       "path": "ocean-ai-platform/backend/tests/test_fusion_dataset.py",
       "sha256": "0fc2dac9493a76edca57a324bccd26841ef65997a59027ecd2ca0baa5a4bf187"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_fusion_holdout_publication.py",
+      "sha256": "7a8fd6b1c90fd775f791cc73bb064ff6eff0ffe42ab18c1ac48b25ae08245f93"
     },
     {
       "path": "ocean-ai-platform/backend/tests/test_fusion_legacy_dataset.py",
@@ -127,12 +147,24 @@
       "sha256": "0d89dcb4eb79cc75c57e65713b7a7f02d2183d69fab63bec4e9792ef84f7fc3b"
     },
     {
+      "path": "ocean-ai-platform/backend/tests/test_observation_report_publication.py",
+      "sha256": "263e5d80705108f94602f70057df7febdc80dad26dc5efb5172b770243c92d01"
+    },
+    {
+      "path": "ocean-ai-platform/backend/tests/test_prediction_lab_lifecycle.py",
+      "sha256": "d27d29c84cb9440fbda2db636cd0bc8274202d593c6f3cc18656b03bb8b1dd30"
+    },
+    {
       "path": "ocean-ai-platform/backend/tests/test_publish_fusion_model_reports.py",
       "sha256": "331228c2c6d7d27e622840c846ec53d65e1b41fb8c9d326f599f4536705d8fb0"
     },
     {
       "path": "ocean-ai-platform/frontend/src/components/AllObservationModelWorkspace.tsx",
-      "sha256": "dc6ed2bd72bc2f6b53b7c748aa446e3767301753dafd0c10234afe08ae01337e"
+      "sha256": "b1d66756279cc14d3fb9a4e3c0acc6e93cee8616e2867b99e979bec1fcabac67"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/src/components/ForecastStudyWorkspace.tsx",
+      "sha256": "a5100c8096e362dde095c8260e3d364113fe717274c19a2bdcea5db3f69478ef"
     },
     {
       "path": "ocean-ai-platform/frontend/src/components/FusionContrastPanel.tsx",
@@ -140,7 +172,15 @@
     },
     {
       "path": "ocean-ai-platform/frontend/src/components/FusionModelWorkspace.tsx",
-      "sha256": "55fabcf3f1f9c9d891a9685605ced01b31e3da9498c77c4e185b8811afb6290b"
+      "sha256": "7d2a0e84c08fff6a62a2aa9abb5e465b1d04618a87c6f82eaaaafcd6ff8646f0"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/src/components/LongTermForecastComparison.tsx",
+      "sha256": "09927b8617e32348815a2165485c0e202aa942f7f0876324c949b37b6a3c847c"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/src/data/comparisonSession.ts",
+      "sha256": "f3eac684ab759e51888034f683ad8fde53a125d8aa20456a32b3a50894366e76"
     },
     {
       "path": "ocean-ai-platform/frontend/src/data/fusionContrasts.ts",
@@ -148,15 +188,27 @@
     },
     {
       "path": "ocean-ai-platform/frontend/src/data/fusionModels.ts",
-      "sha256": "863ef2813643849e5cdb737a4d67990f0598b44c5153fe2599851d9e5d71baf7"
+      "sha256": "dafa982d9e71f072248a8c6b5d265e322d93772803d4f670537dd6440da38692"
     },
     {
       "path": "ocean-ai-platform/frontend/src/data/predictionLab.ts",
-      "sha256": "d873e07c1f4b8a0717605e3f91bbecd9fb3d351c996d382b017ac504697a85b4"
+      "sha256": "8b389bf72d93420223d2e32de59f6c2c0077ad02ef79c6e6398db9f9bf250edd"
     },
     {
       "path": "ocean-ai-platform/frontend/src/pages/Forecasting.tsx",
-      "sha256": "71336613d146ea7b927a84d4f067ddbc2c4f857da98f0047ca520b17067a369e"
+      "sha256": "99ab514f78078189cfc596baa690e856bf2e0353e2b6543480ec4a15b9a83a74"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/tests/all-observation-models.test.mjs",
+      "sha256": "9e429c35a55d1d73f6a687e648c383e4cdb043086f3a32ac9a6b9946b127c600"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/tests/comparison-session.test.mjs",
+      "sha256": "b55976274de52b63b55852e787f382ea609921cc5167a632c19b870bcabd07ea"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/tests/forecast-study-ui.test.mjs",
+      "sha256": "0fea606698e8a7259b6b84704719c49d5ea0e7b5aecc61f1aeed689c0147a322"
     },
     {
       "path": "ocean-ai-platform/frontend/tests/fusion-contrasts.test.mjs",
@@ -164,7 +216,15 @@
     },
     {
       "path": "ocean-ai-platform/frontend/tests/fusion-models.test.mjs",
-      "sha256": "b118717e07f81405973617a3432a29a3a3f4e572737a90163413b512c2d106d1"
+      "sha256": "d5662512bf17fdb7110552dd5958fdad45fdb3e329bfb2fa093b500571dd3302"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/tests/long-term-forecast-ui.test.mjs",
+      "sha256": "5691542c8c7a447f59622f9f69315affbe7f0ea0a55769b479a7e9795f5532e6"
+    },
+    {
+      "path": "ocean-ai-platform/frontend/vite.config.ts",
+      "sha256": "e56af4c147c60749b2bf114013f924c413d67921ab51f4a8017602d169a5eb34"
     }
   ],
   "verification": {
@@ -173,10 +233,11 @@
       "skipped": 1
     },
     "frontend_full": {
-      "passed": 251
+      "passed": 262,
+      "failed": 0
     },
     "fusion_targeted": {
-      "passed": 153
+      "passed": 161
     },
     "frontend_fusion": {
       "passed": 12
@@ -190,26 +251,122 @@
     "browser_pixel_verification": false,
     "actual_validation_http": true,
     "actual_react_dom_svg": true,
-    "independent_final_test_verification": "PENDING"
+    "independent_final_test_verification": "PASS_ALL_FIVE_PREDECLARED_STUDIES",
+    "publication_observer_regression": {
+      "passed": 69
+    },
+    "session_api_lab_regression": {
+      "passed": 80
+    },
+    "frontend_fusion_and_session_owner": {
+      "passed": 17
+    },
+    "comparison_session_existing_workspaces": {
+      "passed": 23
+    },
+    "actual_final_http": {
+      "status": "PASS",
+      "scopes": 45,
+      "checks": 1117512
+    },
+    "regression_groups_overlap_do_not_sum": true,
+    "actual_final_react_dom_svg": {
+      "status": "PASS",
+      "checks": 848347,
+      "comparison_posts": 35,
+      "exports": 25,
+      "capabilities_returned": 5,
+      "live_browser_pixels_verified": false
+    },
+    "public_aggregate_audit": {
+      "status": "PASS",
+      "checks": 5085718,
+      "proof": "independent-fusion-publication-verification-72b031745c4e8db0.json"
+    },
+    "publication_lf_supplement": {
+      "status": "PASS",
+      "checks": 176,
+      "proof": "independent-fusion-publication-lf-supplement-e68bdbd2ddc8b368.json",
+      "sha256": "7e47d587216ff8a01a0d33cbc3d7b280c33c720fa45708014503407d6ea945a1",
+      "json_values_unchanged": true
+    }
   },
   "private_log_hashes": {
     "backend-regression.log": "875a7a8a865c9abc39736e53c6d3fbd25cc15660652e6bbb29f13c9edbca90d3",
-    "frontend-regression-final.log": "586a8c26a25f63ee6b42564ee3318ea5b30779f5c17c465e6cf8f63bd04353d4",
-    "frontend-build-final.log": "877024556470c35e98bd1e3a45e797fcf2b0453a2907a13693aad3723a917ebd",
-    "frontend-lint-final.log": "ed23b79be9e4c892b3c07b4bb08aaed18c8129def50b1119a0f8e36d7699fda1",
-    "fusion-final-tests.log": "2f83e8c852241dac5480bbd974365d590ddc1d8dacd41c1c1498ce1be400c633",
-    "frontend-fusion-with-contrasts.log": "f5633313e9cd6fb89091bee2ba0a6b50154ae989f4f211e0e39e318375d4673c"
+    "frontend-regression-final.log": "615e2f730be602891fd8114e3a6789a8a2fe0ce485558e95a7452bb5df7678a5",
+    "frontend-build-final.log": "412bf10847e6defdb6cb2f8a1c89933917246d5912e9737215ea9bd7c1014cb0",
+    "frontend-lint-final.log": "0070d736ed8f04dade547e84b8dc7b6cf4a8712e00c88aecc722271243f4e5f7",
+    "fusion-final-tests.log": "3cfca7fca73bfdeb6336057e1dd43cefb6cfc5fff647fa5985940b4286551322",
+    "publication-handoff-regression.log": "f5f680744a768a7e4bddf85af9fb3447a9a9e7960ba86fee6436792900cfa7a3",
+    "fusion-holdout-publication-tests.log": "5defed1c8f73c53baace2533717ae3147d9b404e3ed4ea52f3de1111f1f6b9ca",
+    "frontend-lifecycle-fusion.log": "8a9906115e80fc72e073bb26b2484f0830cb5e94888bb690ae5e5ca809484f26",
+    "prediction-lab-lifecycle-route-regression.xml": "36a010bf8de735a36d8a9860642f5c1387ca21e4c407a4c93d1fbe53e2c78ebb",
+    "fusion-final-publication.log": "d1a35cbaa5dd06b5ef919f3c41f0e6f1da2e0d039c9a78145ef6cedcd53b54b7"
   },
   "private_evidence_hashes": {
-    "holdout-and-final-verifier-implementation-verification.json": "4d9fb8ed6992e9d56a104767bd8a3a74d774637902609a7d1f35c1f3dff70366",
+    "fusion-control-recovery-verification.json": "5a6cc44804b9a041361b4983e5ba91bb595629ea2614547dbb73cf8af862b083",
+    "independent-actual-first-temporalgnn-dependency.json": "d00213ef9fe3d1d996d658dda0a2b668e8411ddbe79adb0565515fa5f22f99c2",
+    "independent-actual-fusion-0424cecdc4bb1b44f066c42a-iTransformer-validation-12.json": "5e32ca52815fa7e060e18ad153d207330c330aeca25b7e26eca4539a6b726ea6",
+    "independent-actual-fusion-0424cecdc4bb1b44f066c42a-STGCN-validation-5.json": "a0d50c4a477f563db55096267431004de12349bb32b8fd29b789b9671fd9569a",
+    "independent-actual-fusion-0424cecdc4bb1b44f066c42a-TemporalGNN-validation-6.json": "cf017e8bf0a99fe8e3167daa28175dd5e0b6f7e5775874c52ec9e34ae2a3351a",
+    "independent-actual-fusion-0424cecdc4bb1b44f066c42a-TemporalGRU-validation-12.json": "17c4cd8e2fd04515dc7bb5cb404b6a8a4750c109467670c12f2d6bc01be88406",
+    "independent-actual-fusion-b8bb720ecc81174871e4ff8a-TemporalGNN-validation-6.json": "2adb4573fc2ef3de56ad23470c6954f347ac62737dc5ae13599477b967fb6f28",
+    "independent-actual-fusion-bc3cec6d022d376b5da95748-LSTM-validation-12.json": "1576c82f2000eeac09617d60e81e2b9e2cdfa88aa86e2e8e8b4bba1484128428",
     "independent-actual-salinity-lstm-validation.json": "d700e441da3fe62dc3a68989ec9b5d299f0daed65a6abadea0b26a1cf120de1e",
+    "independent-actual-served-module-proxy-verification.json": "275e8e24be472879835c0d81e740b33b7ce4d0eb216c47118daca05a1ac34f61",
+    "independent-actual-test-confidence-http-verification.json": "b78c69a7304348c7662d7adbddb2af2d6c8bb262728cf858f4d2f5f82a122fd2",
+    "independent-actual-test-http-dom-verification.json": "bce351b8fedfb626ae068b7bc54c43f625f49a7d4d36473efafcc4061cc06df1",
     "independent-actual-validation-http-dom-verification.json": "981acdaa4c14f208208a152b5ee67f18b9b8b03251a8ac7e5b5b60470f59cb80",
     "independent-actual-validation-http-verification.json": "6447dc187a5c4159578200798636e16b4d28770111b459ef0b7fe66781fdd730",
+    "independent-combined-final-fusion-0424cecdc4bb1b44f066c42a.json": "a31d8844467661f7723ccd115d3976ff557f30bd60fdbb4576c6d19bd6fbbadd",
+    "independent-combined-final-fusion-045e39d3347137daae90d4b5.json": "fafbaf9eb117e813470ff021d029c1e2bfaf9c8e5167f08d0eb2c1c03eef8cfd",
+    "independent-combined-final-fusion-b8bb720ecc81174871e4ff8a.json": "6d1fecb3374115f94d01e97ad406ad19a72783f3c5512f1563195d24e03a420c",
+    "independent-combined-final-fusion-bc3cec6d022d376b5da95748.json": "b55ed6065f3366b6293d2198ba44325bb13c410165cb391679573d0101410a67",
+    "independent-comparison-session-ui-cleanup.json": "c4ed90337ce1229b1806d0889a60fbff9fed6f5c9cd713bc35ec33c61a71dedd",
+    "independent-final-five-fusion-studies.json": "c69078a4762a58abf16778e5a295ca8101cf7eeb194a9f832da80f1206599559",
+    "independent-final-verifier-actual-pretest-source-check.json": "d5db1805aed4f7fbc4da88fa81159c0af967fa4bb408bef72c3800490ae5ecc1",
+    "independent-frontend-final-regression.json": "6efb45dff788fe6900f4afc1079a560601a6112c11b5ee941692f273148c7812",
+    "independent-full-postrelease-raw-reaggregation.json": "310a8581e34053a8e39602cf81ca1231c5bca37a8ba732bd8f826649bd1e530d",
+    "independent-full-pretest-raw-reaggregation.json": "40d02a4f35d13347cfcbda6abf8067e62022426466ef3a64550f83c7db36ecce",
+    "independent-fusion-bootstrap-fusion-0424cecdc4bb1b44f066c42a.json": "9a26aeb62c94434ba7a8d4915d26ffe19ecf973f177aa7ca795de277d9a2df7c",
+    "independent-fusion-bootstrap-fusion-045e39d3347137daae90d4b5.json": "6a54be21bee1889c03c70ae3f4c809e1523a68fe11d9e538358f0dae4665c052",
+    "independent-fusion-bootstrap-fusion-13dff8e43bf2972e29cb041c.json": "78bb04c9e32851b9592e07dc251b6009f840fc966903b3296680c950cec1f63f",
+    "independent-fusion-bootstrap-fusion-b8bb720ecc81174871e4ff8a.json": "08fecc14a9ad410cd024daa07c0af3e60b8a180c7933dce3ef0eec2f568f9f0a",
+    "independent-fusion-bootstrap-fusion-bc3cec6d022d376b5da95748.json": "d55c00714875e35ec3e2de71b1eeb97b62350ca0485a1ea2c17eb69b9801d369",
+    "independent-fusion-campaign-fusion-0424cecdc4bb1b44f066c42a.json": "3c5b1bee1d97d67d5b70850a0ba2cd33573b1d33008534c4f25d8a2eaa125102",
+    "independent-fusion-campaign-fusion-045e39d3347137daae90d4b5.json": "545702624fd63fd5735b35bbf8d9d487f857e4d9e794007402a1d7892cefb678",
+    "independent-fusion-campaign-fusion-13dff8e43bf2972e29cb041c.json": "96062d1e58d9371ceb588adac80fda75efad5eaf29c500eede82159d816600f8",
+    "independent-fusion-campaign-fusion-b8bb720ecc81174871e4ff8a.json": "fc727725ec5d381330beac083f77bf42caeef59aa5be48f873e8ee73fc01cac8",
+    "independent-fusion-campaign-fusion-bc3cec6d022d376b5da95748.json": "fc20fb48dd5eb58e24fa0317d73a0e8656728aaa0bd3bc6e5de80ee41d9b60e2",
+    "independent-fusion-confidence-http-fusion-0424cecdc4bb1b44f066c42a.json": "6222c709a688fab5f002348491606413802905daefbb122ef1e0ecfca33f7d89",
+    "independent-fusion-confidence-http-fusion-045e39d3347137daae90d4b5.json": "a38a8316c223fdb3c6f8a325e11746656f22b10fc2df4ae5de7bd6dc377ed669",
+    "independent-fusion-confidence-http-fusion-13dff8e43bf2972e29cb041c.json": "e7fa2291b24b9aac4b4ea135cd9700d874957152ac6426e5391563caa24bb846",
+    "independent-fusion-confidence-http-fusion-b8bb720ecc81174871e4ff8a.json": "75fdd16793214ed3c3ad30636c615d19004bd1b89d63dd77441f3b247b1ea58d",
+    "independent-fusion-confidence-http-fusion-bc3cec6d022d376b5da95748.json": "21c47972876b9c79a0d535818a6a6d9885f9e5b9e9f1551163317f78c6b1aef0",
+    "independent-fusion-publication-lf-supplement-e68bdbd2ddc8b368.json": "7e47d587216ff8a01a0d33cbc3d7b280c33c720fa45708014503407d6ea945a1",
+    "independent-fusion-publication-verification-72b031745c4e8db0.json": "f2debc2a3342a7adcbcbaa24fea167bf727fe48dc48f2983b0972acbdd900957",
+    "independent-global-test-exposure-limitation.json": "5a22c4e41a7df55690ca47cebeed651f5a46c61b17b464c49c4fb0df7429e8a2",
+    "independent-heldout-ridge-results-summary.json": "9828cb9d424a798184a9c649504d47709042f074de3ebd494a55042299293dc9",
+    "independent-holdout-final-checker-selftest.json": "09a97ce6337ff91b9b594129c4830468251ab6eb7e720ddfd6f13a5eeac931fa",
+    "independent-holdout-holdout-0a939b52ead8fab1151a21d9.json": "959aea5416de1528d038f29e886522e860ee0738011a4b2b325c635c031280c2",
+    "independent-holdout-holdout-5b5318e0f8c2d7e04c11bd07.json": "bbe6d2b0ae4da0a6c99668dc872a95476b15419022755a08e5f767615047f1e8",
+    "independent-holdout-holdout-86a2aa3b1c0f07b88521e4bb.json": "60931a152347218a23c43fc2cbcdb8957d8270737543c399ddf5a15237f5351d",
+    "independent-holdout-holdout-a0cac2df9aac361eae0ceda4.json": "42ce83b6f90580122bc56fda12af7b3ccdd9af4a0fb4ac96208aaf6787d5fa37",
+    "independent-holdout-holdout-a43dfdce530c73f7f2cb1ef2.json": "6fa19e0948731f50cebe5515148029a862e07bcf3d9ed290c1ec442369bce740",
+    "independent-http-frozen-environment-verification.json": "8fd5b3ee9c11ba535def560185b6ddde5f025b1368a9c2090cff172c3905c5f7",
     "independent-pretest-dataset-verification.json": "5867233ed22e285261a7a5f860304281192cddde76e7f29151c50af7b0bbf1b6",
-    "readiness-reconciliation-verification.json": "09e2e36eb5c521156e27f4cce23a512adead5701f1bf0b7a64098221f1aedda7",
-    "legacy-recovery/independent-legacy-eight-pretest-verification.json": "ba02e873bf663d42388f32c895bc4ca2bdc0d5805132da5d9d0041e192ae75a5"
+    "independent-reliability-actual-scalar-verification.json": "0b8f4bdbf6a27a0c826a87e53bade4fe3e79919565b6b3409ea9cc49611ac1ae",
+    "independent-scalar-test-exposure-postrelease-checkpoint.json": "ced44450271c2889b433102fe02a0151d19f6a2c290c1e617417be9251cad5a4",
+    "independent-typed-bootstrap-oracle-selftest.json": "716ddde2ee937470f20cc8d89e080c8b642660f08876e5614327d72fd15e05fc",
+    "legacy-recovery/independent-legacy-eight-pretest-verification.json": "ba02e873bf663d42388f32c895bc4ca2bdc0d5805132da5d9d0041e192ae75a5",
+    "prediction-lab-lifecycle-actual-restart-verification.json": "dec1bbae4011a32f156bda52f0c139d062300a58d2e0fbc5843801f8d0429759",
+    "prediction-lab-lifecycle-frozen-dependency-audit.json": "1606de18024df43403b5f63b8d1f0074401543278889766296149e51629ec0fd",
+    "pretest-public-registration-remote-receipt.json": "d0a9cf14fca8eb59093acf0efd029e58196e7dad8bf4598f32a7f25ba5112536",
+    "root-independent-selected-fusion-review.json": "326400bb06609c97d7a9839c3888470829676815908c57b4c542bb678f5b296e",
+    "served-frontend-and-proxy-verification.json": "86dfa11e754009f850d82ac167a50dd3a5125db65c739a263dc4f72ca4da2e16",
+    "windows-visual-inspection-attempt.json": "720eb875c51b65666a5d20cb33d6186f607ef73b95b3c63ecb940cfebac6e84a"
   },
-  "actual_training_status": "RUNNING_NOT_ALL_TESTS_CLOSED",
+  "actual_training_status": "COMPLETE_ALL_FIVE_PREDECLARED_STUDIES",
   "operational_writes": 0,
   "raw_observation_rows_or_weights_committed": false,
   "pretest_public_registration": {
@@ -255,5 +412,121 @@
         "status_snapshot_sha256": "4dd3c67b8d73a5e825de51da11fde2cf5cf41b2d197edeb6d2c938d65159ec8e"
       }
     ]
+  },
+  "source_hash_basis": "EXACT_LF_WORKTREE_BYTES_MATCH_REPOSITORY_EOL_POLICY",
+  "actual_result_scope": {
+    "campaigns": 5,
+    "source_station_codes": [
+      "TW_0075",
+      "TW_0089",
+      "TW_0090"
+    ],
+    "candidate_configurations": 660,
+    "model_families": 10,
+    "primary_artifacts": 1260,
+    "primary_fresh_prediction_replays": 2520,
+    "primary_target_datasets": 5,
+    "actual_training_months": 12,
+    "validation_months": 12,
+    "test_months": 6,
+    "train_origins_per_dataset": 1267,
+    "validation_origins_per_dataset": 1314,
+    "test_origins_per_dataset": 624,
+    "horizons_minutes": [
+      60,
+      360,
+      1440
+    ],
+    "fixed_training_seeds": [
+      20261209,
+      20261210,
+      20261211
+    ],
+    "neural_artifacts": 660,
+    "neural_max300_not_sufficiently_trained": 120,
+    "holdout_folds": 15,
+    "holdout_ridge_fits": 90,
+    "all_inventory_optimum_established": false,
+    "globally_fresh_blind_test_claimed": false,
+    "recovered_legacy_target_only_station_inputs": 8,
+    "recovered_eight_new_models_trained": false
+  },
+  "public_aggregate_artifacts": [
+    {
+      "name": "49_FUSION_DIRECT_CONTRAST_PLAN.json",
+      "sha256": "7bea504edf53ffc4f2fdc3665288dd6fd99db97e93f65ca2935b17a9e4d729e9",
+      "bytes": 39594
+    },
+    {
+      "name": "49_FUSION_DIRECT_CONTRASTS.csv",
+      "sha256": "969b82eefd14a81b1fcce2e74115aa4e11fcb57077feaebc0b9c94a02fdfa9aa",
+      "bytes": 2990126
+    },
+    {
+      "name": "49_FUSION_INPUT_READINESS.json",
+      "sha256": "2d06b63917a1b375abea76a0d1421905b7ca17a7ead473b1d9281f93e61e7c27",
+      "bytes": 548863
+    },
+    {
+      "name": "49_FUSION_MODEL_CONFIDENCE.csv",
+      "sha256": "33ce2f594ef5b32a0e1862b575862a706040779130346a11fb627c78469a4b50",
+      "bytes": 5599991
+    },
+    {
+      "name": "49_FUSION_MODEL_METRICS.csv",
+      "sha256": "80d2c2318c6f4aa4898771b8bd96a6e7d3f26c7756889b52e42595b4ebee2bed",
+      "bytes": 9807283
+    },
+    {
+      "name": "49_FUSION_MODEL_PROGRESS.json",
+      "sha256": "c1be8341b0b9ebfdbcd0eab178fdf7510f2c1586735d9999ab42c975b44a0511",
+      "bytes": 3873937
+    },
+    {
+      "name": "49_FUSION_POSTRELEASE_EXPOSURE_CHECKPOINT.json",
+      "sha256": "e68bdbd2ddc8b36843d5a533f176c9ef8539ebf90cb16ab6358f1209c74a7bce",
+      "bytes": 82752
+    },
+    {
+      "name": "49_FUSION_PRIOR_TEST_EXPOSURE.json",
+      "sha256": "785cf669e9167934967fef9a34eb601675bf0eeb32b3e62e84773f7d4fb3dfca",
+      "bytes": 11763
+    },
+    {
+      "name": "49_FUSION_STATION_HOLDOUT_RESULTS.json",
+      "sha256": "5cb2c3289447e3245f93eea34fffddf09f5ee9cdd8ec0297c9bee50d946c1abb",
+      "bytes": 914655
+    },
+    {
+      "name": "49_FUSION_STRATIFIED_METRICS_0001.csv",
+      "sha256": "f664fa3bdb7eb99b54c9c31c810f97d30e13ddd8339f6e1686ec9ec9064eb47e",
+      "bytes": 8168059
+    },
+    {
+      "name": "49_FUSION_STRATIFIED_METRICS_0002.csv",
+      "sha256": "489c3a31b6097f82bcc7c08d25beec524ebf4b54ec94ec9bc113b3a9e1b646ad",
+      "bytes": 8237424
+    },
+    {
+      "name": "49_FUSION_STRATIFIED_METRICS_0003.csv",
+      "sha256": "d80c02a5672f8789bbb09099f4ce0a55ad4591fde4cbb980d4ffe5c2f370d3c8",
+      "bytes": 8692736
+    },
+    {
+      "name": "49_FUSION_STRATIFIED_METRICS_0004.csv",
+      "sha256": "ef3786d49f6611e7afbb60c70137aad3bfed3fd13dc494a7757783cb667e04c8",
+      "bytes": 2576536
+    },
+    {
+      "name": "49_FUSION_VALIDATION_SELECTED_RESULTS.json",
+      "sha256": "326400bb06609c97d7a9839c3888470829676815908c57b4c542bb678f5b296e",
+      "bytes": 19328
+    }
+  ],
+  "existing_campaign_publication_handoff": {
+    "campaign_id": "abench-cfd91632443e8f568bea44c9",
+    "procedure": "VERIFY_MANUAL_PUSH_AND_CLEAN_TREE_THEN_REBASELINE_EXPECTED_HEAD_PRESERVE_HISTORY_AND_RESUME_OBSERVER",
+    "source_training_workers_stopped_by_this_task": false,
+    "observer_preserves_docs49_scope_and_fusion_status": true
   }
 }

@@ -493,3 +493,10 @@ bootstrap 300초·256개, session 4시간·64개, session 처리 128개 제한�
 
 
 추가 GET `/api/prediction-lab/fusion/campaigns/{campaign_id}/contrasts`는 TEST 전 봉인한16대조·576개 집계행을 반환한다. 같은 report/selector/원예측/자체계획·source·결과SHA를 검증하며 계산/fit/선정 쓰기 없이 조회한다. 결과 준비 전409 `FUSION_CONTRAST_NOT_READY`, 변경된 근거409, 추가 query422·운영 Authorization/cookie401이다. `reference_rmse/candidate_rmse/rmse_improvement/skill_vs_reference`와 점별95% 구간의 기준은 개별 대조군이다.
+
+
+### 비교 전용 개발 세션 종료와 자원 한도 (2026-12-10)
+
+`POST /api/prediction-lab/sessions/{lab_id}/close`는 memory capability `X-Prediction-Lab-Token`과 body `{expected_session_revision: 1}`을 요구한다. StrictInt·추가 필드 금지·기존 loopback/origin/운영 Authorization·cookie 거부 정책을 유지한다. 동일 인증·현재 revision이고 runs/requests가 비어 있으며 폴더에 session.json만 있을 때 종료 시각·revision2를 기록한다. 기존 세션·실험·모델 파일은 삭제하지 않는다. 모델/배포/미지의 파일이 있는 세션이나 낡은 revision은409, 미인증/교차 capability는401이다.
+
+`PREDICTION_LAB_MAX_ACTIVE_SESSIONS`는 기본64·허용1~128의 제한된 활성 세션 수이며 초과429다. 수명24시간 정책은 유지한다. 비교 화면은 자신의 빈 세션만 메모리에 보유·재사용하고 unmount 시 인증 종료한다. 생성 응답이 늦어도 token을 받아 종료하며 네트워크 실패 시 기존 만료 정책을 유지한다. 출처를 증명하지 못한 기존32세션은 임의 종료하지 않았다.

@@ -104,3 +104,6 @@ worker CLI는 backend에서 `python -m app.scripts.model_training_worker --poll-
 모든132후보가 종료된 뒤 seed 평균 Validation 오차로 group을 선정하고 불변 selector에 결합해 TEST를 처음 물질화한다. TEST 결과로 group/seed를 다시 선정하지 않는다. 신뢰도는 관측소 코드 동일 가중 Macro RMSE, 함께 짝지은 native 달력 블록 7일(3/14일 민감도),2,000회 점별95% 구간과 seed 변동으로 보강한다. 3seed 표준편차를 모집단 신뢰구간으로 해석하거나 다중비교 오류율 통제·모든 항목의 운영 최적 모델을 주장하지 않는다. 실제 건수·재로드·한계·회귀와 결과 집계는 [49](49_FUSION_TYPED_SPATIAL_MODEL_COMPARISON.md)에 기록한다.
 
 기존 47/48번 동결 실행과 별도 버전이며 source의 단위/시계/센서 물리 승인, 운영 ModelRegistry·Champion·serving·배포 쓰기는 수행하지 않는다. 복구된10년 단변량 입력과 새3노드 단기 입력을 이전17노드 장기 다변량 실험의 통과로 소급 변경하지 않는다.
+
+
+12/10 위 융합 트랙의660설정/1,260artifact를 실제 학습·재생 검증했다. 사전등록16직접대조·관측소제외15fold와 항목별 선택/TEST 성능·실패/악화 근거는 [49 최종 결과](49_FUSION_TYPED_SPATIAL_MODEL_COMPARISON.md)를 따른다. 모델을 복잡성이나 같은 TEST 순위로 다시 선정하지 않으며 실제 원문 단위·시간대·센서 유효기간 승인과 prospective 평가를 운영 수용과 구분한다.

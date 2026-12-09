@@ -115,7 +115,7 @@ export function applyLabDraft(draft:LabDraft,context:LabContext):LabApplied {
 export function appliedMatchesDraft(applied:LabApplied|null,draft:LabDraft|null,context:LabContext|null){if(!applied||!draft||!context)return false;try{return JSON.stringify(applied)===JSON.stringify(applyLabDraft(draft,context));}catch{return false;}}
 
 /** This isolated namespace must never inherit the operator's Authorization token. */
-export async function predictionLabRequest(path:string,{token,body,signal}:{token?:string;body?:unknown;signal?:AbortSignal}={}) {
+export async function predictionLabRequest(path:string,{token,body,signal,keepalive}:{token?:string;body?:unknown;signal?:AbortSignal;keepalive?:boolean}={}) {
  let metricsPath=false;
  if(body===undefined&&path.startsWith('/long-term-studies/')){
   const parsed=new URL(path,'http://prediction-lab.invalid');
@@ -126,9 +126,11 @@ export async function predictionLabRequest(path:string,{token,body,signal}:{toke
  const allCompare=body!==undefined&&/^\/sessions\/plab-[0-9a-f]{32}\/all-observations\/abench-[0-9a-f]{24}\/channels\/channel-[0-9a-f]{20}\/compare$/.test(path);
  const fusionRead=body===undefined&&/^\/fusion\/(?:context|recovery|reconciliation|campaigns(?:\/fusion-[0-9a-f]{24}(?:\/(?:reliability|contrasts))?)?)$/.test(path);
  const fusionCompare=body!==undefined&&/^\/sessions\/plab-[0-9a-f]{32}\/fusion\/fusion-[0-9a-f]{24}\/compare$/.test(path);
- if(!/^\/(history|context(?:\?month=20\d{2}-(?:0[1-9]|1[0-2]))?|studies(?:\/study-[0-9a-f]{20})?|sessions(?:\/[A-Za-z0-9_-]+(?:\/(?:runs(?:\/[A-Za-z0-9_-]+(?:\/(?:deploy|predict|compare|rollback|anomaly))?)?|studies\/study-[0-9a-f]{20}\/compare))?)?)$/.test(path)&&!/^\/(?:long-term-studies(?:\/long-study-[0-9a-f]{20})?|sessions\/[A-Za-z0-9_-]+\/long-term-studies\/long-study-[0-9a-f]{20}\/compare)$/.test(path)&&!metricsPath&&!allRead&&!allCompare&&!fusionRead&&!fusionCompare)throw new Error('예측 실험실 요청 경로가 올바르지 않습니다.');
+ const closeSession=body!==undefined&&/^\/sessions\/plab-[0-9a-f]{32}\/close$/.test(path);
+ if(!/^\/(history|context(?:\?month=20\d{2}-(?:0[1-9]|1[0-2]))?|studies(?:\/study-[0-9a-f]{20})?|sessions(?:\/[A-Za-z0-9_-]+(?:\/(?:runs(?:\/[A-Za-z0-9_-]+(?:\/(?:deploy|predict|compare|rollback|anomaly))?)?|studies\/study-[0-9a-f]{20}\/compare))?)?)$/.test(path)&&!/^\/(?:long-term-studies(?:\/long-study-[0-9a-f]{20})?|sessions\/[A-Za-z0-9_-]+\/long-term-studies\/long-study-[0-9a-f]{20}\/compare)$/.test(path)&&!metricsPath&&!allRead&&!allCompare&&!fusionRead&&!fusionCompare&&!closeSession)throw new Error('예측 실험실 요청 경로가 올바르지 않습니다.');
+ if(closeSession&&!token)throw new Error('비교 세션 종료에는 해당 세션 인증이 필요합니다.');
  const headers=new Headers({Accept:'application/json'});if(body!==undefined)headers.set('Content-Type','application/json');if(token)headers.set('X-Prediction-Lab-Token',token);
- const response=await fetch(API_BASE_URL+'/prediction-lab'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal});
+ const response=await fetch(API_BASE_URL+'/prediction-lab'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal,keepalive});
  const result=await response.json().catch(()=>null);if(!response.ok){const detail=result?.detail;throw new Error((typeof detail==='string'?detail:detail?.code||result?.error?.code||`HTTP ${response.status}`)+' · 실험실 요청 실패');}return result;
 }
 export function downloadLab(filename:string,body:string,type:string){const url=URL.createObjectURL(new Blob([body],{type}));const link=document.createElement('a');link.href=url;link.download=filename;link.click();URL.revokeObjectURL(url);}

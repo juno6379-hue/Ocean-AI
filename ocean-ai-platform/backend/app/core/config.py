@@ -1,5 +1,6 @@
 # 파일 역할: 환경변수와 실행 환경 설정을 읽습니다.
 from pydantic_settings import BaseSettings
+from pydantic import Field
 from typing import Dict, Literal
 
 class Settings(BaseSettings):
@@ -21,6 +22,7 @@ class Settings(BaseSettings):
     AI_INSIGHTS_SAMPLE_ENABLED: bool = False
     # Actual-file development training is opt-in and never grants operational authority.
     PREDICTION_LAB_ENABLED: bool = False
+    PREDICTION_LAB_MAX_ACTIVE_SESSIONS: int = Field(default=64, ge=1, le=128)
     MDC_SYNC_ENABLED: bool = False
     SOURCE_AUTO_MAPPING_ENABLED: bool = False
     AUTO_CREATE_TABLES: bool = False

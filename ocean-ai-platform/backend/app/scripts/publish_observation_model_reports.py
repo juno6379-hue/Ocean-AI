@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import re
 import numpy as np
 
 from app.services import all_observation_benchmark as benchmark
@@ -210,7 +211,10 @@ def write_publication(repo,summary,rows,inventory,calendar=None):
             if '\ufffd' in str(record.get('label')):record['label']=item['item_code']
             writer.writerow(record)
     current_path=docs/'current_status.json';current=json.loads(current_path.read_bytes())
-    current['as_of']=summary['as_of'];current['scope']='repository docs/01 through docs/48 plus operations recovery appendix85'
+    current['as_of']=summary['as_of']
+    previous=re.search(r'through docs/(\d+)',str(current.get('scope','')))
+    if previous is None or int(previous.group(1))<48:
+        current['scope']='repository docs/01 through docs/48 plus operations recovery appendix85'
     current['all_observation_model_search']=summary
     current_path.write_text(json.dumps(current,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
 

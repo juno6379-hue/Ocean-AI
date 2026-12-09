@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {Window} from 'happy-dom';
 import {compile,frontend,json} from './qc-sample-workspace-runtime.mjs';
-import {markers,session} from './prediction-lab-fixtures.mjs';
+import {markers,session as baseSession} from './prediction-lab-fixtures.mjs';
+const session={...baseSession,lab_id:'plab-'+'e'.repeat(32)};
 const win=new Window({url:'http://localhost/forecasting?workspace=long-term'});
 for(const key of ['window','document','HTMLElement','SVGElement','Element','Node','MouseEvent','Event','MutationObserver','FormData'])globalThis[key]=key==='window'?win:win[key];
 Object.defineProperty(globalThis,'navigator',{value:win.navigator,configurable:true});globalThis.IS_REACT_ACT_ENVIRONMENT=true;
@@ -24,8 +25,8 @@ function packet(s,body){const v=s.comparison_views.find(v=>v.view_id===body.view
  rows:[0,1].map(i=>{const origin=`2016-02-0${i+1} 00:00:00`;return {pair_id:'isolated-'+i,origin_time:origin,target_time:new Date(Date.parse(origin.replace(' ','T')+'Z')+v.horizon_days*86400000).toISOString().slice(0,19).replace('T',' '),actual:21.125+i,predictions:Object.fromEntries(body.experiment_keys.map(k=>[k,k==='ridge'?21.625+i:20+i]))};})};}
 let root,container,requests,s;
 async function flush(){await act(async()=>{await new Promise(r=>setTimeout(r,10));});}
-async function mount(value=study(),hook){s=value;requests=[];client.setOperatorToken('must-not-leak');globalThis.fetch=async(input,init={})=>{const url=new URL(String(input),'http://localhost');const body=JSON.parse(init.body||'{}');requests.push({url,init,body});assert.equal(new Headers(init.headers).has('Authorization'),false);assert.equal(init.credentials,'omit');assert.equal(init.cache,'no-store');const respond=()=>url.pathname.endsWith('/sessions')?json(session):json(packet(s,body));return hook?hook({url,body},respond):respond();};container=document.createElement('div');document.body.append(container);root=createRoot(container);await act(async()=>root.render(React.createElement(Page,{study:s})));await flush();await flush();}
-async function dispose(){await act(async()=>root?.unmount());container?.remove();client.clearOperatorToken();await win.happyDOM.cancelAsync();}
+async function mount(value=study(),hook){s=value;requests=[];client.setOperatorToken('must-not-leak');globalThis.fetch=async(input,init={})=>{const url=new URL(String(input),'http://localhost');const body=JSON.parse(init.body||'{}');requests.push({url,init,body});assert.equal(new Headers(init.headers).has('Authorization'),false);assert.equal(init.credentials,'omit');assert.equal(init.cache,'no-store');const respond=()=>{if(url.pathname.endsWith('/sessions'))return json(session);if(url.pathname.endsWith('/close')){assert.equal(init.method,'POST');assert.equal(init.keepalive,true);assert.equal(new Headers(init.headers).get('X-Prediction-Lab-Token'),session.lab_token);assert.deepEqual(body,{expected_session_revision:session.session_revision});return json({status:'CLOSED'});}return json(packet(s,body));};return hook?hook({url,init,body},respond):respond();};container=document.createElement('div');document.body.append(container);root=createRoot(container);await act(async()=>root.render(React.createElement(Page,{study:s})));await flush();await flush();}
+async function dispose(){await act(async()=>root?.unmount());root=null;container?.remove();client.clearOperatorToken();await win.happyDOM.cancelAsync();}
 async function click(text){const button=[...container.querySelectorAll('button')].find(b=>b.textContent.trim()===text);assert.ok(button);await act(async()=>button.dispatchEvent(new MouseEvent('click',{bubbles:true})));await flush();await flush();}
 async function change(label,value){const node=container.querySelector(`[aria-label="${label}"]`);await act(async()=>{Object.getOwnPropertyDescriptor(Object.getPrototypeOf(node),'value').set.call(node,value);node.dispatchEvent(new Event('change',{bubbles:true}));});await flush();}
 
@@ -63,4 +64,15 @@ test('Missing daily origins are gaps in actual/prediction curves and residuals r
  assert.equal((actualPath.match(/M/g)||[]).length,2);assert.equal(actualPath.includes('L'),false);
  assert.match(container.textContent,/오차 0 기준/);
  }finally{await dispose();}
+});
+
+test('Long-term comparison releases a late-created empty session after unmount without querying a model',async()=>{
+ let releaseCreate;
+ try{await mount(study(),(request,respond)=>request.url.pathname.endsWith('/sessions')?new Promise(resolve=>{releaseCreate=()=>resolve(respond());}):respond());await click('선택 모델 실측 비교');assert.equal(requests[0].init.signal,undefined);await dispose();await act(async()=>releaseCreate());await flush();assert.equal(requests.filter(request=>request.url.pathname.endsWith('/compare')).length,0);assert.equal(requests.filter(request=>request.url.pathname.endsWith('/close')).length,1);
+ }finally{if(root)await dispose();}
+});
+
+test('Long-term comparison releases its reused capability once and StrictMode owns a fresh lifecycle',async()=>{
+ try{await mount();await act(async()=>root.render(React.createElement(React.StrictMode,null,React.createElement(Page,{study:s}))));await flush();await click('선택 모델 실측 비교');await change('장기 그래프 예측시간','14');await click('선택 모델 실측 비교');await dispose();await flush();assert.equal(requests.filter(request=>request.url.pathname.endsWith('/sessions')).length,1);assert.equal(requests.filter(request=>request.url.pathname.endsWith('/close')).length,1);
+ }finally{if(root)await dispose();}
 });

@@ -124,13 +124,15 @@ def context(month=None):
 
 
 def create_session():
+    from app.services.prediction_lab_lifecycle import active_session_limit
     with _LOCK:
+        maximum = active_session_limit()
         root=_path();root.mkdir(parents=True,exist_ok=True)
         active=0
         for file in root.glob('plab-*/session.json'):
             try:active+=datetime.fromisoformat(_read(file)['expires_at'])>datetime.now(timezone.utc)
             except (LabError,ValueError,KeyError):continue
-        if active>=32:raise LabError('LAB_SESSION_LIMIT',429)
+        if active>=maximum:raise LabError('LAB_SESSION_LIMIT',429)
         lab_id='plab-'+secrets.token_hex(16);token='prediction-lab-'+secrets.token_urlsafe(32)
         payload=dict(schema_version=VERSION,lab_id=lab_id,token_sha256=hashlib.sha256(token.encode()).hexdigest(),created_at=now(),expires_at=(datetime.now(timezone.utc)+timedelta(hours=24)).isoformat(),revision=1,runs=[],requests={})
         _save(_path(lab_id,'session.json'),payload)

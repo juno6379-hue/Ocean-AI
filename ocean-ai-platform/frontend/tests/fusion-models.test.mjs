@@ -41,6 +41,7 @@ async function mount(kind='SCALAR',mutate){
   if(url.pathname.endsWith('/fusion/campaigns'))return json({schema_version:'fusion-benchmark-1',campaigns:[c],markers});
   if(url.pathname.endsWith('/'+id))return json(c);
   if(url.pathname.endsWith('/sessions'))return json(session);
+  if(url.pathname.endsWith('/close'))return json({status:'CLOSED'});
   if(url.pathname.endsWith('/compare')){const v=comparison(c,body);if(mutate)mutate(v);return json(v);}
   throw new Error('Unexpected isolated request '+url.pathname);
  };
@@ -111,4 +112,15 @@ test('Circular plot starts a new phase after a real observation gap',()=>{
  const c=campaign('CIRCULAR'),body={split:'TEST',node_index:0,horizon_hours:1,model_ids:[c.models[0].model_id]},p=comparison(c,body);
  p.rows[1].origin_time='2026-02-03 00:00:00';p.rows[1].target_time='2026-02-03 01:00:00';
  const rows=contract.plotRows(p,'FIRST');assert.ok(Math.abs(rows[1].display_actual-1)<1e-10);
+});
+
+test('Validation-selected late STGCN remains in the default ten groups and thirty-seed limit',()=>{
+ const groups=[{group_id:'p',family:'Persistence',scope:'LOCAL',feature_set:'UNIVARIATE'}];
+ for(const scope of ['LOCAL','POOLED'])for(const feature_set of ['UNIVARIATE','MULTIVARIATE'])groups.push({group_id:`ridge-${scope}-${feature_set}`,family:'Ridge',scope,feature_set,parameters:{alpha:1}});
+ for(const family of ['TemporalGRU','TemporalCNN_NoGraph'])for(const scope of ['LOCAL','POOLED'])groups.push({group_id:`${family}-${scope}`,family,scope,feature_set:'MULTIVARIATE'});
+ groups.push({group_id:'gnn',family:'TemporalGNN',scope:'POOLED',feature_set:'MULTIVARIATE'},{group_id:'chosen-stgcn',family:'STGCN',scope:'POOLED',feature_set:'MULTIVARIATE'});
+ assert.equal(groups.length,11);
+ const selected=contract.defaultFusionGroups(groups,'chosen-stgcn');
+ assert.equal(selected[0],'chosen-stgcn');assert.ok(selected.includes('p'));assert.equal(selected.length,10);assert.ok(selected.length*3<=30);
+ assert.equal(new Set(selected).size,selected.length);
 });

@@ -132,6 +132,23 @@ def test_monthly_statistics_preserve_null_undefined_metrics():
     assert value['mae']==value['rmse']==value['bias']==0.
 
 
+@pytest.mark.parametrize('previous,expected',[(47,48),(49,49),(50,50)])
+def test_background_scalar_publication_preserves_newer_fusion_scope_and_results(evidence,tmp_path,previous,expected):
+    campaign,inventory,path,receipt=evidence;path.write_text(json.dumps(receipt))
+    summary,rows=publish.collect(campaign,inventory,tmp_path)
+    repo=tmp_path/'repo';docs=repo/'docs';docs.mkdir(parents=True)
+    (repo/'ocean-ai-platform/backend').mkdir(parents=True)
+    (docs/'README.md').write_text('fixture')
+    fusion={'independently_verified_campaigns':5,'report_sha256':'a'*64}
+    (docs/'current_status.json').write_text(json.dumps(dict(
+        scope=f'repository docs/01 through docs/{previous} plus operations recovery appendix85',
+        fusion_typed_spatial_comparison=fusion)))
+    publish.write_publication(repo,summary,rows,inventory)
+    current=json.loads((docs/'current_status.json').read_bytes())
+    assert f'through docs/{expected}'in current['scope']
+    assert current['fusion_typed_spatial_comparison']==fusion
+
+
 def test_months_use_target_time_common_population_and_never_reselect_on_test(evidence,tmp_path):
     campaign,_,_,_=evidence;job=campaign['jobs'][0]
     folder=tmp_path/campaign['campaign_id']/job['job_id'];folder.mkdir(parents=True)

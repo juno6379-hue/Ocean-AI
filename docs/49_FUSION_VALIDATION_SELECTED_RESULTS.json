@@ -1,0 +1,508 @@
+{
+  "schema_version": "root-independent-selected-fusion-review-1",
+  "status": "PASS",
+  "as_of": "2026-12-09T14:55:07.888467+00:00",
+  "verifier_source_sha256": "db012e8d372a20deb764c9373ef01a7bd150debd3a3558fceb69fab019565cc5",
+  "cases": [
+    {
+      "campaign_id": "fusion-0424cecdc4bb1b44f066c42a",
+      "report_sha256": "a6298b07b1a682c0761d4a4b876c2ad3d98ff12008a4d3ad18c1f8d0860c95a5",
+      "selector_sha256": "db0d600b4b60696d55fca61f903c31e51c940c0c1238708d82cc4f282fa6171c",
+      "comparison_sha256": "a1bf27672f5b9addade1462507417e923b805eb76eb2e1314dc28cb4d5b7f67d",
+      "reliability_sha256": "6624da9f55046cc838b4514bdfc4b00bc1c7a4774a91b0edb4ecc6cc93497283",
+      "test_origins": 624,
+      "models": 132,
+      "artifacts": 252
+    },
+    {
+      "campaign_id": "fusion-045e39d3347137daae90d4b5",
+      "report_sha256": "13b5051f44c284754278b9e9c56071cf36bd44e2500acc1d9fd1efee6d2e98fe",
+      "selector_sha256": "44aaa68199274f944637ddbe104f763c51f59d13a8344e94bae5911f6b9997e6",
+      "comparison_sha256": "044a35175fd9efa810290a3d2d09dc6dee80327a5a7ef9a836176acd45aad6e9",
+      "reliability_sha256": "b2449ebdd7055e1d67dbdf2029168db35bb0e9c7fb79edcc1ab122608591ee0f",
+      "test_origins": 624,
+      "models": 132,
+      "artifacts": 252
+    },
+    {
+      "campaign_id": "fusion-13dff8e43bf2972e29cb041c",
+      "report_sha256": "78b5b1119696eef75a2c511c456ca914e080bb7c1ffca378e8913efca550e98f",
+      "selector_sha256": "455bd56662802b61d5129cd148eccbaea0859888c6516c05b6611894e140389a",
+      "comparison_sha256": "04bef99030ba861e48c23b9686d80324fa707615be51b5309f8de8e09845029f",
+      "reliability_sha256": "36392377f7f0d9749d3b9050dedc2a935c32a0c20e1abae15a6534caeff59129",
+      "test_origins": 624,
+      "models": 132,
+      "artifacts": 252
+    },
+    {
+      "campaign_id": "fusion-b8bb720ecc81174871e4ff8a",
+      "report_sha256": "e3d0b9e29d75d47ee879f51f7bd9b590f58e442da6c8bc207335904d7e90b8f1",
+      "selector_sha256": "0922888544727bf44f86111569b062365a628c638257678c1300e2d00b436539",
+      "comparison_sha256": "bd791f3da22284b0a15b9e34cdb1f561e8c1a38474bef5c362519c8b0780a6d0",
+      "reliability_sha256": "7e62abd2d71231cc5a342797fb7cb53e3f63f3ad1fe1632d01a9aaeaf5b5fdb0",
+      "test_origins": 624,
+      "models": 132,
+      "artifacts": 252
+    },
+    {
+      "campaign_id": "fusion-bc3cec6d022d376b5da95748",
+      "report_sha256": "dbba54caab8cc7b3c6074a9c3c916d0e4e4f64464c85ef1b1b190e23cefaf558",
+      "selector_sha256": "4d8766eb21ca7ab03d2c86c129fcf275c3161c6c6f83bd506551c863c1a03a69",
+      "comparison_sha256": "eeef4934f79d6748e5c02dcbe59168a2fa30db55746646f638c1d26fd9e8e218",
+      "reliability_sha256": "ecbf0fab88b817721fe32ee5626569f3271a083d7a8e5ee4fa4861c19264c269",
+      "test_origins": 624,
+      "models": 132,
+      "artifacts": 252
+    }
+  ],
+  "rows": [
+    {
+      "campaign_id": "fusion-0424cecdc4bb1b44f066c42a",
+      "dataset_id": "fusion-6ffe94e025a0c8181631d359",
+      "target_type": "SCALAR",
+      "target_components": [
+        "SALINITY"
+      ],
+      "horizon_minutes": 60,
+      "selected_group_id": "fg-5154e004afa77e6392145701",
+      "family": "Persistence",
+      "scope": "LOCAL",
+      "feature_set": "MULTIVARIATE",
+      "parameters": {},
+      "validation_mae": 0.5134446911676743,
+      "test_mae": 0.10789360754985772,
+      "test_macro_rmse": 0.1692148232768061,
+      "persistence_macro_rmse": 0.1692148232768061,
+      "skill_vs_persistence": 0.0,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 0.0,
+        "low": 0.0,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "NO_CLEAR_DIFFERENCE_WITHIN_FIXED_TEST",
+      "report_sha256": "a6298b07b1a682c0761d4a4b876c2ad3d98ff12008a4d3ad18c1f8d0860c95a5"
+    },
+    {
+      "campaign_id": "fusion-0424cecdc4bb1b44f066c42a",
+      "dataset_id": "fusion-6ffe94e025a0c8181631d359",
+      "target_type": "SCALAR",
+      "target_components": [
+        "SALINITY"
+      ],
+      "horizon_minutes": 360,
+      "selected_group_id": "fg-1ed9640839531316727187d5",
+      "family": "iTransformer",
+      "scope": "LOCAL",
+      "feature_set": "UNIVARIATE",
+      "parameters": {},
+      "validation_mae": 0.7377955025202857,
+      "test_mae": 0.3428194071030562,
+      "test_macro_rmse": 0.47348228733029113,
+      "persistence_macro_rmse": 0.4147985799041692,
+      "skill_vs_persistence": -0.1414751888487169,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": -0.03197953776081122,
+        "low": -0.0898617632703757,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_WORSE_WITHIN_FIXED_TEST",
+      "report_sha256": "a6298b07b1a682c0761d4a4b876c2ad3d98ff12008a4d3ad18c1f8d0860c95a5"
+    },
+    {
+      "campaign_id": "fusion-0424cecdc4bb1b44f066c42a",
+      "dataset_id": "fusion-6ffe94e025a0c8181631d359",
+      "target_type": "SCALAR",
+      "target_components": [
+        "SALINITY"
+      ],
+      "horizon_minutes": 1440,
+      "selected_group_id": "fg-2d6f1efa8167cfaee7572312",
+      "family": "iTransformer",
+      "scope": "POOLED",
+      "feature_set": "UNIVARIATE",
+      "parameters": {},
+      "validation_mae": 0.9180841645228869,
+      "test_mae": 0.46319953195608643,
+      "test_macro_rmse": 0.8363819246117963,
+      "persistence_macro_rmse": 0.8093189159066729,
+      "skill_vs_persistence": -0.03343923906042012,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": -0.0025388798913545305,
+        "low": -0.06482791360473424,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_WORSE_WITHIN_FIXED_TEST",
+      "report_sha256": "a6298b07b1a682c0761d4a4b876c2ad3d98ff12008a4d3ad18c1f8d0860c95a5"
+    },
+    {
+      "campaign_id": "fusion-045e39d3347137daae90d4b5",
+      "dataset_id": "fusion-f7690dfe62839409a18354db",
+      "target_type": "SCALAR",
+      "target_components": [
+        "CURRENT_SPEED"
+      ],
+      "horizon_minutes": 60,
+      "selected_group_id": "fg-6ae0cfe5b9a523e64f67dc63",
+      "family": "Ridge",
+      "scope": "LOCAL",
+      "feature_set": "UNIVARIATE",
+      "parameters": {
+        "alpha": 0.1
+      },
+      "validation_mae": 4.600249183727715,
+      "test_mae": 4.011109892857688,
+      "test_macro_rmse": 5.949290744983425,
+      "persistence_macro_rmse": 8.758867362454133,
+      "skill_vs_persistence": 0.32076939873690447,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 3.242440536918829,
+        "low": 2.480332097857314,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "13b5051f44c284754278b9e9c56071cf36bd44e2500acc1d9fd1efee6d2e98fe"
+    },
+    {
+      "campaign_id": "fusion-045e39d3347137daae90d4b5",
+      "dataset_id": "fusion-f7690dfe62839409a18354db",
+      "target_type": "SCALAR",
+      "target_components": [
+        "CURRENT_SPEED"
+      ],
+      "horizon_minutes": 360,
+      "selected_group_id": "fg-e6fbdb648eea2d094ee4a282",
+      "family": "iTransformer",
+      "scope": "LOCAL",
+      "feature_set": "MULTIVARIATE",
+      "parameters": {},
+      "validation_mae": 8.14317892751549,
+      "test_mae": 6.894526456082679,
+      "test_macro_rmse": 9.626285515637129,
+      "persistence_macro_rmse": 15.930818416199909,
+      "skill_vs_persistence": 0.3957444455051823,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 7.671837077586374,
+        "low": 4.8540793656254095,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "13b5051f44c284754278b9e9c56071cf36bd44e2500acc1d9fd1efee6d2e98fe"
+    },
+    {
+      "campaign_id": "fusion-045e39d3347137daae90d4b5",
+      "dataset_id": "fusion-f7690dfe62839409a18354db",
+      "target_type": "SCALAR",
+      "target_components": [
+        "CURRENT_SPEED"
+      ],
+      "horizon_minutes": 1440,
+      "selected_group_id": "fg-ea17699acabd7e592f5a4ce3",
+      "family": "TemporalGRU",
+      "scope": "LOCAL",
+      "feature_set": "UNIVARIATE",
+      "parameters": {},
+      "validation_mae": 8.63257469775901,
+      "test_mae": 7.381551351746326,
+      "test_macro_rmse": 10.19528971612648,
+      "persistence_macro_rmse": 13.17287209394943,
+      "skill_vs_persistence": 0.22603896527550849,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 3.3228883180036233,
+        "low": 2.609390874494836,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "13b5051f44c284754278b9e9c56071cf36bd44e2500acc1d9fd1efee6d2e98fe"
+    },
+    {
+      "campaign_id": "fusion-13dff8e43bf2972e29cb041c",
+      "dataset_id": "fusion-1b839c50be537f91d8c91d8a",
+      "target_type": "SCALAR",
+      "target_components": [
+        "WATER_TEMP"
+      ],
+      "horizon_minutes": 60,
+      "selected_group_id": "fg-b4657334429d26deeec86ea2",
+      "family": "Ridge",
+      "scope": "POOLED",
+      "feature_set": "UNIVARIATE",
+      "parameters": {
+        "alpha": 0.1
+      },
+      "validation_mae": 0.16772037946654558,
+      "test_mae": 0.09573755174315664,
+      "test_macro_rmse": 0.17025644341751436,
+      "persistence_macro_rmse": 0.1738455841081896,
+      "skill_vs_persistence": 0.020645567208894988,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 0.00769357703773388,
+        "low": -0.0004269785891534691,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "NO_CLEAR_DIFFERENCE_WITHIN_FIXED_TEST",
+      "report_sha256": "78b5b1119696eef75a2c511c456ca914e080bb7c1ffca378e8913efca550e98f"
+    },
+    {
+      "campaign_id": "fusion-13dff8e43bf2972e29cb041c",
+      "dataset_id": "fusion-1b839c50be537f91d8c91d8a",
+      "target_type": "SCALAR",
+      "target_components": [
+        "WATER_TEMP"
+      ],
+      "horizon_minutes": 360,
+      "selected_group_id": "fg-ab0fc856ec5f525e97ab6ec7",
+      "family": "Ridge",
+      "scope": "LOCAL",
+      "feature_set": "UNIVARIATE",
+      "parameters": {
+        "alpha": 1.0
+      },
+      "validation_mae": 0.4251999892840185,
+      "test_mae": 0.2486295276586472,
+      "test_macro_rmse": 0.3936654838006456,
+      "persistence_macro_rmse": 0.43501494703407906,
+      "skill_vs_persistence": 0.09505297120329559,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 0.07078234037822105,
+        "low": 0.013733263294952803,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "78b5b1119696eef75a2c511c456ca914e080bb7c1ffca378e8913efca550e98f"
+    },
+    {
+      "campaign_id": "fusion-13dff8e43bf2972e29cb041c",
+      "dataset_id": "fusion-1b839c50be537f91d8c91d8a",
+      "target_type": "SCALAR",
+      "target_components": [
+        "WATER_TEMP"
+      ],
+      "horizon_minutes": 1440,
+      "selected_group_id": "fg-5dee061803de9e7cf8b87df2",
+      "family": "TemporalGRU",
+      "scope": "POOLED",
+      "feature_set": "UNIVARIATE",
+      "parameters": {},
+      "validation_mae": 0.592196484900819,
+      "test_mae": 0.36161642635003566,
+      "test_macro_rmse": 0.564110292772575,
+      "persistence_macro_rmse": 0.5710764198435747,
+      "skill_vs_persistence": 0.01219823972579337,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 0.010832055021467935,
+        "low": 0.002829746927011948,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "78b5b1119696eef75a2c511c456ca914e080bb7c1ffca378e8913efca550e98f"
+    },
+    {
+      "campaign_id": "fusion-b8bb720ecc81174871e4ff8a",
+      "dataset_id": "fusion-4d2427329f0b56282e69a7bc",
+      "target_type": "VECTOR",
+      "target_components": [
+        "CURRENT_NUMERIC_X",
+        "CURRENT_NUMERIC_Y"
+      ],
+      "horizon_minutes": 60,
+      "selected_group_id": "fg-2c9c7278c7198831eafcbcfc",
+      "family": "Ridge",
+      "scope": "LOCAL",
+      "feature_set": "UNIVARIATE",
+      "parameters": {
+        "alpha": 10.0
+      },
+      "validation_mae": 5.635639228111558,
+      "test_mae": 4.97861323484598,
+      "test_macro_rmse": 7.159890307641518,
+      "persistence_macro_rmse": 11.296734072715928,
+      "skill_vs_persistence": 0.36619820723812446,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 4.6361609793106675,
+        "low": 3.738448570009175,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "e3d0b9e29d75d47ee879f51f7bd9b590f58e442da6c8bc207335904d7e90b8f1"
+    },
+    {
+      "campaign_id": "fusion-b8bb720ecc81174871e4ff8a",
+      "dataset_id": "fusion-4d2427329f0b56282e69a7bc",
+      "target_type": "VECTOR",
+      "target_components": [
+        "CURRENT_NUMERIC_X",
+        "CURRENT_NUMERIC_Y"
+      ],
+      "horizon_minutes": 360,
+      "selected_group_id": "fg-2c9c7278c7198831eafcbcfc",
+      "family": "Ridge",
+      "scope": "LOCAL",
+      "feature_set": "UNIVARIATE",
+      "parameters": {
+        "alpha": 10.0
+      },
+      "validation_mae": 11.1204439998568,
+      "test_mae": 9.30507432772463,
+      "test_macro_rmse": 12.522793807316047,
+      "persistence_macro_rmse": 38.70893826073123,
+      "skill_vs_persistence": 0.6764883158776805,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 29.567910514739435,
+        "low": 22.593960830346106,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "e3d0b9e29d75d47ee879f51f7bd9b590f58e442da6c8bc207335904d7e90b8f1"
+    },
+    {
+      "campaign_id": "fusion-b8bb720ecc81174871e4ff8a",
+      "dataset_id": "fusion-4d2427329f0b56282e69a7bc",
+      "target_type": "VECTOR",
+      "target_components": [
+        "CURRENT_NUMERIC_X",
+        "CURRENT_NUMERIC_Y"
+      ],
+      "horizon_minutes": 1440,
+      "selected_group_id": "fg-ea17699acabd7e592f5a4ce3",
+      "family": "TemporalGRU",
+      "scope": "LOCAL",
+      "feature_set": "UNIVARIATE",
+      "parameters": {},
+      "validation_mae": 12.111978751051488,
+      "test_mae": 10.263675358655941,
+      "test_macro_rmse": 13.667253672276836,
+      "persistence_macro_rmse": 17.50457821997477,
+      "skill_vs_persistence": 0.21921833816704595,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 4.382252355532535,
+        "low": 3.346993606375058,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "e3d0b9e29d75d47ee879f51f7bd9b590f58e442da6c8bc207335904d7e90b8f1"
+    },
+    {
+      "campaign_id": "fusion-bc3cec6d022d376b5da95748",
+      "dataset_id": "fusion-a7b273f322f0b976d2009e89",
+      "target_type": "CIRCULAR",
+      "target_components": [
+        "CURRENT_DIRECT_sin",
+        "CURRENT_DIRECT_cos"
+      ],
+      "horizon_minutes": 60,
+      "selected_group_id": "fg-f9d56f1f8f1d865121cf9145",
+      "family": "HistGradientBoosting",
+      "scope": "POOLED",
+      "feature_set": "MULTIVARIATE",
+      "parameters": {},
+      "validation_mae": 16.383932540311978,
+      "test_mae": 17.003782395938618,
+      "test_macro_rmse": 30.451182465555135,
+      "persistence_macro_rmse": 41.98460831628913,
+      "skill_vs_persistence": 0.274706048555877,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 13.72693882396368,
+        "low": 9.437396679835166,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "dbba54caab8cc7b3c6074a9c3c916d0e4e4f64464c85ef1b1b190e23cefaf558"
+    },
+    {
+      "campaign_id": "fusion-bc3cec6d022d376b5da95748",
+      "dataset_id": "fusion-a7b273f322f0b976d2009e89",
+      "target_type": "CIRCULAR",
+      "target_components": [
+        "CURRENT_DIRECT_sin",
+        "CURRENT_DIRECT_cos"
+      ],
+      "horizon_minutes": 360,
+      "selected_group_id": "fg-ec553f9bfed18689352763d7",
+      "family": "HistGradientBoosting",
+      "scope": "LOCAL",
+      "feature_set": "MULTIVARIATE",
+      "parameters": {},
+      "validation_mae": 33.74158516552799,
+      "test_mae": 31.98735507586885,
+      "test_macro_rmse": 50.70938433777598,
+      "persistence_macro_rmse": 114.22990113658946,
+      "skill_vs_persistence": 0.5560760901198658,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 69.77110001233666,
+        "low": 57.222502774488085,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "dbba54caab8cc7b3c6074a9c3c916d0e4e4f64464c85ef1b1b190e23cefaf558"
+    },
+    {
+      "campaign_id": "fusion-bc3cec6d022d376b5da95748",
+      "dataset_id": "fusion-a7b273f322f0b976d2009e89",
+      "target_type": "CIRCULAR",
+      "target_components": [
+        "CURRENT_DIRECT_sin",
+        "CURRENT_DIRECT_cos"
+      ],
+      "horizon_minutes": 1440,
+      "selected_group_id": "fg-3d890956da3ad74770013228",
+      "family": "LSTM",
+      "scope": "LOCAL",
+      "feature_set": "MULTIVARIATE",
+      "parameters": {},
+      "validation_mae": 40.7313150651469,
+      "test_mae": 40.56247727867403,
+      "test_macro_rmse": 59.71314334892512,
+      "persistence_macro_rmse": 66.21104063951249,
+      "skill_vs_persistence": 0.09813918083489004,
+      "improvement_interval": {
+        "confidence_level": 0.95,
+        "finite_replicates": 2000,
+        "high": 8.64249128881121,
+        "low": 4.6359063846083455,
+        "method": "PAIRED_CALENDAR_CLUSTER_PERCENTILE"
+      },
+      "interpretation": "SUPPORTED_IMPROVEMENT_WITHIN_FIXED_TEST",
+      "report_sha256": "dbba54caab8cc7b3c6074a9c3c916d0e4e4f64464c85ef1b1b190e23cefaf558"
+    }
+  ],
+  "numeric_comparisons": 105,
+  "full_origin_seed_node_error_evaluations": 345870,
+  "max_abs_difference": 2.4868995751603507e-14,
+  "all_five_origin_target_populations_identical": true,
+  "test_reselection": false,
+  "fits_performed": 0,
+  "model_weights_modified": false,
+  "statistic": "MEAN_OF_PER_SEED_PER_NODE_RMSE_NOT_RMSE_OF_ENSEMBLE_PREDICTION",
+  "limits": [
+    "Point estimates and Validation-only choices checked independently; CI resampling is independently audited by agents A and C.",
+    "Historical raw numeric development scope; no project-wide fresh-blind or physical-unit approval claim."
+  ]
+}

@@ -1,0 +1,2337 @@
+{
+  "schema_version": "scalar-test-exposure-postrelease-checkpoint-1",
+  "status": "METADATA_ONLY_KNOWN_EXPOSURE_CHECKPOINT",
+  "checkpoint_started_at_utc": "2026-12-09T15:14:40.791542+00:00",
+  "checkpoint_finished_at_utc": "2026-12-09T15:14:48.451274+00:00",
+  "scalar_campaign": "abench-cfd91632443e8f568bea44c9",
+  "scalar_plan_sha256": "cfd91632443e8f568bea44c9c7ef4e3abd35bdc7b9243cfb4ac6cfbdf9e86ae0",
+  "preserved_pretest_audit": {
+    "name": "independent-global-test-exposure-limitation.json",
+    "sha256": "5a22c4e41a7df55690ca47cebeed651f5a46c61b17b464c49c4fb0df7429e8a2",
+    "as_of_utc": "2026-12-09T13:32:21.167892+00:00",
+    "completed_reports_then": 24,
+    "exact_links_then": 10
+  },
+  "scalar_completed_reports_now": 43,
+  "report_count_delta_since_pretest_snapshot": 19,
+  "scalar_source_counts": {
+    "GD_OBS_BU": 41,
+    "GD_OBS_ST_MONTHLY": 2
+  },
+  "scalar_item_counts": {
+    "WATER_TEMP": 4,
+    "SIGNIFI_WAVE_HEIGHT": 3,
+    "CURRENT_SPEED": 6,
+    "MAX_WAVE_HEIGHT": 3,
+    "SIGNIFI_WAVE_PERIOD": 3,
+    "MAX_WAVE_PERIOD": 3,
+    "AIR_TEMP": 3,
+    "ELECT_CONDUCT": 5,
+    "AIR_PRES": 3,
+    "SALINITY": 6,
+    "MAX_WIND_SPEED": 2,
+    "WIND_SPEED": 2
+  },
+  "scalar_reports": [
+    {
+      "job_id": "channel-08d926b0ff2f96c242f8",
+      "report_sha256": "96e55b5f339d8995c3277c661ba615ff9d5f411502fdc9d094fe603686ef4eb5",
+      "test_snapshot_sha256": "36b0ae790f9f610cf2a7dc46f3c0a9d8672bd4c78807db7050aa601942a294bb",
+      "membership_sha256": "37d2bedadc1b14100be491698b51ec4ec23a805479ec150811aacd131c5e084b",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "WATER_TEMP",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "41890430fc8b7bc29319f6ce474b5d588dec71d31499782ab7b9398c3e0ec5be",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:47:07.820413+00:00",
+      "test_origins": 695,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-0b30112c24ee4c4a4bfe",
+      "report_sha256": "6b4b86867f4b517265ae4cbee6d6307e8f6a8c7cd5ca4c2bd588f7e172e0efcd",
+      "test_snapshot_sha256": "e08f7a944238cc3efa78b690f47b4e38c040fb0b1068895a05d8b5d3f4de2f62",
+      "membership_sha256": "63f567023a3f7adcb58106a2178a0cee6ab76f6695caa3f13bdcd5a001edfb02",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "SIGNIFI_WAVE_HEIGHT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "1217dc92853499ae4a4722b8aba64583535779ce52a2252a169e0ddbf9b7d794",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T12:00:05.821672+00:00",
+      "test_origins": 702,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-132d143a7cbfb4f7ef24",
+      "report_sha256": "a8d5ee7084e9a366d573a24c51df32f0ca12162c46d78c28bdd492863fafd52b",
+      "test_snapshot_sha256": "8f03081487a8ff31895e2c6e0a70d520171e32b55958ae187035c4f00a317838",
+      "membership_sha256": "ee8989f20928ce02543db9dd7ec72f27b49efdbe847505d2d860de82be54262c",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "c101d2c4e4dc9b8b0495ce84c91cc9e0734b5f28fc22aa4945a76b73278865cd",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T11:31:31.585087+00:00",
+      "test_origins": 701,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-1c0c142af966f7b877bb",
+      "report_sha256": "fb0b682a8c74b2aa9565c34252d85167beb5a7e57db97d144c91254f570585b1",
+      "test_snapshot_sha256": "200da6b57d269aebc200ab0682b3e806838e0610482a5ab4261274c3d91a9c07",
+      "membership_sha256": "f5ed7743ebf4e25b9f1d51f05e06410d3b47efe5fc71d8f5f8090d6d6d07b389",
+      "source": "GD_OBS_BU",
+      "station": "TW_0080",
+      "item": "MAX_WAVE_HEIGHT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "d69f0344ef642b5a40185f523300ab1ca1587f58356254cc77ba3de8cf907b10",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T14:18:42.164608+00:00",
+      "test_origins": 626,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-1f84209fbd512addc183",
+      "report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+      "test_snapshot_sha256": "2a8bfd95e0d33055259814414924cf371101057d965d93668a4d3b17d21d5339",
+      "membership_sha256": "91af00c0d6a60aac1010633502945175c49e3a1340699d59b9f8f7f8c06f5bdc",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "30b3400294ebd086d2a0e395bdc951a4ba188b2ab3e903fc048b85d5053910b7",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T11:07:04.823968+00:00",
+      "test_origins": 695,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-28abebf390e6c322d261",
+      "report_sha256": "e954803ec2ab88f183a767f497c0f4d7920b811caa08fe9033f94af5ff21b026",
+      "test_snapshot_sha256": "e8ffe829d15889e39807a32d6cc48328271764b48150378e368158a80b359a3a",
+      "membership_sha256": "055d2e379615e4aea0f6e723e1dda76546821b2001d00bcb3e278ffc391d7ea1",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "SIGNIFI_WAVE_PERIOD",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "ea0ec12e96e4766b65b29ff6132ac4814a788fc08ef961c62966da10de754dc8",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:43:49.832082+00:00",
+      "test_origins": 699,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-298cceeb0a2ce6d3f18b",
+      "report_sha256": "3d60b6ba754d785008a80e7ee0d66db58947e3c333a948d193cf323037224c00",
+      "test_snapshot_sha256": "8a9d29d1a591653e8019be09f8cfacf9f1d16ef3672d8d34251c1bb1234d38a8",
+      "membership_sha256": "b1de76b3a5f8810740b0343af74a773fcb55a94be0667a1c12f970cbc7d1b709",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "MAX_WAVE_PERIOD",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "d7bd0077cd4d6decac6c2a21213aac24f76bad94caec8e4497b65ee8cc3e92b4",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:24:30.667778+00:00",
+      "test_origins": 699,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-2d05f5ab7cd09447f73d",
+      "report_sha256": "282c6e1d52588407d3b7376b9d193ae6ca7e7447f14c17c22b4c15b4bfe529c7",
+      "test_snapshot_sha256": "141eaa5bd7dfbfbafc15829fd45b91fa58f339a0512ef7867715d8e58159f2e0",
+      "membership_sha256": "674aaab117057279be5467dd60217420bf45a708ab676a2cc9f91824f257c39d",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "AIR_TEMP",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "d64dc8de71c2a1f44c8f66dc12ff670cc7e6ce579157940b1ef32ef7bda7afa6",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T11:29:04.608184+00:00",
+      "test_origins": 707,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-3db5ee1305860b8b6133",
+      "report_sha256": "9fb4e47241a4f8b7aeb3f6a7988ebb93474f520306a6d32a15e1f38842f71e56",
+      "test_snapshot_sha256": "85ae191356e7f3777dcf67aadcaf722517ba71ee2c0f848431c085cc0e847e73",
+      "membership_sha256": "55ef9718083c744329896d0e83139e661dcae18901fd85d023b28d802bb6e724",
+      "source": "GD_OBS_ST_MONTHLY",
+      "station": "DT_0001",
+      "item": "WATER_TEMP",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "15b16b0604515f434a579ced16c2cf0df82b472b4a89d9a0d3d6ea15ba1d0a04",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T10:52:01.728937+00:00",
+      "test_origins": 720,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-3f7c6b7432cc36a956bf",
+      "report_sha256": "a08bbe8a2932477dc6c5e3e4cf7e4663e2cd1aabbfb609e93016ac74408a91f0",
+      "test_snapshot_sha256": "7d307ae752d388d482a89ebb1c659b6d2380b4688b844e20397da54a67830e73",
+      "membership_sha256": "324ab6e0a892e08d065fd3fbc9ea34dd567ff35d96ade302f88a1f18c014cf4e",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "AIR_TEMP",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "0c08a2ba25ebf828b6ec1a7360537e4ceb3b2d0f4dbe3aea07bb4acc6bf5ba72",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:14:12.308315+00:00",
+      "test_origins": 699,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-3faff447cc566302f92b",
+      "report_sha256": "b541c547cab2b8c2e6196a4d91f490c2147b88aa17c749d43d05db3e246c46ca",
+      "test_snapshot_sha256": "ca1af64c7fb4311153737d7d220c485fa069c85c2cff07522862b6bbadd0f1c7",
+      "membership_sha256": "8bd67250d9dd11e8c4ab1f7b36cd233f459872b371b03bb79002130f9af07cdb",
+      "source": "GD_OBS_BU",
+      "station": "TW_0081",
+      "item": "ELECT_CONDUCT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "848a7ee28ed7f9b58c8cc3fd3717e6cf9998049f3ec9531dc1d81043dfb93f68",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T15:11:34.701104+00:00",
+      "test_origins": 633,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-4d0883383f58b0dd1ded",
+      "report_sha256": "2e57a96fc13ea72089c98cd009d2930a98c4f667e809a84e86f647fdccaccbb5",
+      "test_snapshot_sha256": "0e77e182551832878db872cd3511ab36266e37b1f1a131c7f7c4a43e9f1c31b0",
+      "membership_sha256": "41349363c7d040acd56dd509fd5579557eadf84148e3a35ae2bf8ea3cb85f345",
+      "source": "GD_OBS_BU",
+      "station": "TW_0080",
+      "item": "ELECT_CONDUCT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "989090a22594f8c7f43554edc66bee001c9655925e6424ad5bd50831f36f44ea",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T14:15:39.638397+00:00",
+      "test_origins": 626,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-56de5f691c69f2f194ff",
+      "report_sha256": "5a45ae3ce92fa95b6382416959284c5e41996fe39776e6fd9409aa339b27a8c3",
+      "test_snapshot_sha256": "ee5932b0bf3617e75324dad87134be15070b2b09ed8a3180957b47f7c2040334",
+      "membership_sha256": "ef4ef6941cf6b15df170675c8ecbe6d20c37c13e00a03bc648999c387bb2e04a",
+      "source": "GD_OBS_BU",
+      "station": "TW_0081",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "f08ba85e75be5abafea6010ecf1554666e296d5500f56ba86a0ffc6050aff3f4",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T15:08:20.030033+00:00",
+      "test_origins": 633,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-67ae64c341a40e697bfd",
+      "report_sha256": "c78b4a17d3cb636bc2e17f54a59fdc5360d86016282693416e280ee798ce0374",
+      "test_snapshot_sha256": "a1844321aaf87e39e215efc88befb911d7343c172a393c8650e723070c4abce1",
+      "membership_sha256": "a0c3bec80fb641662d842bbc10204ca3961f8cd1f14f64ff3c4cf03913995b14",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "ELECT_CONDUCT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "a9fa395487c0340afab8adf5501b1e9f11217df8c62ca399e517525b52b78992",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:17:59.992664+00:00",
+      "test_origins": 695,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-765853379ba1b23a7f0f",
+      "report_sha256": "2d9299f09df4cced1282fe229ddb22ca33f2d34f42a88396e634b3b0b3847f9e",
+      "test_snapshot_sha256": "5b0ee3e2bb651ce041f006264fbbe033e178368bc27fb8e4d89b3ef249dc19d6",
+      "membership_sha256": "bb0edce3e0c009c0a1b892660b6adad6563bd59da8028ca72011c1c067fd509a",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "ELECT_CONDUCT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "7bb10f420fb5fbb8f89dc3059e7ffaf82dada95e96864b9eac7ecb497b174f62",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T11:34:32.368417+00:00",
+      "test_origins": 701,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-79f38410c504a05dcbf7",
+      "report_sha256": "e69960a5dc26ef7424dc8f0fd11b5c8c2bcb280fd9b883908902b16df271e7f4",
+      "test_snapshot_sha256": "48434f6073d672b705b0bf3429ced6ac6f58af676c0f1e33db049d0e16e5ed2b",
+      "membership_sha256": "b36162782a511ff1e0e9d9cd5978355887f789d503c4e98fc7d24ea7d1487b30",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "MAX_WAVE_HEIGHT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "133e3fed746ebd8c7a21c285482699f9e1f077bfe40f4add31c82de2943232e4",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:20:23.082106+00:00",
+      "test_origins": 699,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-7bb3d733b45e30062af9",
+      "report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+      "test_snapshot_sha256": "2fe513f83f86a0e463fefa6a2b4b46ca31d8a40a46a0fc097b1385e0635f3e55",
+      "membership_sha256": "3d661db33a4285f7f5914fbeaa91a6b32a5b6ce17c6552d19d08ffedd8d4abbc",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "AIR_PRES",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "04b93e85927e2efddeb69fd2bd98738a3f9d5029ad01dd8e36463413e041aace",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:01:57.682802+00:00",
+      "test_origins": 699,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-7be49b1111bb41d1885e",
+      "report_sha256": "a62952e40c57c49872923ef229ac4ac04846fab1d9364b98ecb9702d42bfb72a",
+      "test_snapshot_sha256": "ea1cab91eee4c48d56429a6d5324028adda1976c5a1b3dad3264fb673d3a02ca",
+      "membership_sha256": "4f4569c39353b9ae5045875e1d38913a4f1953b330900fbc959f455ebb5a153b",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "WATER_TEMP",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "8f76219eadc825456c1611358fe4f079fb6ffeb0839cfa8f975151a167f30a60",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T12:14:33.563787+00:00",
+      "test_origins": 701,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-81087b7e13ffeb941242",
+      "report_sha256": "d2b0600c4c10a41b4545ceb3b841325a6d503cc84767b7f41762d12a0304b870",
+      "test_snapshot_sha256": "3440f6dee7cee5f658fd5203c4458f7049d40e7ad64f50d7002cbdf3eaadbde1",
+      "membership_sha256": "fb4b37de22032f970f7136cf4bf239d094f82a257a70372055e3b582b86f792f",
+      "source": "GD_OBS_BU",
+      "station": "TW_0080",
+      "item": "SIGNIFI_WAVE_PERIOD",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "981f9d21cf5d9920546d76886f302c1902cd281e0b129689fa2140007dde0132",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T14:35:47.134069+00:00",
+      "test_origins": 626,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-85cd4b58ce2629717cc9",
+      "report_sha256": "69bb0745d9f35d1112612df5affd62db6483a0b96eba48f2d6ec9abbb2047923",
+      "test_snapshot_sha256": "b011537cef9f8eb1cea6749a278c7eb0786e168c725290b7ce446c8f5709fe9b",
+      "membership_sha256": "1ba93fe2ec140d6c489d1e0854ca097806ca007061c0198ff7bdaa8b200e1781",
+      "source": "GD_OBS_BU",
+      "station": "TW_0080",
+      "item": "SALINITY",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "c078bb929b428f75043d1c9c9eb2b5e39c2902a7763a26a5eec17481a845ac84",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T14:28:20.991617+00:00",
+      "test_origins": 626,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-90702025511331d41160",
+      "report_sha256": "6440d6fac028a3ea6d414e516c75780b1347e3c8c25e0760b27e43b8a17281e0",
+      "test_snapshot_sha256": "8e0c530ab054cda5d63e64615ff0b1fc5d6dff3dc2989e9ff4bc7f1ddc1d8015",
+      "membership_sha256": "32090785bb4b319853c4f6a51353a55b4042234523a45c6dff3d23ba0f4b59cd",
+      "source": "GD_OBS_BU",
+      "station": "TW_0080",
+      "item": "SIGNIFI_WAVE_HEIGHT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "30deace05a95508c4ae87f57bf4488d4d7bd346a192632515a7b5ea8b79d4dc8",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T14:31:21.049984+00:00",
+      "test_origins": 626,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-99b87610d5cc3501de3a",
+      "report_sha256": "e5dde5ee93bf3448cd1e68b5318ea8c8d46d6f554ee292d2f8997e1ee00bdef4",
+      "test_snapshot_sha256": "0c30cd158b8146b118b308cf9d5beb634edc060defb916519a0903db692da035",
+      "membership_sha256": "04d99550d7978539b5c6870e39dbdfcd557445aeed47198a26546f4172ad0af0",
+      "source": "GD_OBS_BU",
+      "station": "TW_0070",
+      "item": "ELECT_CONDUCT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "5d5053a14a68df7b8ffd4f464b685308267b0f91afab891ea3888e8686f8d0fd",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T12:33:14.733410+00:00",
+      "test_origins": 664,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-a3dc992164281767b8f2",
+      "report_sha256": "12dc72b39d75156caeb8f49f3d5eaf799179d4fbc0cdc931c50c1d4923765e8f",
+      "test_snapshot_sha256": "4bf92cc7589bd0a42ab39cfa242bf71bd9824873e90dfd0fdf914671eeeedfd1",
+      "membership_sha256": "e2e2b61345a41f82f9e4ce809a52d6a1bde0295ddd2bff806f5baec6c8223d47",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "MAX_WIND_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "e516032ab31b671793efe5706fc4c3b2be1447db01fbf27d59cb90fa6579089d",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T11:50:28.586715+00:00",
+      "test_origins": 707,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-abc1b5f31b96d5b9a87a",
+      "report_sha256": "305046157dfcee19ac935838d3f39619bf41d849f0417f0fbfd74730d62c27c0",
+      "test_snapshot_sha256": "e5e4559e517569b10bd3f014e2f683f22e5956e7a650cd4dab3821a58d8c0840",
+      "membership_sha256": "de910c80370e47bf4396871edad5a85a33d8db6564cbe7e1f040fb608e60d3c8",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "SIGNIFI_WAVE_PERIOD",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "b8799188f9c9ed191ee63a3abd936824d0ffc739aa52cc83d5111a03d58522e7",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T12:06:41.450035+00:00",
+      "test_origins": 702,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-adcd04c54aa3a9f22374",
+      "report_sha256": "cf6be53d1c1342c1816e47cfaf92e02dca3b23fbb0f589b3c85193dd8faabe0f",
+      "test_snapshot_sha256": "386c5f8058edf4f916337f2f610e1ffdd526ecec2062a4f777b8f63d44d5e4a8",
+      "membership_sha256": "7060ebb3575e67ced083fb241f4bb9c4aa4254cd73e9eac33a6e401c7b32a4ff",
+      "source": "GD_OBS_BU",
+      "station": "TW_0080",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "cbe48ce91ce7300295f3ab75a221925196948c61fd9a02905e368990e5d441fd",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T14:11:23.022582+00:00",
+      "test_origins": 626,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-b516d4014aa020b6a4f9",
+      "report_sha256": "7decb20f4f34f99c00410f4a7ed06565b89045ba8bb137651ae1e6ee23320c74",
+      "test_snapshot_sha256": "960bdabfafe98fbcf88fd540c2c8dd0c6d26da00156afbd0fb6267569f2dc558",
+      "membership_sha256": "0d5379e57a2f020a79a7c2b5060310db87bbc16b55bf7b00cdddd42ee407638f",
+      "source": "GD_OBS_BU",
+      "station": "TW_0081",
+      "item": "AIR_TEMP",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "d517f302647eeaaa7c16cfd297db699cd81d31f93cf45604dd09f9c35a890119",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T15:02:59.415090+00:00",
+      "test_origins": 560,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-b7c04385aa54b36c9f88",
+      "report_sha256": "09691a7b3f225b0a9b520dda9848098650a8489881e4572af0546a2888877e03",
+      "test_snapshot_sha256": "01efecb12a6e5f1779be000bed0943950499ecd3f55bc60a6d7f1d16cd7db204",
+      "membership_sha256": "bd73531a48f731814596bc64579cb3653944a62d99546cfcf48d86e8085e6443",
+      "source": "GD_OBS_BU",
+      "station": "TW_0070",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "9ab32bb28a828ea826972ec9d2aa3bf40c2fa708d1e31f701c68bbc53aa63d9a",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T12:25:12.461902+00:00",
+      "test_origins": 664,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-b973a595c731f12ac63a",
+      "report_sha256": "5897dd5c9d3a5eda8ffe77a5f99efd1c1842ec763faf806faaadc2426db39bdd",
+      "test_snapshot_sha256": "852c5b12608f8117367d49a554509188bb91b3562c4f51c9d1356a2b9d2a6f0b",
+      "membership_sha256": "a62b1e2e769f285cd290e03855558301e11399423ce769d4869e495121209bfe",
+      "source": "GD_OBS_BU",
+      "station": "TW_0076",
+      "item": "SALINITY",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "09ebc0a536a2e55e98b532f169865fec5744bda16a6b39fa4f5c995b14ff50bc",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:59:43.380639+00:00",
+      "test_origins": 695,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-b9ec492a385fed603ef4",
+      "report_sha256": "fa0156146a7a6fe7e9cc365152043ee820358ff483318bfd9d2b4d367a0981c4",
+      "test_snapshot_sha256": "315ef59ef0d06062a5ed05e68eb1a985c5b19d11e696a72a2b1fa46a8a69e27b",
+      "membership_sha256": "eecef3ae353d4953aa2d18fbbce63b151a33da789b4dcd761bc9af49cd65c632",
+      "source": "GD_OBS_BU",
+      "station": "TW_0080",
+      "item": "WATER_TEMP",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "cb211b382c18213947c80242b308ad84f999b754caf37fc0e267cac25a14fd8f",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T14:42:28.356789+00:00",
+      "test_origins": 626,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-ccce638cfd8402e1733f",
+      "report_sha256": "ba7edf434091dd1717b8df5e0b4190f352b78fc20b9772f32c2cd78f7d3912c0",
+      "test_snapshot_sha256": "3e54b13c68dd3c478dff890a6f105c70ab212bbc3fe5e4a22d9c1634e74e9fa2",
+      "membership_sha256": "a0650d7e384411bec8f8c704ce9fac1f2772de96af503a772a269063b1fe4cc2",
+      "source": "GD_OBS_BU",
+      "station": "TW_0070",
+      "item": "SALINITY",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "ccbc0e8ba9d917a7fa564cd5b09bbe2f84cdc23a1d79fd361af42ebc6e6f1fb0",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T12:37:39.640210+00:00",
+      "test_origins": 664,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-cfa0372ece51586f7511",
+      "report_sha256": "bb3c4376d144db4e7b77fcd0c317d2d8b20c722bd535c37d6e2c492f77da38ca",
+      "test_snapshot_sha256": "8b8ec67d8ba35de6f00a58d2e260ab704ef26f9cee2726bc62887d38224a0dbb",
+      "membership_sha256": "efc60b599f3c806b5af49acecaf2dc6475070df934d80a466b1d5f291e379d76",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "WIND_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "758bc411df90386479a8683cd43a4a48cbd67c5b7a8f2992e776f1294c686b2f",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:52:25.125299+00:00",
+      "test_origins": 699,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-d00ac55a98d83bd11475",
+      "report_sha256": "abbca7745baf49b321290076451f3a9c0f82feefb4cbdbfd78d3814546836a20",
+      "test_snapshot_sha256": "febf9b5f52a205d116000788dc5852b4f302d70f7fda467de47fa082a5bf5c09",
+      "membership_sha256": "3c4607fec49e6918bc5e3e96d10186b79d91c5bda344642fa08d0477b018b014",
+      "source": "GD_OBS_ST_MONTHLY",
+      "station": "DT_0001",
+      "item": "SALINITY",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "0bf6a222efe4b8003716bf55fcd1e1eb09e8b63fd81597aa553cde5c9166c40a",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T10:56:24.810844+00:00",
+      "test_origins": 720,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-d7513e2076636f27e19f",
+      "report_sha256": "73ccc4d9f990ec9b107e818857928cc5461e8f2417fcd143e2278ecca4a469ce",
+      "test_snapshot_sha256": "c67cf9dc901f5e1a17510c2c6275706f4a587209a48874b9f5a0c62f45a1b5a8",
+      "membership_sha256": "40217bd2fe4e9b13c9cf59699fd762734bc6c39b4a9aff2046af0f911c1dc168",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "MAX_WAVE_PERIOD",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "951d19c12f072fa4fbe990b3c5410c7f032c11bd52b3b16aaafc38e4c028c4bf",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T11:45:13.925367+00:00",
+      "test_origins": 702,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-dba97c39785fe1c20d30",
+      "report_sha256": "fded432928cf8eb2c40ab07b3a4f09a1cb5f8137714deaf5f1458012b4215e8a",
+      "test_snapshot_sha256": "bf060d759892c18201e11487c90d6bb03d6fd03cfb15bd5a4b3288725c445d1d",
+      "membership_sha256": "409b37708d988b38226ef98e9f04d8053bdc312c32d5241dfa36c92e6e3929e2",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "SIGNIFI_WAVE_HEIGHT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "a6cabd14d16a00973e99c5bfee2d7e4a087ae8ce25a21d4447b05efa2ff4525f",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:36:39.095018+00:00",
+      "test_origins": 699,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-dcfc389579a8f624ddeb",
+      "report_sha256": "408d8a0468939262da77032edca86bad0036c108bce7c5771a9079fc932b974f",
+      "test_snapshot_sha256": "d74fc4b7886fe9da09a0c6814e1d2ec9d774872edfa5d01847bcdcaa348f5db8",
+      "membership_sha256": "9cad24de733be50809235259146f61b7d9930dd856deb7cdb077e3a9b2cbee28",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "AIR_PRES",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "bda6187b357c967811b7b534f7a918f92f20d1d6810a024785fe954164f5634b",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T11:21:19.579499+00:00",
+      "test_origins": 707,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-de5f376242f16ebf1aa2",
+      "report_sha256": "f56af5c0bdb7bab7206ea62f750e9cfb5c05b93c455a563afbc6e79641879af6",
+      "test_snapshot_sha256": "3df069de208aeb8e92fc9ab6cc22ec0ae2426e8ffdb69faaffe4ce2bf71dd98a",
+      "membership_sha256": "87650c39b6dacbc1959b44bdf373228e9dae2c74fe818d0af9cc58f5f63be2d6",
+      "source": "GD_OBS_BU",
+      "station": "TW_0081",
+      "item": "AIR_PRES",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "5ee93068ce302f2cfff2068d8887a2237111ba36ad507de8b834f872603a41c7",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T14:55:33.174717+00:00",
+      "test_origins": 560,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-e24fbeb8ddaaab260d57",
+      "report_sha256": "8faca58fb64f9c6dec6e5349ef852480b02bffe15174f833fdf8964985f8cdbb",
+      "test_snapshot_sha256": "ab7bf87cd49a17cc6fe06a1afe9f0871622859190a112e6e224d0fdcc4f374f7",
+      "membership_sha256": "3e19debcd14a80cf240df13b76d6fa2e06904d82b9f0bd21607b4ea3e6bf609b",
+      "source": "GD_OBS_BU",
+      "station": "TW_0076",
+      "item": "CURRENT_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "be4f46775544b4ade63658f984da43e8648fe1c5786827be3be80df7772003a2",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:54:58.833993+00:00",
+      "test_origins": 695,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-e33550d12b61c3b96de9",
+      "report_sha256": "6c8e92c2a472e5e7d51805c34214464b03f659ce943a3189e3d34729faef6055",
+      "test_snapshot_sha256": "68b028ebab531e60ee0829009e9869c0c3d9b027a8c0d75c7ccbf9ba1aeacc6a",
+      "membership_sha256": "6d6ca62aa57cfb242cf07dba7fb1b5e394eec5759bf4cba4d4ee628d279780f7",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "SALINITY",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "f69811fe8ec57ba478b8deb127d15d57fe00cb1e5cadcf1e4d69fc776e98790d",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T11:55:52.305355+00:00",
+      "test_origins": 701,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-e7ba13ef311ff451076e",
+      "report_sha256": "da98fcb7ef58850e69768a2240f4706510f1daf94d02dd565a270ee75d8980a7",
+      "test_snapshot_sha256": "2150b93f7c70f683d9163854991474f93b68ef9a43285d0cd620dacf36656e75",
+      "membership_sha256": "51ebca7fc6f0a3429d7bb5c08ffba8daec066cefcdb3b922815cec200261e81e",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "MAX_WIND_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "adbb7e3ad03e890d4143b79561bd87f013006ddce60fcef17452635ff4f03aed",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:30:43.529893+00:00",
+      "test_origins": 699,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-f7beaf581897e6361f15",
+      "report_sha256": "5ab58978918ab09534794eb7e9090a2275dc2d6459fe04d481e9d7bb1784e53d",
+      "test_snapshot_sha256": "090a67cc2f1381381e52e9bcf2b4703ce89727fdabc6257bb61e2e574b3480b2",
+      "membership_sha256": "7c152faf54ae3eb4f5e546b1ae367edf2d6496408a3940f0dfeef43f2028ab85",
+      "source": "GD_OBS_BU",
+      "station": "TW_0075",
+      "item": "SALINITY",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "381e5fa1013776dc46275d08cccecdbba825716bce6f1337b5d4bb6c58937be6",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T13:34:06.308150+00:00",
+      "test_origins": 695,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-fa4d905c4d6ed8bf2814",
+      "report_sha256": "4099c1aa3803b44fe088192a1f286794140c8a2cacd49cf03599d8b5c1c7be2e",
+      "test_snapshot_sha256": "089823f696043d2fc0ce94cec5bc4b7ef1763bcab365c4340db0e74be448bcb9",
+      "membership_sha256": "7a1ee8500da776ac8542df2c43fa50dd074c2aa7fb35e7d02afdb9ebcf428797",
+      "source": "GD_OBS_BU",
+      "station": "TW_0080",
+      "item": "MAX_WAVE_PERIOD",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "34b4faa8dc55ff9e87be11fcd911feb5c0567cf76ac496ef11c9baf6ae4ad6be",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T14:21:43.317881+00:00",
+      "test_origins": 626,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-fd26cefc61100706b288",
+      "report_sha256": "e6610d99781f3bb30b0e9a7247c988a688529037698a7a7155acd91ed3820bea",
+      "test_snapshot_sha256": "9b2c1d32f5e9f4dec4e37519ac46d82d73d7868682d38c30196940deeeb5f4f9",
+      "membership_sha256": "b408532eacbc4c3a9566f7c223ace3643aa3093bf92b280e553050e7c758211f",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "WIND_SPEED",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "a0f5ba61fc6deca4ecebd98df69030b2181c202401a1e4b54b464e350eb0acf4",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T12:22:05.566928+00:00",
+      "test_origins": 707,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    },
+    {
+      "job_id": "channel-fddd37a70f2517cb3b05",
+      "report_sha256": "08aade8722c04cd6b7685c4612d7f8da8de9f0f6953ce343dfd21a4783cb28d4",
+      "test_snapshot_sha256": "ccda6bf6df0d586ec4a4a715ba9f2e7bb0d74aa12df294126b1d8aade393eb10",
+      "membership_sha256": "600dbbb3831a38f75202bc841dc1b81a849b0ea1e2a97e2db8d83d6624c9fba2",
+      "source": "GD_OBS_BU",
+      "station": "TW_0069",
+      "item": "MAX_WAVE_HEIGHT",
+      "grain": {
+        "depth_from": null,
+        "depth_step": null,
+        "depth_to": null
+      },
+      "choice_id": "0798352727980bb0e327381d1ba4b996053feed5e8462e44aae5822abd6b88a5",
+      "declared_window": {
+        "end": "2026-07-01 00:00:00",
+        "start": "2023-01-01 00:00:00",
+        "train_end": "2025-01-01 00:00:00",
+        "validation_end": "2026-01-01 00:00:00"
+      },
+      "completed_at": "2026-12-09T11:40:19.700703+00:00",
+      "test_origins": 702,
+      "native_origin_start": "2026-01-01 00:00:00",
+      "native_origin_end": "2026-06-29 18:00:00",
+      "native_target_ranges": {
+        "60": {
+          "first": "2026-01-01 01:00:00",
+          "last": "2026-06-29 19:00:00"
+        },
+        "360": {
+          "first": "2026-01-01 06:00:00",
+          "last": "2026-06-30 00:00:00"
+        },
+        "1440": {
+          "first": "2026-01-02 00:00:00",
+          "last": "2026-06-30 18:00:00"
+        }
+      }
+    }
+  ],
+  "fusion_source_dependencies": [
+    {
+      "campaign_id": "fusion-0424cecdc4bb1b44f066c42a",
+      "dataset_id": "fusion-6ffe94e025a0c8181631d359",
+      "target_type": "SCALAR",
+      "target_components": [
+        "SALINITY"
+      ],
+      "unseen_test_claimed": false,
+      "links": [
+        {
+          "node": "TW_0075",
+          "native_item": "AIR_PRES",
+          "old_job": "channel-7bb3d733b45e30062af9",
+          "old_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:01:57.682802+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "CURRENT_SPEED",
+          "old_job": "channel-1f84209fbd512addc183",
+          "old_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T11:07:04.823968+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "SALINITY",
+          "old_job": "channel-f7beaf581897e6361f15",
+          "old_report_sha256": "5ab58978918ab09534794eb7e9090a2275dc2d6459fe04d481e9d7bb1784e53d",
+          "role": "TARGET_OR_DERIVED_TARGET_COMPONENT_AND_MULTIVARIATE_INPUT",
+          "old_completed_at": "2026-12-09T13:34:06.308150+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WATER_TEMP",
+          "old_job": "channel-08d926b0ff2f96c242f8",
+          "old_report_sha256": "96e55b5f339d8995c3277c661ba615ff9d5f411502fdc9d094fe603686ef4eb5",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:47:07.820413+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WIND_SPEED",
+          "old_job": "channel-cfa0372ece51586f7511",
+          "old_report_sha256": "bb3c4376d144db4e7b77fcd0c317d2d8b20c722bd535c37d6e2c492f77da38ca",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:52:25.125299+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "fusion-045e39d3347137daae90d4b5",
+      "dataset_id": "fusion-f7690dfe62839409a18354db",
+      "target_type": "SCALAR",
+      "target_components": [
+        "CURRENT_SPEED"
+      ],
+      "unseen_test_claimed": false,
+      "links": [
+        {
+          "node": "TW_0075",
+          "native_item": "AIR_PRES",
+          "old_job": "channel-7bb3d733b45e30062af9",
+          "old_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:01:57.682802+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "CURRENT_SPEED",
+          "old_job": "channel-1f84209fbd512addc183",
+          "old_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+          "role": "TARGET_OR_DERIVED_TARGET_COMPONENT_AND_MULTIVARIATE_INPUT",
+          "old_completed_at": "2026-12-09T11:07:04.823968+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "SALINITY",
+          "old_job": "channel-f7beaf581897e6361f15",
+          "old_report_sha256": "5ab58978918ab09534794eb7e9090a2275dc2d6459fe04d481e9d7bb1784e53d",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:34:06.308150+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WATER_TEMP",
+          "old_job": "channel-08d926b0ff2f96c242f8",
+          "old_report_sha256": "96e55b5f339d8995c3277c661ba615ff9d5f411502fdc9d094fe603686ef4eb5",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:47:07.820413+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WIND_SPEED",
+          "old_job": "channel-cfa0372ece51586f7511",
+          "old_report_sha256": "bb3c4376d144db4e7b77fcd0c317d2d8b20c722bd535c37d6e2c492f77da38ca",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:52:25.125299+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "fusion-13dff8e43bf2972e29cb041c",
+      "dataset_id": "fusion-1b839c50be537f91d8c91d8a",
+      "target_type": "SCALAR",
+      "target_components": [
+        "WATER_TEMP"
+      ],
+      "unseen_test_claimed": false,
+      "links": [
+        {
+          "node": "TW_0075",
+          "native_item": "AIR_PRES",
+          "old_job": "channel-7bb3d733b45e30062af9",
+          "old_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:01:57.682802+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "CURRENT_SPEED",
+          "old_job": "channel-1f84209fbd512addc183",
+          "old_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T11:07:04.823968+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "SALINITY",
+          "old_job": "channel-f7beaf581897e6361f15",
+          "old_report_sha256": "5ab58978918ab09534794eb7e9090a2275dc2d6459fe04d481e9d7bb1784e53d",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:34:06.308150+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WATER_TEMP",
+          "old_job": "channel-08d926b0ff2f96c242f8",
+          "old_report_sha256": "96e55b5f339d8995c3277c661ba615ff9d5f411502fdc9d094fe603686ef4eb5",
+          "role": "TARGET_OR_DERIVED_TARGET_COMPONENT_AND_MULTIVARIATE_INPUT",
+          "old_completed_at": "2026-12-09T13:47:07.820413+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WIND_SPEED",
+          "old_job": "channel-cfa0372ece51586f7511",
+          "old_report_sha256": "bb3c4376d144db4e7b77fcd0c317d2d8b20c722bd535c37d6e2c492f77da38ca",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:52:25.125299+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "fusion-b8bb720ecc81174871e4ff8a",
+      "dataset_id": "fusion-4d2427329f0b56282e69a7bc",
+      "target_type": "VECTOR",
+      "target_components": [
+        "CURRENT_NUMERIC_X",
+        "CURRENT_NUMERIC_Y"
+      ],
+      "unseen_test_claimed": false,
+      "links": [
+        {
+          "node": "TW_0075",
+          "native_item": "AIR_PRES",
+          "old_job": "channel-7bb3d733b45e30062af9",
+          "old_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:01:57.682802+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "CURRENT_SPEED",
+          "old_job": "channel-1f84209fbd512addc183",
+          "old_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+          "role": "TARGET_OR_DERIVED_TARGET_COMPONENT_AND_MULTIVARIATE_INPUT",
+          "old_completed_at": "2026-12-09T11:07:04.823968+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "SALINITY",
+          "old_job": "channel-f7beaf581897e6361f15",
+          "old_report_sha256": "5ab58978918ab09534794eb7e9090a2275dc2d6459fe04d481e9d7bb1784e53d",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:34:06.308150+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WATER_TEMP",
+          "old_job": "channel-08d926b0ff2f96c242f8",
+          "old_report_sha256": "96e55b5f339d8995c3277c661ba615ff9d5f411502fdc9d094fe603686ef4eb5",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:47:07.820413+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WIND_SPEED",
+          "old_job": "channel-cfa0372ece51586f7511",
+          "old_report_sha256": "bb3c4376d144db4e7b77fcd0c317d2d8b20c722bd535c37d6e2c492f77da38ca",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:52:25.125299+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "campaign_id": "fusion-bc3cec6d022d376b5da95748",
+      "dataset_id": "fusion-a7b273f322f0b976d2009e89",
+      "target_type": "CIRCULAR",
+      "target_components": [
+        "CURRENT_DIRECT_sin",
+        "CURRENT_DIRECT_cos"
+      ],
+      "unseen_test_claimed": false,
+      "links": [
+        {
+          "node": "TW_0075",
+          "native_item": "AIR_PRES",
+          "old_job": "channel-7bb3d733b45e30062af9",
+          "old_report_sha256": "53de9d897a2ad25db014667b75109ba66b6cb4a3ba01253d3ff7edd908eb64bd",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:01:57.682802+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "CURRENT_SPEED",
+          "old_job": "channel-1f84209fbd512addc183",
+          "old_report_sha256": "f383894eca672293a620e24a13ef7b22d34823b4e9c92a2d56cc05bd2266f732",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T11:07:04.823968+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "SALINITY",
+          "old_job": "channel-f7beaf581897e6361f15",
+          "old_report_sha256": "5ab58978918ab09534794eb7e9090a2275dc2d6459fe04d481e9d7bb1784e53d",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:34:06.308150+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WATER_TEMP",
+          "old_job": "channel-08d926b0ff2f96c242f8",
+          "old_report_sha256": "96e55b5f339d8995c3277c661ba615ff9d5f411502fdc9d094fe603686ef4eb5",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:47:07.820413+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        },
+        {
+          "node": "TW_0075",
+          "native_item": "WIND_SPEED",
+          "old_job": "channel-cfa0372ece51586f7511",
+          "old_report_sha256": "bb3c4376d144db4e7b77fcd0c317d2d8b20c722bd535c37d6e2c492f77da38ca",
+          "role": "MULTIVARIATE_INPUT_ONLY",
+          "old_completed_at": "2026-12-09T13:52:25.125299+00:00",
+          "old_target_ranges": {
+            "60": {
+              "first": "2026-01-01 01:00:00",
+              "last": "2026-06-29 19:00:00"
+            },
+            "360": {
+              "first": "2026-01-01 06:00:00",
+              "last": "2026-06-30 00:00:00"
+            },
+            "1440": {
+              "first": "2026-01-02 00:00:00",
+              "last": "2026-06-30 18:00:00"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "exact_links_now": 25,
+  "actual_observation_values_read": false,
+  "parquet_or_npz_opened": false,
+  "models_loaded": false,
+  "fits_performed": 0,
+  "operational_writes": 0,
+  "worker_stop_or_selection_change": false,
+  "limitations": [
+    "Snapshot of currently completed metadata only; the scalar worker continues and future completions are outside this checkpoint.",
+    "Newly completed reports at this checkpoint are not retroactively claimed to have existed before fusion preregistration.",
+    "Target and covariate overlap are distinguished; shared covariates do not prove all fusion targetlabels were previouslyevaluated.",
+    "Known exact-choice source overlap prevents a globallyfreshblindTESTclaim; withinrunTRAIN/VAL/TESTchronology remains a separate verifiedproperty.",
+    "Unrecorded or external experiments cannot be excluded."
+  ]
+}

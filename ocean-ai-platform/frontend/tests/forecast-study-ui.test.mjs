@@ -4,7 +4,8 @@ import {resolve} from 'node:path';
 import {Window} from 'happy-dom';
 import {compile,frontend,json} from './qc-sample-workspace-runtime.mjs';
 import {fixture,listing,comparison,id,hash} from './forecast-study-fixtures.mjs';
-import {session} from './prediction-lab-fixtures.mjs';
+import {session as baseSession} from './prediction-lab-fixtures.mjs';
+const session={...baseSession,lab_id:'plab-'+'e'.repeat(32)};
 
 const win=new Window({url:'http://localhost/forecasting?workspace=seasonal'});
 for(const name of ['window','document','HTMLElement','SVGElement','Element','Node','MouseEvent','Event','MutationObserver','FormData'])globalThis[name]=name==='window'?win:win[name];
@@ -15,7 +16,7 @@ const client=await import(compile(resolve(frontend,'api/client.ts')));
 let root,container,requests,study;
 async function flush(){await act(async()=>{await new Promise(resolve=>setTimeout(resolve,12));});}
 async function mount(status='SUCCEEDED',hook){study=fixture(status);requests=[];client.setOperatorToken('operator-secret-must-not-leak');globalThis.fetch=async(input,init={})=>{const url=new URL(String(input),'http://localhost'),body=init.body?JSON.parse(init.body):undefined,request={url,init,body};requests.push(request);assert.ok(url.pathname.startsWith('/api/prediction-lab/'));assert.equal(new Headers(init.headers).has('Authorization'),false);assert.equal(init.credentials,'omit');assert.equal(init.cache,'no-store');assert.equal(init.redirect,'error');
-  const respond=()=>{if(url.pathname.endsWith('/studies'))return json(listing(status));if(url.pathname.endsWith('/studies/'+id))return json(study);if(url.pathname.endsWith('/sessions')){assert.equal(init.method,'POST');assert.deepEqual(body,{});return json(session);}if(url.pathname.endsWith('/compare')){assert.equal(init.method,'POST');assert.equal(new Headers(init.headers).get('X-Prediction-Lab-Token'),session.lab_token);assert.equal(body.expected_report_sha256,study.report_sha256,'Use the whole artifact hash, not its internal self hash');return json(comparison(study,body.cohort_id,body.horizon_minutes));}throw new Error('Unexpected isolated request '+url.pathname);};return hook?hook(request,respond):respond();};
+  const respond=()=>{if(url.pathname.endsWith('/studies'))return json(listing(status));if(url.pathname.endsWith('/studies/'+id))return json(study);if(url.pathname.endsWith('/sessions')){assert.equal(init.method,'POST');assert.deepEqual(body,{});return json(session);}if(url.pathname.endsWith('/close')){assert.equal(init.method,'POST');assert.equal(init.keepalive,true);assert.equal(new Headers(init.headers).get('X-Prediction-Lab-Token'),session.lab_token);assert.deepEqual(body,{expected_session_revision:session.session_revision});return json({status:'CLOSED'});}if(url.pathname.endsWith('/compare')){assert.equal(init.method,'POST');assert.equal(new Headers(init.headers).get('X-Prediction-Lab-Token'),session.lab_token);assert.equal(body.expected_report_sha256,study.report_sha256,'Use the whole artifact hash, not its internal self hash');return json(comparison(study,body.cohort_id,body.horizon_minutes));}throw new Error('Unexpected isolated request '+url.pathname);};return hook?hook(request,respond):respond();};
  container=document.createElement('div');document.body.append(container);root=createRoot(container);await act(async()=>root.render(React.createElement(MemoryRouter,{initialEntries:['/forecasting?workspace=seasonal']},React.createElement(Page))));await flush();await flush();}
 async function dispose(){await act(async()=>root?.unmount());container?.remove();root=null;client.clearOperatorToken();await win.happyDOM.cancelAsync();}
 const labelled=label=>container.querySelector(`[aria-label="${label}"]`),button=text=>[...container.querySelectorAll('button')].find(node=>node.textContent.trim()===text);
@@ -52,4 +53,19 @@ test('Pending study list is shown as loading and a server error is never convert
  let resolveList;
  try{await mount('RUNNING',(request,respond)=>request.url.pathname.endsWith('/studies')?new Promise(resolve=>{resolveList=()=>resolve(json({detail:{code:'UNAVAILABLE'}},503));}):respond());assert.match(container.textContent,/고정 연구와 실제 진행 상태를 조회/);assert.doesNotMatch(container.textContent,/등록된 계절 비교 연구가 없습니다/);await act(async()=>resolveList());await flush();assert.match(container.textContent,/503|UNAVAILABLE/);assert.doesNotMatch(container.textContent,/등록된 계절 비교 연구가 없습니다/);assert.equal(requests.some(request=>request.init.method==='POST'),false);
  }finally{await dispose();}
+});
+
+test('Seasonal comparison releases its empty session on unmount, including a late create response',async()=>{
+ let releaseCreate;
+ try{await mount('SUCCEEDED',(request,respond)=>request.url.pathname.endsWith('/sessions')?new Promise(resolve=>{releaseCreate=()=>resolve(respond());}):respond());
+  await click(button('선택 cohort·지평 실측 비교'));
+  const create=requests.find(request=>request.url.pathname.endsWith('/sessions'));assert.equal(create.init.signal,undefined,'Creation must remain owned after unmount');
+  await dispose();await act(async()=>releaseCreate());await flush();
+  assert.equal(requests.filter(request=>request.url.pathname.endsWith('/compare')).length,0);assert.equal(requests.filter(request=>request.url.pathname.endsWith('/close')).length,1);
+ }finally{if(root)await dispose();}
+});
+
+test('Seasonal comparison closes one reused empty capability and ignores cleanup network failure',async()=>{
+ try{await mount('SUCCEEDED',(request,respond)=>{if(request.url.pathname.endsWith('/close'))throw new Error('Synthetic close network failure');return respond();});await click(button('선택 cohort·지평 실측 비교'));await click(button('선택 cohort·지평 실측 비교'));await dispose();await flush();assert.equal(requests.filter(request=>request.url.pathname.endsWith('/sessions')).length,1);assert.equal(requests.filter(request=>request.url.pathname.endsWith('/close')).length,1);
+ }finally{if(root)await dispose();}
 });

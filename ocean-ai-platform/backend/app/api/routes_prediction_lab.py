@@ -45,6 +45,10 @@ class EmptyBody(BaseModel):
     model_config=ConfigDict(extra='forbid')
 
 
+class CloseSessionBody(EmptyBody):
+    expected_session_revision:StrictInt=Field(ge=1)
+
+
 class RunBody(EmptyBody):
     request_key:str=Field(min_length=8,max_length=128)
     expected_session_revision:StrictInt=Field(ge=1)
@@ -300,6 +304,12 @@ def post_study_compare(lab_id:str,study_id:str,body:StudyCompareBody,credential:
 
 @router.post('/sessions')
 def post_session(body:EmptyBody):return call(lab.create_session)
+
+
+@router.post('/sessions/{lab_id}/close')
+def post_close_session(lab_id:str,body:CloseSessionBody,credential:str=Depends(token)):
+    from app.services import prediction_lab_lifecycle
+    return call(prediction_lab_lifecycle.close_empty_session,lab_id,credential,body.expected_session_revision)
 
 
 @router.get('/sessions/{lab_id}/runs')

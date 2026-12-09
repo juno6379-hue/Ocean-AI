@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import re
 
 from app.services import fusion_benchmark as benchmark
 from app.services import fusion_workspace as workspace
@@ -15,6 +16,7 @@ from app.services import fusion_workspace as workspace
 VERSION='fusion-publication-1'
 EVIDENCE=Path('D:/AI_Observation/outputs/fusion-study-20261209')
 MAX_ROWS=10_000
+HOLDOUT_ROOT=Path('D:/AI_Observation/outputs/fusion-station-holdouts')
 
 
 def sha(path):
@@ -68,6 +70,59 @@ def reviewed_confidence(campaign,evidence,reliability_sha256):
         contrast_result_sha256=proof.get('contrast_result_sha256'),contrast_rows=proof.get('contrast_rows'))
 
 
+def collect_holdouts(cases,evidence,*,holdout_root=None):
+    verified={c['dataset']['dataset_id']:c for c in cases if c['independently_verified']}
+    if not verified:return []
+    root=Path(holdout_root or HOLDOUT_ROOT);completion=root/'actual-pretest-completion.json'
+    if not completion.is_file():return []
+    result=[]
+    for study in read(completion)['studies']:
+        if study['dataset_id']not in verified:continue
+        hid=study['holdout_id']
+        if not re.fullmatch(r'holdout-[0-9a-f]{24}',hid):raise ValueError('HOLDOUT_PUBLICATION_ID_INVALID')
+        folder=root/hid;report_path=folder/'report.json';proof_path=Path(evidence)/('independent-holdout-'+hid+'.json')
+        if not report_path.is_file()or not proof_path.is_file():continue
+        report=read(report_path);proof=read(proof_path);case=verified[study['dataset_id']]
+        artifacts=sorted(m['artifact_sha256']for fold in report['folds']for m in fold['candidate_metrics'])
+        if (proof.get('status')!='PASS' or proof.get('holdout_id')!=hid
+            or proof.get('report_sha256')!=sha(report_path)
+            or any(proof.get(k)is not True for k in ('metrics_verified','coefficients_verified'))
+            or proof.get('fits_performed')!=0 or proof.get('actual_model_reloads')!=18
+            or len(artifacts)!=18 or proof.get('artifact_sha256s')!=artifacts
+            or any(proof.get(k)!=report.get(k)for k in ('pretest_sha256','primary_test_release_sha256'))
+            or report['primary_test_release_sha256']!=case.get('test_release_sha256')
+            or sha(folder/'pretest-closed.json')!=study['pretest_sha256']or report['pretest_sha256']!=study['pretest_sha256']
+            or report['dataset_id']!=study['dataset_id']or report['dataset_manifest_sha256']!=case['dataset']['manifest_sha256']
+            or report.get('test_reselection')is not False):
+            raise ValueError('HOLDOUT_PUBLICATION_INDEPENDENT_BINDING_MISMATCH')
+        folds=[]
+        pretest_folds={f['heldout_index']:f for f in read(folder/'pretest-closed.json')['folds']}
+        if {f['heldout_node']for f in report['folds']}!=set(case['dataset']['node_ids'])or len(report['folds'])!=3:
+            raise ValueError('HOLDOUT_PUBLICATION_NODE_POPULATION_CHANGED')
+        for fold in report['folds']:
+            frozen=pretest_folds.get(fold['heldout_index'],{})
+            if any(frozen.get(k)!=fold.get(k)for k in ('heldout_node','selector_sha256','selected_by_horizon')):
+                raise ValueError('HOLDOUT_PUBLICATION_PRETEST_SELECTOR_CHANGED')
+            selector=folder/('fold-'+str(fold['heldout_index']))/'selector.json'
+            if sha(selector)!=fold['selector_sha256']:raise ValueError('HOLDOUT_PUBLICATION_SELECTOR_CHANGED')
+            selected=read(selector)
+            if selected['selected_by_horizon']!=fold['selected_by_horizon']or selected['heldout_node']!=fold['heldout_node']:
+                raise ValueError('HOLDOUT_PUBLICATION_SELECTOR_CONTEXT_CHANGED')
+            public={k:v for k,v in fold.items()if k!='comparison'}
+            public['private_prediction_sha256']=fold['comparison']['sha256']
+            public['candidate_definitions']=[{k:m[k]for k in ('candidate_id','spec')}for m in selected['candidates']]
+            folds.append(public)
+        result.append(dict(holdout_id=hid,campaign_id=case['campaign_id'],dataset_id=study['dataset_id'],
+            dataset_manifest_sha256=case['dataset']['manifest_sha256'],report_sha256=sha(report_path),
+            pretest_sha256=report['pretest_sha256'],primary_test_release_sha256=report['primary_test_release_sha256'],
+            target_type=case['dataset']['target_type'],target_components=case['dataset']['target_components'],
+            protocol=report['protocol'],scope=report['scope'],folds=folds,physical_approved=False,
+            deterministic_seed_variability='NOT_APPLICABLE',test_reselection=False,
+            review=dict(name=proof_path.name,sha256=sha(proof_path),checks=proof.get('checks'),
+                fresh_json_coefficient_reloads=18,direct_coefficient_replay=True),operational_writes=0))
+    return result
+
+
 def collect(*, root=None, evidence=EVIDENCE):
     output=[];stratified=[];confidence=[];cases=[]
     for summary in benchmark.list_campaigns(root=root)['campaigns']:
@@ -98,7 +153,9 @@ def collect(*, root=None, evidence=EVIDENCE):
                     raise ValueError('FUSION_PUBLICATION_CACHED_SELECTION_OR_DATASET_CHANGED')
                 case.update(independently_verified=True,review_status='PASS',review=proof,
                     selected_by_horizon=report['selected_by_horizon'],
-                    selected_by_node_horizon=report['selected_by_node_horizon'])
+                    selected_by_node_horizon=report['selected_by_node_horizon'],groups=report['groups'],
+                    test_release_sha256=report['test_release_sha256'],
+                    selection_metric='TYPED_VALIDATION_MAE_MEAN_OVER_ALL_THREE_PREDECLARED_SEEDS')
                 plans={m['model_id']:m for m in read(directory/'plan.json')['candidates']}
                 identity=dict(campaign_id=c['campaign_id'],dataset_id=report['dataset_id'],
                     dataset_manifest_sha256=report['dataset_manifest_sha256'],report_sha256=c['report_sha256'],
@@ -113,10 +170,14 @@ def collect(*, root=None, evidence=EVIDENCE):
                         for n in model['training_summary'].get('node_summaries',[])]
                     for node in model['test']['per_node']:
                         for metric in node['per_horizon']:
+                            validation_node=next(n for n in model['validation']['per_node']if n['node_id']==node['node_id'])
+                            validation=next(v for v in validation_node['per_horizon']if v['horizon_minutes']==metric['horizon_minutes'])
                             output.append(dict(**identity,model_id=model['model_id'],group_id=spec['group_id'],
                                 family=spec['family'],scope=spec['scope'],feature_set=spec['feature_set'],seed=spec['seed'],
                                 parameters_json=json.dumps(spec['parameters'],sort_keys=True),station=node['node_id'],
                                 horizon_minutes=metric['horizon_minutes'],split='TEST',samples=metric['samples'],
+                                validation_samples=validation['samples'],validation_mae=validation['mae'],
+                                validation_rmse=validation['rmse'],
                                 mae=metric['mae'],rmse=metric['rmse'],bias=metric.get('bias'),r2=metric.get('r2'),
                                 component_bias_json=json.dumps(metric.get('component_bias')),
                                 unit=metric.get('unit','NATIVE_NUMERIC_UNAPPROVED'),
@@ -125,6 +186,9 @@ def collect(*, root=None, evidence=EVIDENCE):
                                 skill_vs_persistence=metric.get('skill_vs_persistence'),
                                 validation_selected_group=report['selected_by_node_horizon'][node['node_id']][str(metric['horizon_minutes'])]==spec['group_id'],
                                 train_origins=model['train_rows'],validation_origins=model['validation_rows'],
+                                fit_nodes_per_artifact=1 if spec['scope']=='LOCAL'else len(c['dataset']['node_ids']),
+                                fit_origin_node_pairs_per_artifact=model['train_rows']*(1 if spec['scope']=='LOCAL'else len(c['dataset']['node_ids'])),
+                                validation_origin_node_pairs_per_artifact=model['validation_rows']*(1 if spec['scope']=='LOCAL'else len(c['dataset']['node_ids'])),
                                 **training_times(model),training_trace_json=json.dumps(traces,sort_keys=True),
                                 artifact_sha256s_json=json.dumps([a['sha256']for a in model['artifacts']]),
                                 independent_receipt_sha256=proof['sha256']))
@@ -183,6 +247,16 @@ def publish(repo,*,root=None,evidence=EVIDENCE):
     if not(docs/'README.md').is_file()or not(repo/'ocean-ai-platform/backend').is_dir():raise ValueError('EXPECTED_OCEAN_AI_REPOSITORY')
     if docs.is_symlink()or getattr(docs,'is_junction',lambda:False)():raise ValueError('FUSION_PUBLICATION_REPARSE_REJECTED')
     summary,models,stratified,confidence=collect(root=root,evidence=evidence)
+    holdouts=collect_holdouts(summary['cases'],evidence)
+    if holdouts:
+        path=docs/'49_FUSION_STATION_HOLDOUT_RESULTS.json'
+        if path.is_symlink()or getattr(path,'is_junction',lambda:False)():raise ValueError('FUSION_PUBLICATION_REPARSE_REJECTED')
+        payload=dict(schema_version='fusion-verified-station-holdout-publication-1',studies=holdouts,
+            verified_studies=len(holdouts),folds=3*len(holdouts),actual_ridge_fits=18*len(holdouts),
+            source='ACTUAL',operational_writes=0,production_approved=False,
+            limitation='THREE_REPEATED_SOURCE_NODES_WITH_OWN_PAST_INPUT_AND_SHARED_AVAILABILITY_MASK_NOT_UNSEEN_GEOGRAPHY')
+        path.write_text(json.dumps(payload,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8',newline='\n')
+        summary['station_holdout_results']=dict(name=path.name,sha256=sha(path),verified_studies=len(holdouts),folds=3*len(holdouts))
     if (Path(evidence)/'contrasts/plan.json').is_file():
         from app.services import fusion_contrasts
         plan_path,plan=fusion_contrasts._plan(Path(evidence)/'contrasts')

@@ -2,8 +2,8 @@ import {useEffect,useRef,useState} from 'react';
 import {Link,useSearchParams} from 'react-router-dom';
 import {Activity,ArrowRight,BrainCircuit,ChartLine,Clock3,Database,Download,FlaskConical,RefreshCw,ShieldCheck,SlidersHorizontal,Waves} from 'lucide-react';
 import {OceanEmptyState,OceanPageHeader,OceanPanel,OceanStatCard} from './OceanWorkspace';
-import {downloadLab,nativeLiteral,predictionLabRequest,readLabSession} from '../data/predictionLab';
-import type {LabSession} from '../data/predictionLab';
+import {downloadLab,nativeLiteral,predictionLabRequest} from '../data/predictionLab';
+import {comparisonSessionOwner} from '../data/comparisonSession';
 import {familyLabel,localStudyCell,monthSeason,readStudyComparison,readStudyDetail,readStudyList,seasonLabel,selectedStudyModels,stationLabel,studyComparisonCSV,studyFamilies,studyId,studyStatusLabel,trainingAssessment} from '../data/forecastStudy';
 import type {StudyComparison,StudyDetail} from '../data/forecastStudy';
 import '../styles/forecastStudy.css';
@@ -30,7 +30,8 @@ export default function ForecastStudyWorkspace(){
  const detail=frame?.id===selectedStudy?frame.value:null;
  const [cohort,setCohort]=useState(''),[horizon,setHorizon]=useState(60),[station,setStation]=useState(''),[season,setSeason]=useState(''),[aggregation,setAggregation]=useState<'macro'|'micro'>('macro'),[curveModel,setCurveModel]=useState('LSTM'),[showBaseline,setShowBaseline]=useState(false);
  const [live,setLive]=useState<{key:string;points:any[]}>({key:'',points:[]}),[compareFrame,setCompareFrame]=useState<{key:string;value:StudyComparison}|null>(null),[compareBusy,setCompareBusy]=useState(false),[compareError,setCompareError]=useState('');
- const session=useRef<LabSession|null>(null),request=useRef<AbortController|null>(null),mutation=useRef(false),scopeRef=useRef('');
+ const session=useRef<ReturnType<typeof comparisonSessionOwner>|null>(null),request=useRef<AbortController|null>(null),mutation=useRef(false),scopeRef=useRef('');
+ useEffect(()=>{const owned=comparisonSessionOwner();session.current=owned;return()=>{request.current?.abort();session.current=null;void owned.dispose().catch(()=>{/* Server expiry bounds cleanup when the network is unavailable. */});};},[]);
  const scope=selectedStudy+'|'+(detail?.report_sha256||'')+'|'+cohort+'|'+horizon;scopeRef.current=scope;
  const comparison=compareFrame?.key===scope?compareFrame.value:null;
  useEffect(()=>{const controller=new AbortController();setListLoading(true);setListError('');predictionLabRequest('/studies',{signal:controller.signal}).then(value=>{if(controller.signal.aborted)return;const rows=readStudyList(value);setStudies(rows);setSelectedStudy(previous=>previous||rows[0]?.study_id||'');}).catch(error=>{if(!controller.signal.aborted)setListError(errorText(error));}).finally(()=>{if(!controller.signal.aborted)setListLoading(false);});return()=>controller.abort();},[revision]);
@@ -41,12 +42,12 @@ export default function ForecastStudyWorkspace(){
    }catch(error){if(!controller.signal.aborted)setDetailError(errorText(error));}finally{if(!controller.signal.aborted)setDetailLoading(false);}};void load();return()=>{controller.abort();if(timer)clearTimeout(timer);};
  },[selectedStudy,revision]);
  useEffect(()=>{request.current?.abort();mutation.current=false;setCompareBusy(false);setCompareFrame(null);setCompareError('');},[scope]);
- useEffect(()=>{const pending=request;return()=>pending.current?.abort();},[]);
  const chooseStudy=(id:string)=>{setSelectedStudy(id);setStation('');setSeason('');setCohort('');setSearch(previous=>{const next=new URLSearchParams(previous);next.set('study',id);return next;});};
  const chooseGrain=(nextStation:string,nextSeason:string)=>{setStation(nextStation);setSeason(nextSeason);const row=detail?.cohorts.find(row=>(!nextStation||row.station===nextStation)&&(!nextSeason||(row.season||monthSeason(row.month))===nextSeason));setCohort(row?.cohort_id||'');};
  const compare=async()=>{if(mutation.current||!detail||detail.status!=='SUCCEEDED'||!cohort||!detail.report_sha256)return;mutation.current=true;setCompareBusy(true);setCompareError('');const controller=new AbortController();request.current=controller;const key=scope;
-  try{let receipt=session.current;if(!receipt){receipt=readLabSession(await predictionLabRequest('/sessions',{body:{},signal:controller.signal}));if(controller.signal.aborted||scopeRef.current!==key)return;session.current=receipt;}const value=readStudyComparison(await predictionLabRequest(`/sessions/${receipt.lab_id}/studies/${detail.study_id}/compare`,{token:receipt.lab_token,body:{expected_report_sha256:detail.report_sha256,cohort_id:cohort,horizon_minutes:horizon,limit:600},signal:controller.signal}),detail,cohort,horizon);if(controller.signal.aborted||scopeRef.current!==key)return;setCompareFrame({key,value});}
-  catch(error){if(!controller.signal.aborted&&scopeRef.current===key)setCompareError(errorText(error));}finally{if(scopeRef.current===key){mutation.current=false;setCompareBusy(false);}}
+  const owner=session.current;if(!owner){mutation.current=false;setCompareBusy(false);return;}
+  try{const receipt=await owner.acquire(controller.signal);if(controller.signal.aborted||scopeRef.current!==key)return;const value=readStudyComparison(await predictionLabRequest(`/sessions/${receipt.lab_id}/studies/${detail.study_id}/compare`,{token:receipt.lab_token,body:{expected_report_sha256:detail.report_sha256,cohort_id:cohort,horizon_minutes:horizon,limit:600},signal:controller.signal}),detail,cohort,horizon);if(controller.signal.aborted||scopeRef.current!==key)return;setCompareFrame({key,value});}
+  catch(error){if(/LAB_SESSION_EXPIRED/.test(errorText(error)))owner.forgetExpired();if(!controller.signal.aborted&&scopeRef.current===key)setCompareError(errorText(error));}finally{if(!controller.signal.aborted&&scopeRef.current===key){mutation.current=false;setCompareBusy(false);}}
  };
  const p=detail?.protocol,selected=detail?.cohorts.find(row=>row.cohort_id===cohort),cohorts=detail?.cohorts.filter(row=>(!station||row.station===station)&&(!season||(row.season||monthSeason(row.month))===season))||[];
  const local=detail?localStudyCell(detail,cohort,horizon):null,selector=detail?.selector?.selectors.find((row:any)=>row.cohort_id===cohort&&row.horizon_minutes===horizon&&row.seed===p.seeds[0]);
