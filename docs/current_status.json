@@ -1,8 +1,8 @@
 {
   "schema_version": "ocean-ai-documentation-status-2",
-  "as_of": "2026-12-09T06:00:06.981717+00:00",
+  "as_of": "2026-12-09T06:59:55.201054+00:00",
   "code_revision": null,
-  "scope": "repository docs/01 through docs/45 plus operations recovery appendix85",
+  "scope": "repository docs/01 through docs/46 plus operations recovery appendix85",
   "verification": {
     "backend_tests": {
       "passed": 1106,
@@ -796,7 +796,12 @@
       "screenshot_sha256": "64efbbd6e8d10ac1acafff8fce097564595f7fb0f2edbebba0e5b425d6cac06e"
     },
     "historical_record_scope": "Existing verification entries preserve their 2026-10-08 through 2026-10-13 execution dates; current UI verification is reference_ui_execution.",
-    "current_browser_pixel_validation": "NOT_COMPLETED_COMPUTER_USE_URL_GUARD"
+    "current_browser_pixel_validation": "NOT_COMPLETED_COMPUTER_USE_URL_GUARD",
+    "latest_implementation_audit": {
+      "as_of": "2026-12-09T06:59:55.201054+00:00",
+      "scope": "SEASONAL_FORECAST_STUDY",
+      "details": "seasonal_forecast_study.verification"
+    }
   },
   "runtime": {
     "checked_at": "2026-10-09T11:32:43.977095+00:00",
@@ -1674,5 +1679,125 @@
       "frontend-lint.log": "ed23b79be9e4c892b3c07b4bb08aaed18c8129def50b1119a0f8e36d7699fda1"
     },
     "strict_frontend_actual_response_packets": 24
+  },
+  "seasonal_forecast_study": {
+    "status": "ACTUAL_COMPARISON_VERIFIED_TWO_NEURAL_FITS_MAX_EPOCHS_NOT_CONVERGED",
+    "checked_at": "2026-12-09T06:59:55.201054+00:00",
+    "documentation": "46_SEASONAL_FORECAST_STUDY.md",
+    "results": "46_SEASONAL_FORECAST_RESULTS.json",
+    "study_id": "study-d72a4f5b0f952af84e8a",
+    "plan_sha256": "d72a4f5b0f952af84e8adf0a30e770bf081834f3afe1fcb8f019465ed657168c",
+    "report_sha256": "7e5b5c90ed1ccd06755016727ca02c279fb9a47edb16ca54eee1381d7f41d600",
+    "selector_sha256": "4740ce75eb4cff5b5ed1651a9ac75d382eb846fb2aedc943b5e60b03fb116d32",
+    "route": "/forecasting?workspace=seasonal",
+    "stations": [
+      "DT_0001",
+      "DT_0013",
+      "DT_0014"
+    ],
+    "months": [
+      "2025-01",
+      "2025-04",
+      "2025-07",
+      "2025-10"
+    ],
+    "source_rows": 530146,
+    "split_origins": {
+      "TRAIN": 22801,
+      "VALIDATION": 5121,
+      "TEST": 6297
+    },
+    "test_origin_horizon_pairs": 62970,
+    "cohorts": 12,
+    "candidate_configurations": 84,
+    "trainable_configurations": 60,
+    "baseline_configurations": 24,
+    "neural_fits": 24,
+    "validation_patience_stops": 22,
+    "maximum_epoch_stops": 2,
+    "neural_maximum_epochs": 300,
+    "neural_minimum_completed_epochs": 15,
+    "capped_fits": [
+      {
+        "cohort_id": "DT_0001-2025-04",
+        "model": "LSTM",
+        "epochs": 300,
+        "best_epoch": 297,
+        "stopping_reason": "MAX_EPOCHS"
+      },
+      {
+        "cohort_id": "DT_0014-2025-07",
+        "model": "iTransformer",
+        "epochs": 300,
+        "best_epoch": 300,
+        "stopping_reason": "MAX_EPOCHS"
+      }
+    ],
+    "local_validation_selection_only": true,
+    "test_reselection": false,
+    "all_fit_and_selection_before_test_inference": true,
+    "input_steps": 144,
+    "input_spacing_seconds": 600,
+    "history_span_minutes": 1430,
+    "origin_stride_minutes": 10,
+    "target_native_cadence_seconds": 60,
+    "forecast_horizons_minutes": [
+      1,
+      10,
+      30,
+      60,
+      180,
+      360,
+      720,
+      1440,
+      2880,
+      4320
+    ],
+    "physical_units_approved": false,
+    "sensor_continuity_approved": false,
+    "operational_models": 0,
+    "operational_writes": 0,
+    "seed_count": 1,
+    "confidence_interval": "NOT_ESTIMABLE",
+    "generalization_scope": "REPEATED_LOCAL_FITS_NOT_UNSEEN_STATION_OR_SEASON_GENERALIZATION",
+    "independent_checks": 381108,
+    "source_locator_samples": 532,
+    "actual_api_cells": 120,
+    "api_values_compared": 629700,
+    "verification": {
+      "backend_full": {
+        "passed": 1379,
+        "failed": 0,
+        "skipped": 1,
+        "warnings": 35,
+        "seconds": 448.04
+      },
+      "backend_final_service": {
+        "passed": 42,
+        "failed": 0,
+        "overlap_full": true
+      },
+      "frontend_full": {
+        "passed": 220,
+        "failed": 0,
+        "skipped": 0
+      },
+      "build": "PASS",
+      "lint_errors": 0,
+      "existing_lint_warnings": 2,
+      "actual_frontend_dom": "PASS",
+      "pixel_validation": "NOT_PERFORMED"
+    },
+    "evidence_sha256": {
+      "backend-full-regression.log": "3c73e392d9e060d37899588c3f6d85cc4c19a75ef3fd3131fde7f684d62bc2fb",
+      "backend-final-study-service.log": "65f3c95b7ad2282fc3730f9b16c2dfaff53fb6ac5106e4d6ad37eae1e18fc25c",
+      "frontend-full-regression.log": "3e29fb178a00929eddcbf122407722617a639510c41a7f7bd4bbf6b930fab3fe",
+      "frontend-build.log": "564974be5fa195d56e6d3fb88fb38b5ba45c17cbd36d8c22001681dd19e227e4",
+      "frontend-lint.log": "0070d736ed8f04dade547e84b8dc7b6cf4a8712e00c88aecc722271243f4e5f7",
+      "independent-actual-study-verification.json": "6aa225a094c830c0265b23b50e9f3324df4805eb65a295b4b36b9a802aa1101c",
+      "actual-api-verification.json": "e8e72e0a677ae878976c09a4ac6373f8fcaa1ceb6a01f162cd8b26b8fec68fbd",
+      "frontend-study-verification.json": "1e96d54fec50ce99bca1a019fe68a3d685b58e4d333137129c6efae4a5685424",
+      "actual-study-result.json": "b5fc12332993436c0a5caa931aea4999eb185cab2d2766f84a54d3c37f040126"
+    }
   }
 }

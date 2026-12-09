@@ -91,6 +91,13 @@ class AnomalyBody(EmptyBody):
     model_ids:list[Literal['IsolationForest','OneClassSVM']]=Field(default_factory=lambda:['IsolationForest','OneClassSVM'],min_length=1,max_length=2)
 
 
+class StudyCompareBody(EmptyBody):
+    expected_report_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    cohort_id:str=Field(pattern=r'^DT_[0-9]{4}-20[0-9]{2}-(01|04|07|10)$')
+    horizon_minutes:StrictInt=Field(ge=1,le=4320)
+    limit:StrictInt=Field(default=600,ge=1,le=2000)
+
+
 def call(function,*args,**kwargs):
     try:return function(*args,**kwargs)
     except lab.LabError as error:
@@ -104,6 +111,24 @@ def get_context(month:str=Query(default='2026-07',pattern=r'^20\d{2}-(?:0[1-9]|1
 
 @router.get('/history')
 def get_history():return call(lab.history)
+
+
+@router.get('/studies')
+def get_studies():
+    from app.services import forecast_study
+    return call(forecast_study.list_studies)
+
+
+@router.get('/studies/{study_id}')
+def get_study(study_id:str):
+    from app.services import forecast_study
+    return call(forecast_study.get,study_id)
+
+
+@router.post('/sessions/{lab_id}/studies/{study_id}/compare')
+def post_study_compare(lab_id:str,study_id:str,body:StudyCompareBody,credential:str=Depends(token)):
+    from app.services import forecast_study
+    return call(forecast_study.compare,lab_id,credential,study_id,**body.model_dump())
 
 
 @router.post('/sessions')

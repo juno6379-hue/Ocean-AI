@@ -1,5 +1,7 @@
 # 43. 해양 예측 모델 실험실과 다중 모델 실행체계
 
+후속 다관측소·사계절 Ridge/LSTM/iTransformer 장기 학습·지평별 비교는 [46번 보고서](46_SEASONAL_FORECAST_STUDY.md)를 따른다. 기존 실행 수치와 분할은 해당 실행의 기록으로 보존한다.
+
 기준일: 2026-12-09. 추가 ARIMA/SARIMAX·TFT·iTransformer 구현·실행과 최신 상태는 [45번 보고서](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)를 따른다. 사용자가 지시한 조위·해수유동·수온의 실제 학습·평가·시험 배포·실측 비교를 구현한다. 추가 지시의 기준모델·머신러닝·딥러닝·Transformer·시공간/물리 융합 모델은 실제 Adapter와 입력이 갖춰진 범위부터 실행한다. 모델 이름 목록, 구현 가능성, 실제 fitting·평가·배포 검증을 서로 구분한다.
 
 ## 목표 화면과 기존 구조

@@ -1,8 +1,10 @@
 # Ocean-AI 현행 문서 안내
 
-기준일: **2026-12-09**. 이 폴더의 01~45 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 최초48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md), 추가4종·27후보는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
+기준일: **2026-12-09**. 이 폴더의 01~46 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 최초48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md), 추가4종·27후보는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
 
 ## 현재 확인 결과
+
+12/9 최신 **관측소·사계절 예측 비교**(`/forecasting?workspace=seasonal`)는 2025년 인천·울릉도·통영의 1·4·7·10월 실제 원천 530,146행으로 12개 시간순 분할 실험·84설정을 검증했다. LSTM/iTransformer에는 최소 15·최대 300epoch와 Validation 조기 종료를 적용했다. 24회 중 22회는 patience 도달, 2회는 MAX300 미수렴이다. 전체 TRAIN/VAL과 지평별 local 선정을 고정한 후 TEST 6,297origin×10지평을 평가했다. backend 1379passed/1skipped, frontend 220passed/build PASS, 독립 381,108개 검사와 재시작 후 API 120셀·629,700값 대조 PASS. [46 보고서](46_SEASONAL_FORECAST_STUDY.md)·[관측소/지평별 CSV](46_SEASONAL_FORECAST_COHORT_METRICS.csv)·[Macro/Micro CSV](46_SEASONAL_FORECAST_MACRO_METRICS.csv). 원천 물리 사실·운영 승인은 별도이며, 월별 재학습 결과를 미관측 관측소 일반화나 모든 NN 수렴으로 해석하지 않는다.
 
 12/9 추가 지시의 **ARIMA/SARIMAX·TFT·iTransformer 4종**을 실제 구현하여 가용 예측 계열을 **18종**으로 확장했다. 동일 시간순 분할과 lookback24로 3업무·27설정 학습/평가를 실행했다. 신규4종 각각의 실제 HTTP 배포·재추론·미래 예측·Rollback, 재시작 유지와 1,359,420개 독립 수치 검사를 통과했다. frontend211건·build PASS. backend 전체1281건 통과/1건 실패/1건 제외 후 Windows 폴더 교체 오류가 났던 배포 모듈20건을 소스 변경 없이 재실행해 통과했다. 최초 실패와 화면 캡처 제한도 보존한다. 수온 ARIMA의 TEST 기준선 미달·SARIMAX의 큰 오차를 숨기지 않으며 운영 승인은 별도다. 최신 근거는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)를 따른다.
 
@@ -90,3 +92,5 @@
 [승인 원천 계약과 모델 실행 연결](../ocean-ai-platform/docs/82_SOURCE_CONTRACT_AND_MODEL_EXECUTION_RELEASE.md)은 구현 세부 사항을 설명한다. [플랫폼 문서 폴더](../ocean-ai-platform/docs/)에는 날짜별 실행 기록과 과거 설계가 함께 보존되어 있다. 그 기록의 과거 완료율·건수·PID·경로를 현재 상태로 재사용하지 않는다. 현재 설치 절차는 이 폴더의 [02](02_SETUP_AND_INSTALLATION.md), API는 [04](04_API_SPECIFICATION.md), 운영 판정은 [24](24_P0_END_TO_END_PROGRESS.md)를 기준으로 확인한다.
 
 - [45. ARIMA/SARIMAX·TFT·iTransformer 실제 구현·27후보 평가](45_PREDICTION_EXTENSION_IMPLEMENTATION.md) · [지평별 CSV](45_PREDICTION_EXTENSION_METRICS.csv) · [정확한 실행 결과 JSON](45_PREDICTION_EXTENSION_RESULTS.json)
+
+- [46. 관측소·사계절 조위 예측 비교](46_SEASONAL_FORECAST_STUDY.md) · [정확한 집계 JSON](46_SEASONAL_FORECAST_RESULTS.json)

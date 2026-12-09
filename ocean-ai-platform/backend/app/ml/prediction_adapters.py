@@ -129,6 +129,67 @@ def _json_safe(value):
     return str(value)
 
 
+def _neural_factory_parameters(config, parameters):
+    """Keep legacy construction intact; study training controls are not model inputs."""
+    result = dict(parameters or {})
+    if (config or {}).get("training_profile") == "SEASONAL_STUDY_V1":
+        for key in ("batch_size", "patience", "epochs"):
+            result.pop(key, None)
+    return result
+
+
+def _neural_training_protocol(config, parameters):
+    """Freeze validated controls before training; never accept a TEST monitor."""
+    profile = config.get("training_profile", "DEVELOPMENT_DEFAULT_V1")
+    if profile not in {"DEVELOPMENT_DEFAULT_V1", "SEASONAL_STUDY_V1"}:
+        raise ValueError("Unknown neural training_profile")
+    study = profile == "SEASONAL_STUDY_V1"
+    options = config.get("training_options", {})
+    if not isinstance(options, dict):
+        raise ValueError("training_options must be a mapping")
+    allowed = {"min_epochs", "patience", "learning_rate", "lr_patience", "lr_factor",
+               "min_learning_rate", "min_delta", "weight_decay", "gradient_clip_norm", "max_training_seconds"}
+    if set(options) - allowed:
+        raise ValueError("Unknown training_options: " + ", ".join(sorted(str(key) for key in set(options) - allowed)))
+    if set(parameters) & (allowed - {"patience"}):
+        raise ValueError("Neural training controls belong in config.training_options, not model parameters")
+    forbidden = {"x_test", "y_test", "test_features", "test_targets", "test_origin_times", "test_loss", "test_metrics"}
+    if set(config) & forbidden:
+        raise ValueError("TEST data/metrics must remain outside neural training configuration")
+
+    def real(key, default, low, high):
+        value = options.get(key, default)
+        if isinstance(value, bool) or not isinstance(value, (int, float, np.integer, np.floating)) or not math.isfinite(value) or not low <= value <= high:
+            raise ValueError(f"{key} must be finite and in [{low}, {high}]")
+        return float(value)
+
+    epochs = _bounded(config.get("epochs", parameters.get("epochs")), 100 if study else 8,
+                      50 if study else 1, 300 if study else 50, "epochs")
+    minimum = _bounded(options.get("min_epochs"), 15 if study else 1, 10 if study else 1, epochs, "min_epochs")
+    patience = _bounded(options.get("patience", parameters.get("patience")), 10 if study else 3,
+                        10 if study else 1, 50 if study else 20, "patience")
+    learning_rate = real("learning_rate", .001 if study else .003, 1e-6, .1)
+    minimum_rate = real("min_learning_rate", min(1e-5, learning_rate), 1e-8, learning_rate)
+    budget = options.get("max_training_seconds")
+    if budget is not None:
+        budget = real("max_training_seconds", None, .001, 86400)
+    spacing = config.get("input_spacing_seconds", config.get("cadence_seconds"))
+    if isinstance(spacing, bool) or not isinstance(spacing, (int, float, np.integer, np.floating)) or not math.isfinite(spacing) or not 0 < spacing <= 86400:
+        raise ValueError("input_spacing_seconds must declare a positive finite native input interval")
+    return {"schema_version": "neural-training-protocol-1", "profile": profile,
+            "maximum_epochs": epochs, "min_epochs": minimum, "patience": patience,
+            "learning_rate": learning_rate, "min_delta": real("min_delta", 1e-7, 0, 1),
+            "optimizer": "ADAM", "weight_decay": real("weight_decay", 0, 0, .1),
+            "gradient_clip_norm": real("gradient_clip_norm", 1, 1e-6, 100),
+            "lr_scheduler": "REDUCE_ON_PLATEAU_VALIDATION_ONLY" if study else "DISABLED_LEGACY_PROFILE",
+            "lr_patience": _bounded(options.get("lr_patience"), 4, 1, 50, "lr_patience"),
+            "lr_factor": real("lr_factor", .5, .001, .999), "min_learning_rate": minimum_rate,
+            "max_training_seconds": budget, "input_spacing_seconds": float(spacing),
+            "input_spacing_policy": "DECLARED_NATIVE_ROW_SPACING_NO_TIMEZONE_OR_RESAMPLING_ASSERTION",
+            "monitor": "VALIDATION_TRAIN_STANDARDIZED_MSE", "test_used_for_training": False,
+            "batch_order": "FIXED_INPUT_ORDER_NO_SHUFFLE", "cpu_threads": 1 if study else None}
+
+
 def regression_metrics(actual, predicted):
     actual, predicted = _matrix(actual, "actual"), _matrix(predicted, "predicted")
     if actual.shape != predicted.shape:
@@ -329,18 +390,33 @@ class PredictionAdapter:
 
     def _fit_neural(self, x, y, callback):
         import torch
-        epochs = _bounded(self.config.get("epochs", self.parameters.get("epochs")), 8, 1, 50, "epochs")
+        protocol = _neural_training_protocol(self.config, self.parameters)
+        study = protocol["profile"] == "SEASONAL_STUDY_V1"
+        epochs, minimum, patience = protocol["maximum_epochs"], protocol["min_epochs"], protocol["patience"]
         batch = _bounded(self.parameters.get("batch_size"), 128, 8, 1024, "batch_size")
         self.hidden_size = _bounded(self.parameters.get("hidden_size"), 24, 4, 128, "hidden_size")
-        patience = _bounded(self.parameters.get("patience"), 3, 1, 20, "patience")
         requested = self.config.get("device", "cpu")
         if requested not in {"cpu", "cuda", "auto"}:
             raise ValueError("device must be cpu, cuda, or auto")
+        if study and requested != "cpu":
+            raise ValueError("SEASONAL_STUDY_V1 is a declared CPU-only training profile")
         cuda = bool(torch.cuda.is_available())
         if requested == "cuda" and not cuda:
             raise ValueError("CUDA was requested but is not available")
         self.device = "cuda" if cuda and requested in {"cuda", "auto"} else "cpu"
-        self.runtime.update(device=self.device, cuda_available=cuda, cuda_version=torch.version.cuda)
+        protocol.update(seed=self.seed, batch_size=batch, hidden_size=self.hidden_size,
+                        lookback_steps=self.lookback_steps, observation_dimensions=self.observation_dimensions,
+                        target_dimensions=self.n_targets, cpu_threads=1,
+                        history_span_seconds=(self.lookback_steps - 1) * protocol["input_spacing_seconds"],
+                        deterministic_algorithms=study, reproducibility_scope="SAME_RUNTIME_AND_DEVICE_ONLY")
+        self.runtime.update(device=self.device, cuda_available=cuda, cuda_version=torch.version.cuda,
+                            training_protocol=copy.deepcopy(protocol))
+        self.fit_summary.update(training_protocol=copy.deepcopy(protocol), training_profile=protocol["profile"],
+                                input_spacing_seconds=protocol["input_spacing_seconds"],
+                                native_cadence_seconds=self.config.get("cadence_seconds"),
+                                history_span_minutes=protocol["history_span_seconds"] / 60,
+                                maximum_epochs=epochs, min_epochs=minimum, requested_epochs=epochs,
+                                checkpoint_monitor="VALIDATION_ONLY", test_used_for_training=False)
         if self.model_id == "PatchTST":
             source = Path(__file__).parent / "vendor" / "patchtst" / "provenance.json"
             provenance = json.loads(source.read_text(encoding="utf-8"))
@@ -352,6 +428,8 @@ class PredictionAdapter:
         validation_x, validation_y = self.config.get("x_validation"), self.config.get("y_validation")
         if (validation_x is None) != (validation_y is None):
             raise ValueError("Both validation feature and target arrays are required")
+        if study and validation_x is None:
+            raise ValueError("SEASONAL_STUDY_V1 requires frozen validation features and targets")
         vx = vy = None
         if validation_x is not None:
             vx = _matrix(validation_x, "validation features")
@@ -363,62 +441,138 @@ class PredictionAdapter:
         self.fit_summary["early_stopping"] = "VALIDATION_ONLY" if vx is not None else "DISABLED_NO_VALIDATION"
         with _TORCH_LOCK:
             previous_threads = torch.get_num_threads()
+            previous_deterministic = torch.are_deterministic_algorithms_enabled()
+            previous_warn_only = torch.is_deterministic_algorithms_warn_only_enabled()
             torch.set_num_threads(1)
+            if study:
+                torch.use_deterministic_algorithms(True)
             try:
                 with torch.random.fork_rng(devices=[]):
                     torch.manual_seed(self.seed)
+                    factory_parameters = _neural_factory_parameters(self.config, self.parameters)
                     self.model = _neural_model(self.model_id, self.observation_dimensions, self.n_targets, self.hidden_size,
-                                               self.lookback_steps, self.parameters, self.config).to(self.device)
+                                               self.lookback_steps, factory_parameters, self.config).to(self.device)
                     architecture = getattr(self.model, "model_metadata", None)
                     if architecture is not None:
                         self.fit_summary["architecture_details"] = _json_safe(architecture)
                         self.runtime["architecture_provenance"] = _json_safe(architecture)
-                    optimizer = torch.optim.Adam(self.model.parameters(), lr=0.003)
+                    optimizer = torch.optim.Adam(self.model.parameters(), lr=protocol["learning_rate"],
+                                                 weight_decay=protocol["weight_decay"])
+                    scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
+                        optimizer, mode="min", factor=protocol["lr_factor"], patience=protocol["lr_patience"],
+                        threshold=protocol["min_delta"], threshold_mode="abs", min_lr=protocol["min_learning_rate"]
+                    ) if study else None
                     xx = torch.as_tensor(x.reshape(-1, self.lookback_steps, self.observation_dimensions), dtype=torch.float32, device=self.device)
                     yy = torch.as_tensor(y, dtype=torch.float32, device=self.device)
                     if vx is not None:
                         vxx = torch.as_tensor(vx.reshape(-1, self.lookback_steps, self.observation_dimensions), dtype=torch.float32, device=self.device)
                         vyy = torch.as_tensor(vy, dtype=torch.float32, device=self.device)
-                    best, best_state, stale = float("inf"), None, 0
+                    best_loss, significant_best, best_state, best_epoch, stale = float("inf"), float("inf"), None, None, 0
+                    significant_epoch, checkpoint_epoch = None, None
+                    reason = "MAX_EPOCHS"
+                    started = time.perf_counter()
+                    budget = protocol["max_training_seconds"]
+                    expired = lambda: budget is not None and time.perf_counter() - started >= budget
                     for epoch in range(1, epochs + 1):
+                        if expired():
+                            reason = "BUDGET_STOP"
+                            break
                         self.model.train()
-                        loss_sum = 0.0
+                        loss_sum, processed = 0.0, 0
+                        rate_used = float(optimizer.param_groups[0]["lr"])
                         for at in range(0, len(xx), batch):
+                            if expired():
+                                break
                             optimizer.zero_grad(set_to_none=True)
                             predicted = self.model(xx[at:at + batch])
                             loss = torch.nn.functional.mse_loss(predicted, yy[at:at + batch])
                             if not torch.isfinite(loss):
                                 raise ValueError("Neural training loss is not finite")
                             loss.backward()
-                            torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)
+                            torch.nn.utils.clip_grad_norm_(self.model.parameters(), protocol["gradient_clip_norm"], error_if_nonfinite=True)
                             optimizer.step()
                             loss_sum += float(loss.detach().cpu()) * len(predicted)
+                            processed += len(predicted)
+                        if processed != len(xx):
+                            self.fit_summary["discarded_partial_epoch"] = {"epoch": epoch, "train_rows": processed, "validation_rows": 0}
+                            reason = "BUDGET_STOP"
+                            break
                         self.model.eval()
                         validation_loss = None
                         if vx is not None:
+                            validation_sum, validated = 0.0, 0
                             with torch.no_grad():
-                                validation_loss = sum(float(torch.nn.functional.mse_loss(self.model(vxx[at:at + batch]), vyy[at:at + batch]).cpu())
-                                                      * len(vxx[at:at + batch]) for at in range(0, len(vxx), batch)) / len(vxx)
-                            if not math.isfinite(validation_loss):
-                                raise ValueError("Neural validation loss is not finite")
-                            if validation_loss < best - 1e-7:
-                                best, stale = validation_loss, 0
+                                for at in range(0, len(vxx), batch):
+                                    if expired():
+                                        break
+                                    prediction = self.model(vxx[at:at + batch])
+                                    value = torch.nn.functional.mse_loss(prediction, vyy[at:at + batch])
+                                    if not torch.isfinite(value):
+                                        raise ValueError("Neural validation loss is not finite")
+                                    validation_sum += float(value.cpu()) * len(prediction)
+                                    validated += len(prediction)
+                            if validated != len(vxx):
+                                self.fit_summary["discarded_partial_epoch"] = {"epoch": epoch, "train_rows": processed, "validation_rows": validated}
+                                reason = "BUDGET_STOP"
+                                break
+                            validation_loss = validation_sum / len(vxx)
+                            # The saved checkpoint is the exact minimum; min_delta only governs patience/scheduling.
+                            if validation_loss < best_loss:
+                                best_loss, best_epoch, checkpoint_epoch = validation_loss, epoch, epoch
                                 best_state = {k: v.detach().cpu().clone() if isinstance(v, torch.Tensor) else copy.deepcopy(v)
                                               for k, v in self.model.state_dict().items()}
+                            if validation_loss < significant_best - protocol["min_delta"]:
+                                significant_best, stale, significant_epoch = validation_loss, 0, epoch
                             else:
                                 stale += 1
+                            if scheduler is not None:
+                                scheduler.step(validation_loss)
+                        else:
+                            # Legacy no-validation runs retain the last complete epoch, never a partial budget update.
+                            checkpoint_epoch = epoch
+                            best_state = {k: v.detach().cpu().clone() if isinstance(v, torch.Tensor) else copy.deepcopy(v)
+                                          for k, v in self.model.state_dict().items()}
                         event = {"epoch": epoch, "train_loss": loss_sum / len(xx), "validation_loss": validation_loss,
-                                 "loss_unit": "TRAIN_STANDARDIZED_MSE", "device": self.device}
+                                 "loss_unit": "TRAIN_STANDARDIZED_MSE", "device": self.device,
+                                 "learning_rate": rate_used, "next_learning_rate": float(optimizer.param_groups[0]["lr"]),
+                                 "best_epoch": best_epoch, "best_validation_loss": best_loss if best_epoch is not None else None,
+                                 "epochs_without_significant_improvement": stale, "min_epochs": minimum, "patience": patience}
                         self.fit_summary["history"].append(event)
                         self.fit_summary["actual_epochs"] = epoch
                         if callback:
                             callback({"stage": "EPOCH", "model_id": self.model_id, **event})
-                        if vx is not None and stale >= patience:
+                        if expired():
+                            reason = "BUDGET_STOP"
+                            break
+                        if vx is not None and epoch >= minimum and stale >= patience:
+                            reason = "VALIDATION_PATIENCE"
                             break
                     if best_state is not None:
                         self.model.load_state_dict(best_state)
                     self.model.cpu().eval()
+                    observed = vx is not None and self.fit_summary["actual_epochs"] >= minimum and stale >= patience
+                    converged = reason == "VALIDATION_PATIENCE"
+                    self.fit_summary.update(
+                        stopping_reason=reason, stop_reason=reason, training_status="BUDGET_STOP" if reason == "BUDGET_STOP" else "COMPLETED",
+                        protocol_completed=reason != "BUDGET_STOP", sufficient_training=converged, converged=converged,
+                        validation_plateau_observed=observed, minimum_epochs_reached=self.fit_summary["actual_epochs"] >= minimum,
+                        best_checkpoint_epoch=best_epoch, best_epoch=best_epoch,
+                        best_validation_loss=best_loss if best_epoch is not None else None,
+                        checkpoint_epoch=checkpoint_epoch, restored_best_checkpoint=best_state is not None,
+                        checkpoint_basis="MINIMUM_COMPLETED_EPOCH_VALIDATION_MSE" if vx is not None else "LAST_COMPLETED_TRAINING_EPOCH_NO_VALIDATION",
+                        epochs_without_significant_improvement=stale, last_significant_improvement_epoch=significant_epoch,
+                        final_learning_rate=float(optimizer.param_groups[0]["lr"]), training_wall_seconds=time.perf_counter() - started,
+                        convergence_basis="VALIDATION_PATIENCE_RULE_NOT_PROOF_OF_GLOBAL_OPTIMUM",
+                        additional_training_may_help=not converged,
+                    )
+                    if callback:
+                        callback({"stage": "TRAINING_STOP", "model_id": self.model_id,
+                                  **{key: self.fit_summary[key] for key in ("stopping_reason", "actual_epochs", "best_epoch", "best_validation_loss", "converged", "sufficient_training")}})
+                    if best_state is None:
+                        raise ValueError("BUDGET_STOP_BEFORE_COMPLETED_EPOCH: no validated checkpoint is available")
             finally:
+                if study:
+                    torch.use_deterministic_algorithms(previous_deterministic, warn_only=previous_warn_only)
                 torch.set_num_threads(previous_threads)
 
     def predict(self, x):
@@ -579,6 +733,7 @@ class PredictionAdapter:
 
 def _neural_model(model_id, input_dimensions, output_dimensions, hidden_size, lookback_steps=None, parameters=None, config=None):
     import torch
+    parameters = _neural_factory_parameters(config or {}, parameters or {})
 
     if model_id == "TFT":
         from app.ml.tft_forecaster import build_tft
