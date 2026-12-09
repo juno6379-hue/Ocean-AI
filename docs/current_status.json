@@ -1,8 +1,8 @@
 {
   "schema_version": "ocean-ai-documentation-status-2",
-  "as_of": "2026-12-09T03:29:53.983562+00:00",
+  "as_of": "2026-12-09T04:32:36.941608+00:00",
   "code_revision": null,
-  "scope": "repository docs/01 through docs/42 plus operations recovery appendix85",
+  "scope": "repository docs/01 through docs/44 plus operations recovery appendix85",
   "verification": {
     "backend_tests": {
       "passed": 1106,
@@ -1521,5 +1521,82 @@
     "pixel_comparison_completed": false,
     "production_writes": 0,
     "sample_link": "/qc?source=SAMPLE"
+  },
+  "multimodel_prediction_lab": {
+    "checked_at": "2026-12-09T04:32:36.941608+00:00",
+    "status": "ACTUAL_DEVELOPMENT_PHASES_1_2_AND_PATCHTST_VERIFIED_ADVANCED_FAMILIES_BLOCKED",
+    "documentation": "43_MULTIMODEL_PREDICTION_LAB.md",
+    "evaluation": "44_PREDICTION_MODEL_EVALUATION.md",
+    "metrics_csv": "44_PREDICTION_MODEL_METRICS.csv",
+    "exact_results": "43_MULTIMODEL_PREDICTION_LAB.json",
+    "routes": [
+      "/forecasting",
+      "/mlops?workspace=prediction"
+    ],
+    "forecast_model_families_executed": 14,
+    "actual_tasks_executed": 3,
+    "actual_candidate_configurations": 48,
+    "anomaly_adapters_executed": [
+      "IsolationForest",
+      "OneClassSVM"
+    ],
+    "maximum_horizon_minutes": 4320,
+    "selection": "VALIDATION_ONLY",
+    "test_used_to_reselect": false,
+    "time_basis": "NATIVE_SOURCE_CLOCK_UNVERIFIED_TIMEZONE",
+    "physical_units_approved": false,
+    "current_representation": "CONDITIONAL_NUMERIC_POLAR_NOT_PHYSICAL_UV_OR_HF_GRID",
+    "data_mode": "ACTUAL",
+    "development_only": true,
+    "operational_model_count": 0,
+    "operational_writes": 0,
+    "verification": {
+      "backend_full": {
+        "passed": 1204,
+        "failed": 0,
+        "skipped": 1,
+        "warnings": 35,
+        "seconds": 417.36
+      },
+      "final_backend_related": {
+        "passed": 17,
+        "failed": 0,
+        "overlap_existing": 14
+      },
+      "frontend_full": {
+        "passed": 207,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 34.4243886
+      },
+      "production_build": "PASS",
+      "lint_errors": 0,
+      "existing_lint_warnings": 2
+    },
+    "browser_pixel_validation": "NOT_COMPLETED",
+    "advanced_blocked_families": [
+      "ARIMA",
+      "SARIMAX",
+      "TFT",
+      "iTransformer",
+      "GNN",
+      "STGCN",
+      "ConvLSTM",
+      "PhysicsGuidedML",
+      "NumericalResidualCorrection",
+      "LSTMAutoencoder",
+      "VAE",
+      "TranAD",
+      "DriftDetection"
+    ],
+    "evidence_log_sha256": {
+      "backend-full-regression.log": "917ef54a27d2ecc5b282f39e57338b4642b5462db21dabc9b80f3a567583cc10",
+      "backend-final-history-regression.log": "37f2050b7734df310d9f3bc3e138e0faa85cef0b52a77ebd821174661c9e9f8a",
+      "frontend-full-regression.log": "601424fa4185ce3bc24bf2bca9185a562e0af5fb2a55069ae5ada3a6980abff0",
+      "frontend-build-final.log": "5095a0766f85f6e6f8ca6835a2619211dbcf0d2138ed46d0c8e3fc3734e069cf",
+      "frontend-lint-final.log": "ed23b79be9e4c892b3c07b4bb08aaed18c8129def50b1119a0f8e36d7699fda1",
+      "actual-execution.json": "6cb9dfbcba53be8a67d463bcc9424000d7e2498cd771c4de09834cd442bc7bc6",
+      "serving-anomaly-validation.json": "5780de0d81c96b4c93816386b9ba87c79a8d9e9cac907465deb9d6239a9c1561"
+    }
   }
 }

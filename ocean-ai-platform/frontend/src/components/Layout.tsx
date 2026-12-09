@@ -39,7 +39,7 @@ const Layout: React.FC = () => {
     { name: '보고서 & 문서', path: '/reports', icon: FileText },
     { name: '모델 관리 (MLOps)', path: '/mlops', icon: Cpu },
     { name: 'Data Lake & AI 계획', path: '/data-lake', icon: Database },
-    { name: '조위 예측 기준선', path: '/forecasting', icon: Waves },
+    { name: '해양 예측 모델', path: '/forecasting', icon: Waves },
     { name: '알림 & 이슈', path: '/alerts', icon: AlertTriangle },
     { name: '시스템 관리', path: '/system', icon: Monitor },
     { name: '운영 지원 센터', path: '/operations-support', icon: LifeBuoy },

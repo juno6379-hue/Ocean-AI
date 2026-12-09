@@ -1,5 +1,7 @@
 # 02. 설치 및 실행
 
+2026-12-09 선택 기능: 다중 예측 모델 실험실의 검증 환경은 Windows x64·Python3.14.2·CPU다. 기본 backend 의존성 이후 `python -m pip install -r requirements-prediction-lab.txt`로 선택 모델 계층을 설치한다. development/test/local의 loopback 서버에서 `PREDICTION_LAB_ENABLED=true`를 명시해야 `/api/prediction-lab`가 열린다. `PREDICTION_LAB_ROOT`는 별도 개발 산출물 저장 위치이며 기본값은 `D:/AI_Observation/outputs/prediction-lab`이다. 기존 PostgreSQL·Source Contract·운영 worker/serving·인증 설정을 임의로 바꾸지 않는다. UI `/forecasting`, `/mlops?workspace=prediction`와 전체 API·설정·실제 검증은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 평가 결과·미완료는 [44](44_PREDICTION_MODEL_EVALUATION.md)를 따른다. CUDA가 없는 검증 PC에서 GPU 요청은 차단한다.
+
 기준일: 2026-10-08. Windows PowerShell 기준이며, [현재 문서 안내](README.md)와 [구현 경계](01_SYSTEM_ARCHITECTURE.md)를 함께 읽는다. 아래 기본 절차는 Oracle 수집, 운영 DDL, seed, 모델 학습을 자동으로 시작하지 않는다.
 
 2026-10-13 추가: 검증된 Parquet의 운영 정책 자동 계약·적재 CLI, 명시 활성화 설정과 source-only 참조 등록 옵션은 [41](41_OPERATIONAL_AUTO_MAPPING.md)의 dry-run/apply/replay 절차를 따른다. 기본 서버 실행만으로 대용량 적재를 시작하지 않는다.

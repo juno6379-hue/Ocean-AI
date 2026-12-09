@@ -18,7 +18,7 @@ const {MemoryRouter,useLocation}=await import('react-router-dom');
 const Lake=(await import(compile(resolve(frontend,'pages/DataLake.tsx')))).default;
 const MLOps=(await import(compile(resolve(frontend,'pages/MLOps.tsx')))).default;
 const Support=(await import(compile(resolve(frontend,'pages/OperationsSupport.tsx')))).default;
-const Forecast=(await import(compile(resolve(frontend,'pages/Forecasting.tsx')))).default;
+const Forecast=(await import(compile(resolve(frontend,'pages/Forecasting.tsx')))).LegacyTideBaseline;
 const Alerts=(await import(compile(resolve(frontend,'pages/Alerts.tsx')))).default;
 const {forecastReference}=await import(compile(resolve(frontend,'data/forecastReference.ts')));
 const client=await import(compile(resolve(frontend,'api/client.ts'))),originalGet=client.apiClient.get,originalPost=client.apiClient.post;

@@ -1,0 +1,80 @@
+{
+  "repository": "https://github.com/yuqinie98/PatchTST",
+  "commit": "204c21efe0b39603ad6e2ca640ef5896646ab1a9",
+  "license": "Apache-2.0",
+  "revin_license": "MIT",
+  "retrieved_at": "2026-12-09T04:09:41.437974+00:00",
+  "files": [
+    {
+      "file": "PatchTST.py",
+      "source_path": "PatchTST_supervised/models/PatchTST.py",
+      "url": "https://raw.githubusercontent.com/yuqinie98/PatchTST/204c21efe0b39603ad6e2ca640ef5896646ab1a9/PatchTST_supervised/models/PatchTST.py",
+      "original_sha256": "49d8bb865e1226d6338842f4b33c4bc6992cefb048dc2a4a5a8c410ca708586b",
+      "vendored_sha256": "c6abba00c7671c0b7a119a201b1c770458de44a567b7c350005423fdc6ee44d2",
+      "modifications": [
+        "relative imports",
+        "attribution header"
+      ]
+    },
+    {
+      "file": "PatchTST_backbone.py",
+      "source_path": "PatchTST_supervised/layers/PatchTST_backbone.py",
+      "url": "https://raw.githubusercontent.com/yuqinie98/PatchTST/204c21efe0b39603ad6e2ca640ef5896646ab1a9/PatchTST_supervised/layers/PatchTST_backbone.py",
+      "original_sha256": "df67173153787c2356bdfb6491159cd754332ef7382986efe879e1fbea8ebf26",
+      "vendored_sha256": "6c6cccba4239b9846aadd3707b554264f44c4d69b9ae757ee68d8bae4a5215db",
+      "modifications": [
+        "relative imports",
+        "attribution header"
+      ]
+    },
+    {
+      "file": "PatchTST_layers.py",
+      "source_path": "PatchTST_supervised/layers/PatchTST_layers.py",
+      "url": "https://raw.githubusercontent.com/yuqinie98/PatchTST/204c21efe0b39603ad6e2ca640ef5896646ab1a9/PatchTST_supervised/layers/PatchTST_layers.py",
+      "original_sha256": "21c06c70a90c60ee2a269b5c600c702834dea22cdfd72915e6b0f8b4a28db3f6",
+      "vendored_sha256": "e7b99e4630bf11c9abcb90411eb4f9f01e7c98e37b3dacab7d7f738fe0d6f40f",
+      "modifications": [
+        "relative imports",
+        "attribution header"
+      ]
+    },
+    {
+      "file": "RevIN.py",
+      "source_path": "PatchTST_supervised/layers/RevIN.py",
+      "url": "https://raw.githubusercontent.com/yuqinie98/PatchTST/204c21efe0b39603ad6e2ca640ef5896646ab1a9/PatchTST_supervised/layers/RevIN.py",
+      "original_sha256": "e64c0ccded9228b347134e7368420d3fb10f70c75145b5ff2d8bdd8c3af59df6",
+      "vendored_sha256": "25bd74a6ab5bcd1182f1086cc7af36ec32397ea82d746ebe710f4c10700f81ce",
+      "modifications": [
+        "relative imports",
+        "attribution header"
+      ]
+    },
+    {
+      "file": "LICENSE",
+      "source_path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/yuqinie98/PatchTST/204c21efe0b39603ad6e2ca640ef5896646ab1a9/LICENSE",
+      "original_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "vendored_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modifications": []
+    },
+    {
+      "file": "REVIN_LICENSE",
+      "url": "https://raw.githubusercontent.com/ts-kim/RevIN/master/License",
+      "original_sha256": "ab055115ab4a3cba0df7453084ea890754fafef47371c040fcc5be04643349d6",
+      "vendored_sha256": "ab055115ab4a3cba0df7453084ea890754fafef47371c040fcc5be04643349d6",
+      "modifications": []
+    }
+  ],
+  "adaptation": "Original supervised Model/backbone/layers/RevIN, algorithm unchanged. Only import paths and provenance headers modified. Ocean wrapper flattens B,H,D output to declared horizon-major targets; no paper benchmark claim.",
+  "citation": {
+    "title": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers",
+    "authors": [
+      "Yuqi Nie",
+      "Nam H. Nguyen",
+      "Phanwadee Sinthong",
+      "Jayant Kalagnanam"
+    ],
+    "venue": "ICLR 2023",
+    "paper": "https://arxiv.org/abs/2211.14730"
+  }
+}

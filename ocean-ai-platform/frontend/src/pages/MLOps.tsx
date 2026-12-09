@@ -2,6 +2,7 @@
 import { API_BASE_URL } from '../api/client';
 import TrainingWorkbench from '../components/TrainingWorkbench';
 import ExperimentalDeploymentPanel from '../components/ExperimentalDeploymentPanel';
+import PredictionLabWorkspace from '../components/PredictionLabWorkspace';
 import { observationContext, observationPeriod } from '../data/observationPeriod';
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
@@ -18,7 +19,7 @@ import {
   PieChart, Pie, Cell, ResponsiveContainer, ComposedChart, Line, XAxis, YAxis, Tooltip as RechartsTooltip, CartesianGrid
 } from 'recharts';
 
-const MLOps: React.FC = () => {
+const MLOpsRegistry: React.FC = () => {
   const {search}=useLocation();
   const scope=new URLSearchParams(search);
   const context=observationContext(scope);
@@ -138,6 +139,7 @@ const MLOps: React.FC = () => {
         assistant={{title:'안정적이고 신뢰할 수 있는 AI 운영',text:'모델 등록 기록과 실제 실행 검증을 나눠 확인하고, 다음에 필요한 근거로 이동합니다.',href:'/data-lake'+contextQuery}}
         actions={<><label className="mlops-header-search">모델 검색<Search size={13}/><input aria-label="모델명·항목·버전 검색" value={query} onChange={event=>updateQuery(event.target.value)} placeholder="모델명, 항목, 버전 검색"/></label><button type="button" onClick={handleRetrain}><Plus size={13}/> 학습·등록 검토</button><span role="status" className="support-note">{loading?'조회 중':loadError?'조회 실패':checkedAt||'미조회'}</span></>}/>
       <p className="text-xs leading-relaxed text-slate-500">관측 조회 문맥: {period.source} · {period.from} ~ {period.to} · 관측망 {scope.get('network')||'전체'} · 해역 {scope.get('sea')||'전체'}. 아래 모델·평가·승인 건수는 이 필터와 별도의 전체 등록부입니다.</p>
+      <div className="ocean-panel flex flex-wrap items-center justify-between gap-3"><div><strong>다중 모델 학습·평가 실험실</strong><p className="support-note">조위·수온·유속의 실제 자료로 모델 비교부터 시험 배포와 실측 오차 확인까지 진행합니다.</p></div><Link className="support-detail-link" to={'/mlops?'+new URLSearchParams({...Object.fromEntries(context),workspace:'prediction'})}>학습·예측 비교 열기 →</Link></div>
 
 
       <div className="ocean-kpi-grid mlops-kpis">
@@ -472,4 +474,7 @@ const MLOps: React.FC = () => {
   );
 };
 
-export default MLOps;
+export default function MLOps(){
+  const {search}=useLocation();
+  return new URLSearchParams(search).get('workspace')==='prediction'?<PredictionLabWorkspace/>:<MLOpsRegistry/>;
+}

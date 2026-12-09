@@ -1,0 +1,149 @@
+"""Loopback-only actual-data development experiments, with isolated capability tokens."""
+from urllib.parse import urlsplit
+from typing import Literal
+from fastapi import APIRouter,Depends,HTTPException,Request,Response,Query
+from pydantic import BaseModel,ConfigDict,Field,StrictInt,StrictFloat
+from app.core.config import settings
+from app.services import prediction_lab as lab
+
+
+def enabled(request:Request,response:Response):
+    if (not settings.PREDICTION_LAB_ENABLED or settings.ENVIRONMENT.lower() not in {'development','test','local'}
+            or not request.client or request.client.host not in {'127.0.0.1','::1','testclient'}):
+        raise HTTPException(404,dict(code='PREDICTION_LAB_DISABLED'))
+    origin=request.headers.get('origin')
+    if origin:
+        parsed=urlsplit(origin)
+        if origin not in {x.strip() for x in settings.CORS_ORIGINS.split(',')} or parsed.hostname not in {'localhost','127.0.0.1','::1'} or parsed.scheme not in {'http','https'}:
+            raise HTTPException(403,dict(code='LOCAL_DEVELOPMENT_ORIGIN_REQUIRED'))
+    if request.headers.get('authorization') or request.headers.get('cookie'):
+        raise HTTPException(401,dict(code='OPERATIONAL_IDENTITY_NOT_ACCEPTED',operational_writes=0))
+    if request.method!='GET' and request.query_params:
+        raise HTTPException(422,dict(code='LAB_WRITE_QUERY_NOT_SUPPORTED'))
+    if request.method=='GET' and set(request.query_params)-({'month'} if request.url.path.endswith('/context') else set()):
+        raise HTTPException(422,dict(code='LAB_QUERY_NOT_SUPPORTED'))
+    response.headers['Cache-Control']='no-store'
+    response.headers['Referrer-Policy']='no-referrer'
+
+
+router=APIRouter(prefix='/api/prediction-lab',tags=['Actual data development prediction lab'],dependencies=[Depends(enabled)])
+
+
+def token(request:Request):
+    values=request.headers.getlist('x-prediction-lab-token')
+    if len(values)!=1 or not values[0].startswith('prediction-lab-') or len(values[0])>200:
+        raise HTTPException(401,dict(code='LAB_TOKEN_REQUIRED',operational_writes=0))
+    return values[0]
+
+
+class EmptyBody(BaseModel):
+    model_config=ConfigDict(extra='forbid')
+
+
+class RunBody(EmptyBody):
+    request_key:str=Field(min_length=8,max_length=128)
+    expected_session_revision:StrictInt=Field(ge=1)
+    catalog_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    choice_id:str=Field(min_length=1,max_length=128)
+    month:str=Field(default='2026-07',pattern=r'^20\d{2}-(?:0[1-9]|1[0-2])$')
+    start:str=Field(max_length=40)
+    end:str=Field(max_length=40)
+    train_end:str=Field(max_length=40)
+    validation_end:str=Field(max_length=40)
+    lookback_steps:StrictInt=12
+    horizon_minutes:StrictInt=60
+    horizons_minutes:list[StrictInt]|None=None
+    alphas:list[StrictFloat]=Field(default_factory=lambda:[.1,1.,10.],max_length=4)
+    current_encoding:Literal['RAW_SCALAR','RAW_POLAR_NUMERIC_DEGREES_CONDITIONAL']='RAW_SCALAR'
+    model_ids:list[str]=Field(default_factory=lambda:['Persistence','Ridge','HistGradientBoosting'],max_length=14)
+    device:Literal['CPU','GPU']='CPU'
+    epochs:StrictInt=5
+    seasonal_period_minutes:StrictInt=1440
+    parameters:dict[str,dict]=Field(default_factory=dict)
+
+
+class DeployBody(EmptyBody):
+    expected_artifact_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    expected_run_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    model_id:str|None=Field(default=None,max_length=128)
+    expected_release_sha256:str|None=Field(default=None,pattern=r'^[0-9a-f]{64}$')
+
+
+class CompareBody(EmptyBody):
+    expected_release_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    limit:StrictInt=Field(default=2000,ge=1,le=2000)
+    offset:StrictInt=Field(default=0,ge=0)
+    model_id:str|None=Field(default=None,max_length=128)
+
+
+class PredictBody(EmptyBody):
+    expected_release_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    origin_time:str|None=Field(default=None,max_length=40)
+
+
+class RollbackBody(EmptyBody):
+    expected_release_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    target_release_id:str=Field(pattern=r'^release-[0-9a-f]{24}$')
+
+
+class AnomalyBody(EmptyBody):
+    expected_run_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    model_ids:list[Literal['IsolationForest','OneClassSVM']]=Field(default_factory=lambda:['IsolationForest','OneClassSVM'],min_length=1,max_length=2)
+
+
+def call(function,*args,**kwargs):
+    try:return function(*args,**kwargs)
+    except lab.LabError as error:
+        raise HTTPException(error.status,dict(code=error.code,**lab.markers())) from None
+
+
+@router.get('/context')
+def get_context(month:str=Query(default='2026-07',pattern=r'^20\d{2}-(?:0[1-9]|1[0-2])$')):
+    return call(lab.context,month)
+
+
+@router.get('/history')
+def get_history():return call(lab.history)
+
+
+@router.post('/sessions')
+def post_session(body:EmptyBody):return call(lab.create_session)
+
+
+@router.get('/sessions/{lab_id}/runs')
+def get_runs(lab_id:str,credential:str=Depends(token)):return call(lab.list_runs,lab_id,credential)
+
+
+@router.post('/sessions/{lab_id}/runs')
+def post_run(lab_id:str,body:RunBody,credential:str=Depends(token)):
+    return call(lab.create_run,lab_id,credential,body.model_dump(exclude_none=True))
+
+
+@router.get('/sessions/{lab_id}/runs/{run_id}')
+def get_run(lab_id:str,run_id:str,credential:str=Depends(token)):return call(lab.get_run,lab_id,credential,run_id)
+
+
+@router.post('/sessions/{lab_id}/runs/{run_id}/deploy')
+def post_deploy(lab_id:str,run_id:str,body:DeployBody,credential:str=Depends(token)):
+    return call(lab.deploy,lab_id,credential,run_id,**body.model_dump())
+
+
+@router.post('/sessions/{lab_id}/runs/{run_id}/compare')
+def post_compare(lab_id:str,run_id:str,body:CompareBody,credential:str=Depends(token)):
+    return call(lab.compare,lab_id,credential,run_id,**body.model_dump())
+
+
+@router.post('/sessions/{lab_id}/runs/{run_id}/predict')
+def post_predict(lab_id:str,run_id:str,body:PredictBody,credential:str=Depends(token)):
+    return call(lab.predict,lab_id,credential,run_id,**body.model_dump())
+
+
+@router.post('/sessions/{lab_id}/runs/{run_id}/rollback')
+def post_rollback(lab_id:str,run_id:str,body:RollbackBody,credential:str=Depends(token)):
+    return call(lab.rollback,lab_id,credential,run_id,**body.model_dump())
+
+
+@router.post('/sessions/{lab_id}/runs/{run_id}/anomaly')
+def post_anomaly(lab_id:str,run_id:str,body:AnomalyBody,credential:str=Depends(token)):
+    from app.services import prediction_lab_anomaly
+    return call(prediction_lab_anomaly.run,lab_id,credential,run_id,**body.model_dump())

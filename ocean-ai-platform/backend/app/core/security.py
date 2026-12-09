@@ -36,6 +36,20 @@ def require_reviewer(actor: Actor = Depends(current_actor)) -> Actor:
 
 def authorize_api(request: Request):
     """Protect writes by default. These POST endpoints only return analysis."""
+    if request.url.path.startswith('/api/prediction-lab/'):
+        # The lab has its own session capability, artifact store and test deployment.
+        # Allowing this namespace never authorizes a production write or identity.
+        from urllib.parse import urlsplit
+        if (not settings.PREDICTION_LAB_ENABLED or settings.ENVIRONMENT.lower() not in {'development','test','local'}
+                or request.client is None or request.client.host not in {'127.0.0.1','::1','testclient'}):
+            raise HTTPException(404,'Prediction development lab is disabled')
+        origin=request.headers.get('origin')
+        if origin:
+            parsed=urlsplit(origin)
+            allowed={x.strip() for x in settings.CORS_ORIGINS.split(',') if x.strip()}
+            if origin not in allowed or parsed.scheme not in {'http','https'} or parsed.hostname not in {'127.0.0.1','localhost','::1'}:
+                raise HTTPException(403,'Local development origin required')
+        return
     sample_gates = {"/api/qc-sample/": settings.QC_SAMPLE_ENABLED,
                     "/api/ai-insights-sample/": settings.AI_INSIGHTS_SAMPLE_ENABLED}
     for prefix, enabled in sample_gates.items():

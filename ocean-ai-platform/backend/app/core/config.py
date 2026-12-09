@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     # Opt-in, process-memory QC samples. These never use the operational database.
     QC_SAMPLE_ENABLED: bool = False
     AI_INSIGHTS_SAMPLE_ENABLED: bool = False
+    # Actual-file development training is opt-in and never grants operational authority.
+    PREDICTION_LAB_ENABLED: bool = False
     MDC_SYNC_ENABLED: bool = False
     SOURCE_AUTO_MAPPING_ENABLED: bool = False
     AUTO_CREATE_TABLES: bool = False

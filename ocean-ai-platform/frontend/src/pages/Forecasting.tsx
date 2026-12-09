@@ -6,8 +6,12 @@ import {OceanPageHeader,OceanPanel,OceanEmptyState,OceanStatCard} from '../compo
 import {observationContext} from '../data/observationPeriod';
 import {forecastReference,type ForecastReference} from '../data/forecastReference';
 import '../styles/mlopsLakeSupport.css';
+import PredictionLabWorkspace from '../components/PredictionLabWorkspace';
 
-export default function Forecasting(){
+export default function Forecasting(){return <PredictionLabWorkspace/>;}
+
+/** Existing raw-linked tide diagnostic retained for its API regression checks. */
+export function LegacyTideBaseline(){
  const [search,setSearch]=useSearchParams(),context=observationContext(search);
  const station=search.get('station')||'DT_0001';
  const [horizon,setHorizon]=useState(72),[cutoff,setCutoff]=useState(''),[allowLatest,setAllowLatest]=useState(false),[stations,setStations]=useState<any[]>([]),[stationError,setStationError]=useState('');
