@@ -1,6 +1,6 @@
 {
   "schema_version": "ocean-ai-documentation-status-2",
-  "as_of": "2026-12-07T08:49:20.349311+00:00",
+  "as_of": "2026-12-09T03:29:53.983562+00:00",
   "code_revision": null,
   "scope": "repository docs/01 through docs/42 plus operations recovery appendix85",
   "verification": {
@@ -1493,5 +1493,33 @@
       "method": "BUILT_IN_IMAGE_GENERATION",
       "station_photo": false
     }
+  },
+  "qc_live_archive_explanation": {
+    "checked_at": "2026-12-09T03:29:53.983562+00:00",
+    "http_status": 200,
+    "source": "GD_OBS_ST_MONTHLY",
+    "window": {
+      "source": "GD_OBS_ST_MONTHLY",
+      "mode": "ARCHIVE",
+      "preset": "custom",
+      "start": "2026-07-09T00:00:00",
+      "end": "2026-07-09T12:22:15",
+      "as_of": "2026-07-09T12:22:15",
+      "clock_basis": "UNAPPROVED_NATIVE_SOURCE_CLOCK",
+      "offset": null,
+      "granularity": "hour",
+      "window_id": "8baf19a570904566e103118cb925632a735fd1aa59e7b8cce32766b2d834ed8e"
+    },
+    "observations": 426971,
+    "qc_state": "SOURCE_QC_UNINTERPRETED",
+    "frontend_tests": {
+      "passed": 27,
+      "failed": 0
+    },
+    "production_build": "PASS",
+    "browser_accessibility_verified": true,
+    "pixel_comparison_completed": false,
+    "production_writes": 0,
+    "sample_link": "/qc?source=SAMPLE"
   }
 }

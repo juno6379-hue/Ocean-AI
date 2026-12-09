@@ -84,3 +84,11 @@
 실제 기준선 점검은 `GR_OBS_ST`의 `2026-07-09T06:41:00+00:00` 조위(cm)를 입력으로 3시간 출력을 확인했다. 문서 미리보기는 실제 23 chunk 문서에서 서로 다른 2행 페이지를 대조했다. 관측 Binding **745,445**, 시스템 운영 정책 계약 **3**, 운영 모델 **0**을 재확인했으며 이 작업에서 업무 DB 관측·승인·모델을 수정하지 않았다.
 
 로컬 증거는 `D:\AI_Observation\outputs\reference-ui-20261207`에 보존한다. `frontend-tests-final.log`, `frontend-build-final.log`, `frontend-lint-final.log`, `live-integration-validation.json`, `official-station-photo-verification.json`을 기준으로 한다. 화면의 실제 캡처 검증은 완료로 주장하지 않으며, 서버 응답·빌드·기능 시험은 참조 이미지와의 시각 대조를 대신하지 않는다.
+
+## 12/9 품질현황의 미산정 표시 확인
+
+`/qc?as_of_day=2026-07-09&as_of_time=12%3A22%3A15&data_mode=LIVE`는 source를 생략했으므로 기존 정책에 따라 `GD_OBS_ST_MONTHLY`의 보존 원문을 7월 9일 00:00:00~12:22:15까지 조회한다. 프런트엔드 proxy와 QC API는 HTTP 200이며 실제 원문 **426,971건**을 반환한다. 화면 로딩 오류는 재현되지 않았고 정상·주의·BAD 비율이 `SOURCE_QC_UNINTERPRETED`로 미산정(—)인 상태를 실제 Chrome 접근성 트리에서 확인했다. 이 자료의 원문 QC 의미와 행별 규칙 검사 결과가 연결되어야 품질 비율을 계산할 수 있다.
+
+자료가 없는 상태와 QC 판정이 없는 상태를 구분하도록 제목 설명과 안내를 보완했다. 관측자료 건수·미산정 이유를 표시하고 `/qc?source=SAMPLE`로 이동하는 **샘플 QC 시나리오 보기** 버튼을 제공한다. 실제 조회를 자동으로 샘플로 바꾸지 않으며 source·native cutoff와 실측값은 유지한다. 정상·지연·결측·Spike의 샘플 시나리오와 실제 원문은 계속 분리된다.
+
+관련 QC UI·샘플 경계 **27 passed / 0 failed**, TypeScript/Vite build PASS. 브라우저 새로고침 후 해당 URL에서 새 안내와 정확한 샘플 링크를 접근성 트리로 재확인했다. 이 확인은 픽셀 대조나 실제 QC 분석·운영 성능 수용을 완료했다는 의미가 아니다.
