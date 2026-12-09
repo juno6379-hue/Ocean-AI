@@ -19,6 +19,7 @@ from app.services import all_observation_data as data
 
 
 VERSION='all-observation-publication-1'
+MAX_CSV_ROWS=10_000
 
 
 def sha(path):
@@ -167,27 +168,43 @@ def calendar_rows(campaign,summary,root=None):
     return result
 
 
+def write_csv_parts(docs,basename,rows):
+    """Bound GitHub file size; LF bytes retain their SHA after Git text handling."""
+    if basename not in {'48_ALL_OBSERVATION_MODEL_METRICS.csv','48_ALL_OBSERVATION_MONTHLY_METRICS.csv'}:
+        raise ValueError('PUBLICATION_CSV_BASENAME_INVALID')
+    if not rows:return []
+    stem=Path(basename).stem;parts=[]
+    for offset in range(0,len(rows),MAX_CSV_ROWS):
+        name=basename if len(rows)<=MAX_CSV_ROWS else f'{stem}_{offset//MAX_CSV_ROWS+1:04d}.csv'
+        path=Path(docs)/name
+        if path.is_symlink() or getattr(path,'is_junction',lambda:False)():raise ValueError('PUBLICATION_CSV_REPARSE_REJECTED')
+        block=rows[offset:offset+MAX_CSV_ROWS]
+        with path.open('w',encoding='utf-8-sig',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
+            writer.writeheader();writer.writerows(block)
+        parts.append(dict(name=name,rows=len(block),sha256=sha(path)))
+    return parts
+
+
 def write_publication(repo,summary,rows,inventory,calendar=None):
     repo=Path(repo).resolve();docs=repo/'docs'
     if not (docs/'README.md').is_file() or not (repo/'ocean-ai-platform/backend').is_dir():raise ValueError('EXPECTED_OCEAN_AI_REPOSITORY')
     if docs.is_symlink() or getattr(docs,'is_junction',lambda:False)():raise ValueError('DOCS_REPARSE_REJECTED')
-    summary['metrics_csv']='48_ALL_OBSERVATION_MODEL_METRICS.csv' if rows else None
+    summary['metrics_files']=write_csv_parts(docs,'48_ALL_OBSERVATION_MODEL_METRICS.csv',rows)
+    summary['monthly_metrics_files']=write_csv_parts(docs,'48_ALL_OBSERVATION_MONTHLY_METRICS.csv',calendar or [])
+    summary['metrics_csv']=summary['metrics_files'][0]['name'] if len(summary['metrics_files'])==1 else None
     summary['item_inventory_csv']='48_ALL_OBSERVATION_ITEM_INVENTORY.csv'
-    summary['monthly_metrics_csv']='48_ALL_OBSERVATION_MONTHLY_METRICS.csv' if calendar else None
+    summary['monthly_metrics_csv']=summary['monthly_metrics_files'][0]['name'] if len(summary['monthly_metrics_files'])==1 else None
     summary['monthly_metrics_rows']=len(calendar or [])
+    summary['metrics_rows']=len(rows)
+    summary['csv_max_data_rows_per_file']=MAX_CSV_ROWS
+    summary['csv_manifest_policy']='ONLY_LISTED_FILES_ARE_CURRENT_UNLINKED_PREVIOUS_FILES_ARE_HISTORICAL'
     text=json.dumps(summary,ensure_ascii=False,indent=2,allow_nan=False)
     (docs/'48_ALL_OBSERVATION_MODEL_PROGRESS.json').write_text(text,encoding='utf-8')
-    if rows:
-        metrics=docs/summary['metrics_csv']
-        with metrics.open('w',encoding='utf-8-sig',newline='') as stream:
-            writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
-    if calendar:
-        with (docs/summary['monthly_metrics_csv']).open('w',encoding='utf-8-sig',newline='') as stream:
-            writer=csv.DictWriter(stream,fieldnames=list(calendar[0]));writer.writeheader();writer.writerows(calendar)
     # Keep a previous verified score publication if no new TEST is ready.
     fields=['item_code','label','semantic_type','representation','disposition','scalar_forecast_eligible','channel_count','held_rows','numeric_rows','first','last','reason_codes']
     with (docs/summary['item_inventory_csv']).open('w',encoding='utf-8-sig',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()
+        writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader()
         for item in inventory['items']:
             record={key:item.get(key) for key in fields};record['reason_codes']=';'.join(item.get('reason_codes',[]))
             if '\ufffd' in str(record.get('label')):record['label']=item['item_code']

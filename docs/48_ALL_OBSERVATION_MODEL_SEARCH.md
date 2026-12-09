@@ -58,7 +58,11 @@
 
 기존 공통 `PredictionAdapter` 18계열을 재사용한다: Persistence, Seasonal Naive, Moving Average, Harmonic, Ridge, Random Forest, HistGradientBoosting, XGBoost, LightGBM, LSTM, GRU, TCN, PatchTST, CNN-LSTM, ARIMA, SARIMAX, TFT, iTransformer. Ridge alpha 0.1·1·10을 펼쳐 채널당 20설정이다. 하나의 seed와 사전 고정한 설정 범위의 비교이며 모든 가능한 구조·하이퍼파라미터를 탐색한 전역 최적 결과로 해석하지 않는다.
 
+구현의 출처·이식 편차는 [45번](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)을 따른다. TFT는 원저자 근거의 PyTorch point/sparse-horizon adaptation이다. iTransformer는 원저자 핵심 구현을 보존했지만 이 트랙의 D=1 입력에서는 변수 token도 하나여서 다변량·공간 관계 분석 효과를 검증하지 않는다.
+
 신경망은 `SEASONAL_STUDY_V1`, CPU 학습 1스레드, 최소 15·최대 300 Epoch, Validation patience 10을 사용한다. 기존 100 Epoch 초안은 실제 fit·plan 0건 시점에 300으로 바꾸고 superseded 영수증을 보존했다. MAX_EPOCHS는 충분 수렴으로 표시하지 않는다. 모델별 실제 설정·Epoch·best loss·정지 원인·라이브러리/라이선스·시간·원천/분할·artifact SHA를 기록한다. 이 트랙은 **정확한 한 채널의 단변량**이며 다변량·다중 관측소 통합 학습 완료로 표시하지 않는다.
+
+실제 환경은 Python 3.14.2, NumPy 2.4.6, scikit-learn 1.8.0, PyTorch 2.12.0, XGBoost 3.4.1, LightGBM 4.7.0, statsmodels 0.15.0, DuckDB 1.5.6이다. [공개 환경·라이선스·원 구현 참조·수치 소스 SHA](48_ALL_OBSERVATION_ENVIRONMENT.json)는 실제 동결 `environment.json`에서 필요한 필드만 추출했다. 가용 Adapter 목록과 채널별 학습 성공을 구분한다. 재생 시 과학 라이브러리와 원천/프로토콜/모델 파일을 함께 일치시켜야 하며 임의의 새 환경에서 bitwise 재현을 보장하지 않는다.
 
 모든 후보가 성공 또는 명시적 실패/차단 상태로 닫힌 후 Validation MAE로 전체 지평과 지평별 후보를 선정하고 immutable selector를 저장한다. 이후에만 TEST 값을 로드하고 같은 모델과 같은 TEST population으로 평가한다. 실패 후보를 숨기거나 TEST로 모델을 다시 선정하지 않는다. 실제 파일과 모델 재로드 예측을 검증한 체크포인트를 재사용하며 완료한 채널과 미완료·입력 차단을 구분한다.
 
@@ -133,4 +137,25 @@
 
 게시 CLI는 immutable 보고서·선정본·분할 snapshot·artifact와 cached 상태/지표의 일치를 확인하고 독립 영수증이 있는 파생 지표만 게시한다. 영수증 불일치는 오류, 누락은 검토 대기다. 원문 행·가중치·세션 token은 GitHub에 올리지 않는다.
 
+전체 큐의 월별 CSV는 추정 203 MiB로 커질 수 있어 파일당 **최대 10,000행**으로 분할한다. 진행 JSON의 `metrics_files`·`monthly_metrics_files`가 현재 파일명·행 수·정확한 SHA 목록이다. 한 파일이면 위 기본 CSV를 사용하고, 여러 파일이면 `_0001.csv` 같은 번호를 붙이며 `metrics_csv`/`monthly_metrics_csv` 단일 링크는 null이다. 목록에 없는 이전 파일은 과거 체크포인트로만 보존하고 현재 모집단에 합치지 않는다. CSV는 LF로 기록해 Git의 줄바꿈 정규화 후에도 게시 SHA가 유지된다. GitHub 파일 크기 제한 안에서 모든 모델의 집계 지표를 보존한다.
+
 전체 채널 학습 완료, 방향/벡터/공간장/프로파일의 승인 입력, 과거 wide SQL snapshot, 다변량/통합 비교, 이상탐지·QC 독립 정답, 연중·극한사건 검증, 운영 수용·배포가 남아 있다. 조위 10년 이상/7·14·30일 비교도 [47](47_ALL_STATION_LONG_TERM_FORECAST.md)의 별도 동결 실행으로 계속 관리한다. 이 단기 트랙의 대표 3채널을 전체 최적 운영 모델 완료로 해석하지 않는다.
+
+## 지속 검증·문서·GitHub 실행 체크포인트
+
+게시 시점 **2026-12-09T11:52:37.354667+00:00**에 TEST 완료 후 독립 검증을 통과한 채널은 **9개·180설정·360회 fresh reload**다. 공개 지표는 지평별 540행·월별 3,240행이다. 수온·염분·유속에 더해 기압·기온·전기전도도·파고/주기의 후속 채널을 포함한다. 위 첫 3채널 표는 최초 체크포인트이며, 이후 채널별 선정 모델·학습 조건·지표는 현재 CSV manifest와 진행 JSON을 따른다. 이 시점의 전체 처리 현황은 TEST 완료 10개·차단 908개·실제 성공 설정 218개이며 동결 계획 전체는 계속 실행 중이다.
+
+`verify_observation_model_reports.py`는 완료 TEST만 열고 보고서·계획·분할·selector·입력/정답 membership·전체 eligible origin·TRAIN-only scaler·저장 artifact·best Validation checkpoint·VAL/TEST 재추론과 지표를 검증한다. 미완료 TEST는 열지 않고 기존 영수증도 현재 의존 SHA에 다시 결합한다. 새 영수증/실패 진단은 repo 밖에 원자 기록한다. **같은 동결 Adapter loader를 사용하므로 독립 추론 구현 검증은 아니며**, 원문 Parquet 평균을 매번 다시 적산하지 않는다. 최초 3채널의 별도 원문 복원 검증과 후속 채널의 lineage/hash 검증 범위를 구분한다. 재추론은 CPU float32 차이를 기록하며 rtol/atol 1e-6 이내를 요구한다.
+
+`observe_observation_campaign.py`는 지정 worker의 PID·시작시각·명령/계획을 확인하고 새 완료 채널마다 verifier → publisher → 공개 집계 파일만 커밋/push한다. `--push`는 명시 옵션이며 지정 remote `ocean-ai`의 `HEAD:main`에 non-force로 반영하고 원격 SHA를 확인한다. 파일 manifest의 이름·행 수·SHA, commit의 경로·blob·parent까지 검증한다. OS-held lease로 두 observer의 동시 게시를 막는다. 다른 staged/dirty 파일·HEAD/원격 변경·인증/검증 오류가 생기면 게시를 멈추고 원인을 기록하며 학습 worker는 조작하지 않는다.
+
+총괄 최종 관련 회귀 **68 passed**(verifier 17 + observer 33 + publisher 18), 별도 원격 무쓰기 실제 dry-run 9채널/540·3,240행, 동일 HEAD·index·원래 문서·학습 환경/PID 유지까지 확인했다. 동시 새 TEST 완료를 append로 허용하는 최종 제어 보완은 추가 회귀에 포함했다. dry-run의 이전 코드 판본과 최종 코드의 회귀 증거는 구분 보존한다. 후속 5채널×3지평×20모델의 실제 HTTP 값·전체 지표도 4,800개 독립 검사를 통과했다. [검증 집계](48_ALL_OBSERVATION_VERIFICATION.json)를 함께 확인한다.
+
+기본 backend 작업 디렉터리에서 실행하는 CLI는 다음과 같다. 실행 중인 동일 캠페인 worker는 중복 실행하지 않는다.
+
+```powershell
+python -m app.scripts.verify_observation_model_reports --campaign abench-cfd91632443e8f568bea44c9 --max-jobs 1
+python -m app.scripts.publish_observation_model_reports --campaign-id abench-cfd91632443e8f568bea44c9
+```
+
+observer는 이와 별도로 `--campaign-id`, `--worker-pid`, `--worker-create-time`, `--repo`, `--interval-seconds`와 선택 `--push`를 요구한다. 해당 실행의 실제 영수증에서 현재 PID/birth를 확인한다. `--once --dry-run`은 문서·Git 무쓰기 점검이다. 제어 상태는 로컬 캠페인 디렉터리의 `observer/state.json`에 보존한다. PC/worker 중단 또는 게시 오류 후에는 실제 상태·코드/원격 기준을 확인하고 재개하며 완료로 표시하지 않는다.

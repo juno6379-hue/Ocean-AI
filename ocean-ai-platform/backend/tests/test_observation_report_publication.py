@@ -1,5 +1,6 @@
 """Synthetic publication safety contracts; no operational or actual TEST reads."""
 from copy import deepcopy
+import csv
 import json
 import pytest
 import numpy as np
@@ -68,6 +69,43 @@ def test_empty_new_campaign_never_links_previous_campaign_scores(evidence,tmp_pa
     publish.write_publication(repo,summary,rows,inventory)
     assert summary['metrics_csv'] is None and old.read_text()=='previous verified campaign'
     assert not summary['validation_selected_test_metrics']
+    assert summary['metrics_files']==summary['monthly_metrics_files']==[]
+
+
+def test_large_publications_partition_all_rows_preserve_history_and_hash_committable_lf(evidence,tmp_path,monkeypatch):
+    campaign,inventory,path,receipt=evidence;path.write_text(json.dumps(receipt))
+    summary,rows=publish.collect(campaign,inventory,tmp_path)
+    repo=tmp_path/'repo';docs=repo/'docs';docs.mkdir(parents=True)
+    (repo/'ocean-ai-platform/backend').mkdir(parents=True)
+    (docs/'README.md').write_text('fixture');(docs/'current_status.json').write_text('{}')
+    old=docs/'48_ALL_OBSERVATION_MODEL_METRICS.csv';old.write_text('previous verified checkpoint')
+    monkeypatch.setattr(publish,'MAX_CSV_ROWS',2)
+    values=[dict(rows[0],fixture_id=i) for i in range(5)]
+    publish.write_publication(repo,summary,values,inventory,calendar=values)
+    assert summary['metrics_csv'] is summary['monthly_metrics_csv'] is None
+    assert old.read_text()=='previous verified checkpoint'
+    for key in ['metrics_files','monthly_metrics_files']:
+        parts=summary[key];assert [r['rows'] for r in parts]==[2,2,1]
+        restored=[]
+        for record in parts:
+            p=docs/record['name'];assert publish.sha(p)==record['sha256']
+            assert b'\r\n' not in p.read_bytes()
+            with p.open(encoding='utf-8-sig',newline='') as stream:restored.extend(csv.DictReader(stream))
+        assert [int(r['fixture_id']) for r in restored]==list(range(5))
+
+
+def test_publication_refuses_linked_csv_output(tmp_path):
+    # Exercise the explicit refusal without requiring Windows symlink privileges.
+    from unittest.mock import patch
+    with patch('pathlib.Path.is_symlink',return_value=True):
+        with pytest.raises(ValueError,match='REPARSE_REJECTED'):
+            publish.write_csv_parts(tmp_path,'48_ALL_OBSERVATION_MODEL_METRICS.csv',[{'mae':1}])
+
+
+@pytest.mark.parametrize('name',['../outside.csv','C:/outside.csv','arbitrary.csv'])
+def test_csv_partition_cannot_choose_an_unrelated_output(tmp_path,name):
+    with pytest.raises(ValueError,match='BASENAME_INVALID'):
+        publish.write_csv_parts(tmp_path,name,[{'mae':1}])
 
 
 @pytest.mark.parametrize('alter',['selection','metric','coverage','comparison'])

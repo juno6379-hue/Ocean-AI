@@ -6,6 +6,8 @@
 
 12/9 **전체 관측 항목 모델 탐색**을 추가했다. 218개 항목·2,127채널을 원천/관측소/수심별로 보존하고 18계열·20설정을 공통 1·6·24h로 비교한다. 첫 수온·염분·유속 3채널의 **실제 60설정 학습·2026년 1~6월 TEST·120회 저장 모델 재로드**를 독립 검증했다. 전체 큐는 계속 실행 중이며 차단·검토 대기를 완료와 구분한다. 실측·예측·잔차와 실제 학습 조건은 `/forecasting?workspace=all-observations`에서 확인한다. [48 실행·선정 근거](48_ALL_OBSERVATION_MODEL_SEARCH.md) · [시점별 진행 JSON](48_ALL_OBSERVATION_MODEL_PROGRESS.json) · [지평별 지표](48_ALL_OBSERVATION_MODEL_METRICS.csv) · [월별 지표](48_ALL_OBSERVATION_MONTHLY_METRICS.csv) · [전체 항목 목록](48_ALL_OBSERVATION_ITEM_INVENTORY.csv). 원문 숫자 기반 개발 비교이며 물리 승인·운영 배포와 전체 항목 최적화는 아직 완료되지 않았다.
 
+후속 12/9 체크포인트는 **9채널·180설정·360회 fresh reload**, 공개 지평별 540행·월별 3,240행이다. 지속 검증·게시 도구의 최종 관련 회귀 68건을 통과했다. 이후 검증분은 진행 JSON의 CSV manifest로 추가한다.
+
 아래 47번 이하의 수치·상태는 각 문서의 날짜 있는 체크포인트이며 새 전체 항목 트랙과 합산하지 않는다.
 
 12/9 전체 원천의 **10년 이상 장기 예측**을 준비했고 325개 메타데이터 entity 중 17개 원천 코드가 조건을 통과했다. 인천 대표 조건에서는 실제 13년 TRAIN과 같은 247개 Validation origin으로 요청한 **12계열·14설정의 7·14·30일 실측/예측/잔차**를 검증했다. 전체 **4,803개 작업은 계속 실행 중**이며 독립 TEST와 최종 선정은 아직 열지 않았다. LSTM 대표 조건은 300epoch 상한으로 수렴 미확인이다. [47 실행·검증 문서](47_ALL_STATION_LONG_TERM_FORECAST.md)·[현재 진행 집계](47_ALL_STATION_LONG_TERM_PROGRESS.json)·[Validation 지표](47_LONG_TERM_REPRESENTATIVE_VALIDATION.csv). `/forecasting?workspace=long-term`에서 실제 진행과 완료 모델 곡선을 확인한다.

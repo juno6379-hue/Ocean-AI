@@ -1,7 +1,7 @@
 {
   "schema_version": "all-observation-public-verification-checkpoint-1",
   "as_of_utc": "2026-12-09",
-  "scope": "FIRST_THREE_CHANNELS_AND_INTEGRATED_IMPLEMENTATION_NOT_FULL_QUEUE_COMPLETION",
+  "scope": "FIRST_THREE_SOURCE_MEAN_AUDITS_AND_NINE_MODEL_CHANNELS_NOT_FULL_QUEUE_COMPLETION",
   "actual_first_three": {
     "model_configurations": 60,
     "families": 18,
@@ -55,9 +55,16 @@
       }
     },
     "backend-publication-final.log": {
-      "sha256": "708d4bc7288b2235da090246cf09952354b1c374dcf4f859f5d2ceeab9c948e7",
+      "sha256": "4737b06b5a5e276e5d791c18a263ddc08fb3d5676af2c2c3f0ab50e5bbb71362",
       "result": {
-        "passed": 13,
+        "passed": 18,
+        "warnings": 1
+      }
+    },
+    "backend-publication-pipeline-final.log": {
+      "sha256": "a5ddb3c7cc8c86befc03d614b1a1309d9f0aed6538b96b106a40c6415786eeab",
+      "result": {
+        "passed": 68,
         "warnings": 1
       }
     }
@@ -65,12 +72,41 @@
   "independent_receipts": {
     "independent-final-three-channel-verification.json": "90ffb9304ab9bc72fbf70a100f49c20ad63b372408dec99469e34be5e80cf115",
     "independent-publication-math-verification.json": "244d0a7097529ea5635e517b15bcde1cc4e9e07b44e6dba56b64b7a1e46c28c0",
-    "independent-root-final-runtime-check.json": "169012d5c71d7a6752eb1fe35d0c5a322072b4707e5cbe2fb6e72ae11cfda031"
+    "independent-root-final-runtime-check.json": "169012d5c71d7a6752eb1fe35d0c5a322072b4707e5cbe2fb6e72ae11cfda031",
+    "independent-csv-shard-boundary-verification.json": "9f8026d9da51c477cd1d91d30d019967c15954b2fdce84a2b725877b198fcdc6",
+    "independent-publication-control-review.json": "ea9a1d1605d302aee20b9f85bb1cd5a9f7e8c04b2a811fdc512fde0f3c4164f9",
+    "independent-root-additional-channel-http-replay.json": "862b1cc8f5628d2403289908b98c3a2c4086aa485665a4fb8d69668461547971",
+    "observer-control-verification.json": "8518ebca421b5eba24f8673a35d131092529e59894f43a1c408ef949ab243df4",
+    "observer-actual-readonly-smoke.json": "a78dec488c265d4460591b5578f695c824a72c18d088f7067f01fc8ac21e1bd3",
+    "reusable-verifier-implementation-verification.json": "5f98d7568179b8bdcbc6b7d4174c96190c2a817c6482d5b05a43ef9f6765e982",
+    "independent-publication-math-verification-9channels-1a236fde2783bb31.json": "1ebb833a620468f8322fc499ab9c2d0e23659855981fa3e39728fafa0daa541e"
   },
   "no_combined_test_count": "Related tests overlap with the full regression; counts must not be added. Later verifier/observer tests are a separate group.",
   "limitations": [
     "Unknown physical units, sensor lifecycle, source QC and available-at remain unapproved.",
     "Source/raw numeric results are retrospective development comparisons.",
     "Entire catalog optimization and operational deployment are incomplete."
-  ]
+  ],
+  "verified_aggregate_snapshot": {
+    "as_of": "2026-12-09T11:52:37.354667+00:00",
+    "channels": 9,
+    "model_configurations": 180,
+    "actual_model_artifact_reloads": 360,
+    "metric_rows": 540,
+    "monthly_metric_rows": 3240,
+    "not_full_queue_complete": true
+  },
+  "post_validation_aggregate_attestation": {
+    "receipt": "independent-publication-math-verification-9channels-1a236fde2783bb31.json",
+    "sha256": "1ebb833a620468f8322fc499ab9c2d0e23659855981fa3e39728fafa0daa541e",
+    "independent_checks": 1740838,
+    "verified_channels": 9,
+    "verified_model_configurations": 180,
+    "overall_metric_rows": 540,
+    "monthly_metric_rows": 3240,
+    "max_absolute_metric_difference": 1.819e-12,
+    "stable_csv_inventory_environment_bound": true,
+    "document_hashes_are_review_time_observations": true,
+    "only_this_attestation_was_added_after_public_packet_review": true
+  }
 }

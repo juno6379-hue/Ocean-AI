@@ -9,5 +9,6 @@
 - 모든 변경과 실제 실험 결과는 해당 `docs/` 실행 문서, `docs/README.md`, `docs/current_status.json`에 반영한다. 기간·실제 건수·설정·환경·해시·선정 근거·검증 결과·실패·미완료를 기록한다. 장시간 작업은 실제 영수증으로 진행을 보존하고 완료 전 성공으로 표시하지 않는다.
 - 검증된 변경 단위마다 코드와 현행 문서를 함께 커밋하고 사용자가 지정한 `https://github.com/juno6379-hue/Ocean-AI`에 push한다. 이 작업본의 remote는 `ocean-ai`이며 `origin`은 다른 저장소이므로 사용하지 않는다. 사용자가 달리 지시하지 않으면 현재 작업 브랜치에서 non-force 방식으로 지정 저장소의 `main`에 반영하고 원격 SHA를 확인한다. 인증 등으로 반영하지 못하면 실제 원인을 기록한다.
 - 원문 관측 행, 모델 가중치, 로컬 세션 capability, 인증정보와 개인 환경설정은 Git에 넣지 않는다. 공개 가능한 집계 지표·프로토콜·증빙 해시와 소스만 반영한다. GitHub 코드 반영과 이 PC의 개발 시험 배포, 운영 모델 배포를 구분한다.
+- 활성 학습/observer가 있으면 repo 밖 실행 영수증과 캠페인 `observer/state.json`의 PID·시작시각·HEAD를 확인한다. observer의 Git 게시와 수동 코드 커밋을 동시에 진행하지 않는다. 코드 변경은 검증된 별도 변경 단위로 반영하고, 기존 동결 학습의 소스·환경과 완료 모델을 보존한다. 최신 CSV는 진행 JSON의 manifest에 선언된 파일·행 수·SHA로 읽고, 연결되지 않은 이전 CSV는 과거 체크포인트로 구분한다.
 
 현재 실행 범위: [전체 관측소 조위 장기 비교](docs/47_ALL_STATION_LONG_TERM_FORECAST.md), [전체 관측 항목 모델 탐색](docs/48_ALL_OBSERVATION_MODEL_SEARCH.md).
