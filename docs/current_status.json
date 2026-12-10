@@ -2035,7 +2035,7 @@
   },
   "all_observation_model_search": {
     "schema_version": "all-observation-publication-1",
-    "as_of": "2026-12-10T05:53:42.464037+00:00",
+    "as_of": "2026-12-10T06:06:16.655628+00:00",
     "campaign_id": "abench-cfd91632443e8f568bea44c9",
     "status": "IN_PROGRESS_NOT_ALL_ITEMS_OPTIMIZED",
     "inventory_sha256": "26b699753a4baf5a9e5940c732f89b7e0570bea4ecc6cb0275b6090ee63849ae",
@@ -2140,7 +2140,7 @@
       "blocked_jobs": 956,
       "failed_jobs": 0,
       "total_candidates": 42540,
-      "completed_candidates": 3232,
+      "completed_candidates": 3238,
       "failed_candidates": 0
     },
     "item_channel_counts": {
@@ -135547,15 +135547,15 @@
   },
   "fusion_expansion_progress": {
     "name": "50_FUSION_EXPANSION_PROGRESS.json",
-    "sha256": "ce09d5e677cb285b910050763140b084605e9115f142c38793b44f9134005ea0",
+    "sha256": "44bfbda112b52b30828bdbb1580be718b0cb55d4dbb94c2a72278004a4c50870",
     "schema_version": "fusion-expansion-public-progress-1",
     "catalog_sha256": "3d7e2dfeefe8aa5a319c0c0824d1f8cf39d4e746673040a18e6d9300930c0e2a",
     "expansion_id": "fexp-9728645b27f79d271c4db320",
-    "as_of": "2026-12-10T05:54:11.791009+00:00",
+    "as_of": "2026-12-10T06:06:44.089223+00:00",
     "native_items": 218,
     "native_channels": 2127,
     "metadata_cases": 4674,
-    "numeric_ready_train_validation": 264,
+    "numeric_ready_train_validation": 271,
     "numerical_scores_published": false,
     "development_only": true
   }
