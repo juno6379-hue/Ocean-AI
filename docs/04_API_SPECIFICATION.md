@@ -1,5 +1,20 @@
 # 04. API 명세
 
+## 2026-12-10 전수 융합 확대
+
+`/forecasting?workspace=fusion-expansion`은 전체 원천 카탈로그와 실제 준비·학습·평가를 연결한다. 기존 API와 관측 범위가 포함된 단일 실험실 URL은 유지한다. 새 경로는 개발 환경·loopback·허용 Origin만 받으며, 운영 Authorization/cookie와 임의 query를 거부하고 `no-store`로 응답한다. 조회만으로 학습이나 세션을 만들지 않는다.
+
+| 경로 (`/api/prediction-lab` 아래) | Method | 계약 |
+|---|---|---|
+| `/fusion-expansion/context` | GET | 218항목·2,127 exact채널·4,674개 선언 과제, 코드 분모·보완 사유. 학습 완료 아님 |
+| `/fusion-expansion/expansions` | GET | 전수 실행 목록·요약. 무거운 전체 모델 이력 제외 |
+| `/fusion-expansion/expansions/{fexp}` | GET | 전역 stage 분모와 최대50개 case. 선택 query는 `case_ids`만 허용(중복 없는 fcase ID 최대50개) |
+| `/fusion-expansion/campaigns/{fusion}` | GET | 실제 준비된 단계의 데이터셋·기간·입력·모델·적합/Val/TEST 상태·hash |
+| `/fusion-expansion/campaigns/{fusion}/reliability` | GET | TEST 평가 뒤 동일 report/stage SHA의 typed·calendar 신뢰도. 평가 전409 |
+| `/sessions/{plab}/fusion-expansion/{fusion}/compare` | POST | 별도 capability, stage, report/Validation snapshot SHA와 **선택 node 모집단 SHA**의 CAS. 실제 실측·예측·잔차용 값과 전체 고정 모집단 지표 |
+
+비교 입력은 `expected_report_sha256`, `expected_pair_population_sha256`, `stage`, `model_ids`, `node_index`, `horizon_hours`, `split`, `limit`, `offset`이다. stage는 CLASSICAL/DEEP, split은 VALIDATION/TEST, 지평은 실제 선언1/6/24h, 모델 최대30개, 응답 페이지 최대2,000행이다. 선택 불일치409·없는 준비404·범위/중복/추가필드422·capability401을 구별한다. 전역/선택 node pair SHA를 함께 반환한다. 실제 source 시계를 UTC로 추정하지 않는다. 상세는 [50번](50_ALL_OBSERVATION_FUSION_EXPANSION.md)을 따른다.
+
 2026-12-09 전체 관측 항목 비교 추가: `/forecasting?workspace=all-observations`에서 원천별 실제 학습 상태·선정 모델·실측/예측/잔차를 조회한다. [48번 실행·검증](48_ALL_OBSERVATION_MODEL_SEARCH.md)을 따른다.
 
 | 경로 | Method | 주요 입력·결과 |

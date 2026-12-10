@@ -127,7 +127,15 @@ export async function predictionLabRequest(path:string,{token,body,signal,keepal
  const fusionRead=body===undefined&&/^\/fusion\/(?:context|recovery|reconciliation|campaigns(?:\/fusion-[0-9a-f]{24}(?:\/(?:reliability|contrasts))?)?)$/.test(path);
  const fusionCompare=body!==undefined&&/^\/sessions\/plab-[0-9a-f]{32}\/fusion\/fusion-[0-9a-f]{24}\/compare$/.test(path);
  const closeSession=body!==undefined&&/^\/sessions\/plab-[0-9a-f]{32}\/close$/.test(path);
- if(!/^\/(history|context(?:\?month=20\d{2}-(?:0[1-9]|1[0-2]))?|studies(?:\/study-[0-9a-f]{20})?|sessions(?:\/[A-Za-z0-9_-]+(?:\/(?:runs(?:\/[A-Za-z0-9_-]+(?:\/(?:deploy|predict|compare|rollback|anomaly))?)?|studies\/study-[0-9a-f]{20}\/compare))?)?)$/.test(path)&&!/^\/(?:long-term-studies(?:\/long-study-[0-9a-f]{20})?|sessions\/[A-Za-z0-9_-]+\/long-term-studies\/long-study-[0-9a-f]{20}\/compare)$/.test(path)&&!metricsPath&&!allRead&&!allCompare&&!fusionRead&&!fusionCompare&&!closeSession)throw new Error('예측 실험실 요청 경로가 올바르지 않습니다.');
+ const expansionRead=body===undefined&&/^\/fusion-expansion\/(?:context|expansions(?:\/fexp-[0-9a-f]{24})?|campaigns\/fusion-[0-9a-f]{24}(?:\/reliability)?)$/.test(path);
+ let expansionCaseRead=false;
+ if(body===undefined&&path.startsWith('/fusion-expansion/expansions/')){
+  const parsed=new URL(path,'http://prediction-lab.invalid'),ids=parsed.searchParams.get('case_ids');
+  const selected=ids?.split(',')||[];
+  expansionCaseRead=parsed.origin==='http://prediction-lab.invalid'&&/^\/fusion-expansion\/expansions\/fexp-[0-9a-f]{24}$/.test(parsed.pathname)&&!parsed.hash&&[...parsed.searchParams.keys()].length===1&&parsed.searchParams.getAll('case_ids').length===1&&selected.length>=1&&selected.length<=50&&new Set(selected).size===selected.length&&selected.every(id=>/^fcase-[0-9a-f]{24}$/.test(id));
+ }
+ const expansionCompare=body!==undefined&&/^\/sessions\/plab-[0-9a-f]{32}\/fusion-expansion\/fusion-[0-9a-f]{24}\/compare$/.test(path);
+ if(!/^\/(history|context(?:\?month=20\d{2}-(?:0[1-9]|1[0-2]))?|studies(?:\/study-[0-9a-f]{20})?|sessions(?:\/[A-Za-z0-9_-]+(?:\/(?:runs(?:\/[A-Za-z0-9_-]+(?:\/(?:deploy|predict|compare|rollback|anomaly))?)?|studies\/study-[0-9a-f]{20}\/compare))?)?)$/.test(path)&&!/^\/(?:long-term-studies(?:\/long-study-[0-9a-f]{20})?|sessions\/[A-Za-z0-9_-]+\/long-term-studies\/long-study-[0-9a-f]{20}\/compare)$/.test(path)&&!metricsPath&&!allRead&&!allCompare&&!fusionRead&&!fusionCompare&&!closeSession&&!expansionRead&&!expansionCompare&&!expansionCaseRead)throw new Error('예측 실험실 요청 경로가 올바르지 않습니다.');
  if(closeSession&&!token)throw new Error('비교 세션 종료에는 해당 세션 인증이 필요합니다.');
  const headers=new Headers({Accept:'application/json'});if(body!==undefined)headers.set('Content-Type','application/json');if(token)headers.set('X-Prediction-Lab-Token',token);
  const response=await fetch(API_BASE_URL+'/prediction-lab'+path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal,keepalive});

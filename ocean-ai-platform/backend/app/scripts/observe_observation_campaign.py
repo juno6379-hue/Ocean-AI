@@ -24,6 +24,7 @@ import time
 import psutil
 
 from app.core.atomic_io import replace_with_retry
+from app.core.publication_io import read_bytes as read_publication_bytes
 
 
 VERSION = 'observation-campaign-observer-1'
@@ -60,7 +61,7 @@ def digest(path):
 
 
 def read(path):
-    return json.loads(Path(path).read_bytes())
+    return json.loads(read_publication_bytes(path))
 
 
 def save(path, value):
@@ -513,6 +514,7 @@ def observe(options,*,snapshot_reader=None,worker_reader=None,verifier=None,publ
         except Exception as error:
             state.update(status='BLOCKED_OBSERVER_TRAINING_UNCHANGED',error_code=error.code if isinstance(error,ObserverError) else 'OBSERVER_'+type(error).__name__.upper(),
                          expected_head=git.expected_head,updated_at=now(),training_process_modified=False)
+            state['error_context']={'exception_type':type(error).__name__,'errno':getattr(error,'errno',None),'winerror':getattr(error,'winerror',None)}
             save(state_path,state)
             if isinstance(error,ObserverError):raise
             raise ObserverError(state['error_code']) from None

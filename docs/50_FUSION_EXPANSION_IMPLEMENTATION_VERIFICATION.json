@@ -1,0 +1,370 @@
+{
+  "schema_version": "fusion-expansion-implementation-verification-1",
+  "as_of": "2026-12-10T02:15:52.026454+00:00",
+  "status": "IMPLEMENTATION_VERIFIED_FULL_QUEUE_RUNNING_NOT_ALL_ITEMS_TRAINED",
+  "expansion_id": "fexp-9728645b27f79d271c4db320",
+  "catalog_sha256": "3d7e2dfeefe8aa5a319c0c0824d1f8cf39d4e746673040a18e6d9300930c0e2a",
+  "preparation_plan_sha256": "9728645b27f79d271c4db320f2ea427a2c4bb46174dd22410b76184070bf7799",
+  "environment_sha256": "795291e8c5f54d55f1229d2a28989f578c717efc45aca7991d16075e93acd408",
+  "whole_catalog": {
+    "global_ragged_cases": 261,
+    "legacy_inputs_are_not_v2_trained_models": true,
+    "legacy_target_only_prepared_inputs": 8,
+    "metadata_cases": 4674,
+    "native_channels": 2127,
+    "native_exact_station_codes": 138,
+    "native_items": 218,
+    "registry_entities": 325,
+    "registry_native_code_union": 358,
+    "synchronous_cohort_cases": 469
+  },
+  "actual_preparation_at_release": {
+    "actual_blocked_cases": 7,
+    "case_status_counts": {
+      "BLOCKED_ACTUAL_PREPARATION": 7,
+      "PREPARING_ACTUAL_TRAIN_VALIDATION": 1,
+      "READY_TRAIN_VALIDATION": 24,
+      "WAITING_ACTUAL_PREPARATION": 4642
+    },
+    "metadata_items_preserved_without_numeric_cases": 92,
+    "metadata_items_with_declared_numeric_cases": 126,
+    "numeric_preparation_completed_for_whole_catalog": false,
+    "numeric_readiness_basis": "AUTHORITATIVE_PREPARATION_MANIFEST_NOT_INDEPENDENT_PER_CASE_REPLAY",
+    "numeric_ready_train_validation": 24,
+    "resource_wait_cases": 0
+  },
+  "actual_queue_at_release": {
+    "attempted_candidates": 576,
+    "deep_stage_policy": "AFTER_ALL_CLASSICAL_CASES_TERMINAL_WITH_PRIOR_TEST_EXPOSURE_DISCLOSED",
+    "expansion_id": "fexp-9728645b27f79d271c4db320",
+    "fit_calls_are_not_successful_models_or_independent_samples": true,
+    "fit_calls_including_failed_attempts": 144,
+    "numerical_results_status": "NOT_PUBLISHED_BY_METADATA_PROGRESS_WRITER",
+    "phase": "BREADTH_CLASSICAL",
+    "stages": {
+      "CLASSICAL": {
+        "blocked_candidate_results": 432,
+        "case_status_counts": {
+          "BLOCKED_PREPARATION": 7,
+          "VALIDATION_CLOSED_WAITING_SOURCE_PREPARATION": 24,
+          "WAITING_PREPARATION": 4643
+        },
+        "cases": 4674,
+        "failed_candidate_results": 0,
+        "successful_candidate_results": 144,
+        "test_evaluated_cases": 0,
+        "validation_selectors_frozen": 24
+      },
+      "DEEP": {
+        "blocked_candidate_results": 0,
+        "case_status_counts": {
+          "BLOCKED_PREPARATION": 7,
+          "WAITING_CLASSICAL_BREADTH": 24,
+          "WAITING_PREPARATION": 4643
+        },
+        "cases": 4674,
+        "failed_candidate_results": 0,
+        "successful_candidate_results": 0,
+        "test_evaluated_cases": 0,
+        "validation_selectors_frozen": 0
+      }
+    },
+    "status": "RUNNING",
+    "test_access_policy": "AFTER_ALL_AUTHORITATIVE_PREPARATION_TERMINAL_AND_CASE_STAGE_VALIDATION_SELECTOR",
+    "updated_at": "2026-12-10T02:15:12.091949+00:00"
+  },
+  "actual_replay_at_release": {
+    "schema_version": "independent-expansion-replay-1",
+    "status": "PASS",
+    "expansion_id": "fexp-9728645b27f79d271c4db320",
+    "verifier_source_sha256": "cc003e5eb0fdf604eee87b6579eaf945a83721ba7a0fcc44174ad588705e3a31",
+    "declared_cases": 4674,
+    "declared_stage_cases": 9348,
+    "whole_expansion_status": "WAITING_AUTHORITATIVE_PREPARATION",
+    "whole_expansion_phase": "CLASSICAL_BREADTH_WHILE_SOURCE_PREPARES",
+    "whole_expansion_complete": false,
+    "whole_expansion_snapshot_at": "2026-12-10T02:13:02.433393+00:00",
+    "whole_inventory_success": false,
+    "pending_campaigns_semantics": "ONLY_AVAILABLE_CAMPAIGNS_SKIPPED_BY_BOUND_NOT_WHOLE_QUEUE",
+    "bounded_unvisited_available_campaigns": 0,
+    "not_test_evaluated_including_blocked_by_stage": {
+      "CLASSICAL": 4674,
+      "DEEP": 4674
+    },
+    "whole_cases": 4674,
+    "verified_campaigns": 24,
+    "pending_campaigns": 0,
+    "verified_model_split_evaluations": 144,
+    "verified_validation_campaigns": 24,
+    "verified_test_campaigns": 0,
+    "checks": 619944,
+    "test_opened": false,
+    "metric_rows": 432,
+    "metrics_split": "SEPARATE_VALIDATION_AND_ALREADY_RELEASED_TEST",
+    "actual_training": true,
+    "independent_test_verified": false,
+    "operational_writes": 0,
+    "maximum_rows_per_csv": 10000,
+    "csv_sharding": "DETERMINISTIC_SPLIT_ORDER_MAX_10000_ROWS",
+    "historical_unlinked_files_are_not_current": true
+  },
+  "original_completed_reports_preserved": 142,
+  "implementation_sha256": {
+    "AGENTS.md": "bb32eeec457f5505f2da27f036672cb0a429ccc67ac57d838f4e19d74e8029d8",
+    "ocean-ai-platform/backend/app/api/routes_prediction_lab.py": "4a767866885c0333b2d2390b5c46ca2552197240a8f5d8c7668444319074d43f",
+    "ocean-ai-platform/backend/app/core/publication_io.py": "1f8de2c67af59570e337f2ff14a6d8672b04c695339fde3b9feae028d17fefc7",
+    "ocean-ai-platform/backend/app/scripts/observe_fusion_expansion.py": "25b3f09ca7aa87d639a3f78ccd3b7d690e382643011fe217dd088b8cc4393c5a",
+    "ocean-ai-platform/backend/app/scripts/observe_observation_campaign.py": "48c75b40e421e6d4dc54847e3e60ff45d009263103448f71fb23a1acab2139a8",
+    "ocean-ai-platform/backend/app/scripts/prepare_fusion_expansion.py": "a6f2b9232e15ba76b796e9d7be725a59aecb629a0870586fb58cc9ad5c91faf5",
+    "ocean-ai-platform/backend/app/scripts/publish_fusion_expansion_progress.py": "a9000da6cd95640a230fbad5c87d33e3c2d4f5d3b2377a86a4f947d82bce91a0",
+    "ocean-ai-platform/backend/app/scripts/publish_observation_model_reports.py": "7624f88639da059acee2b5e3cd7dc56b8537aac07612501d6f24189c9ad0771d",
+    "ocean-ai-platform/backend/app/scripts/run_fusion_expansion.py": "84fc197f8e675f4288ac31c27d1fee1ffe76ff0db3cc1df36d38de4a0c524718",
+    "ocean-ai-platform/backend/app/scripts/verify_fusion_expansion.py": "cc003e5eb0fdf604eee87b6579eaf945a83721ba7a0fcc44174ad588705e3a31",
+    "ocean-ai-platform/backend/app/services/fusion_expansion_benchmark.py": "ee45d0eb1694af2165ea805dbc9b2566e1792d5485abdf10a0f0331e2fdf597d",
+    "ocean-ai-platform/backend/app/services/fusion_expansion_catalog.py": "e490376615255230fa9bd0a39675a96e38abbce8c350b379223969484618bf24",
+    "ocean-ai-platform/backend/app/services/fusion_expansion_data.py": "5b5dd8b245ec7becd88428af8197fd10df08fe255101c6772230dee3a6571dd4",
+    "ocean-ai-platform/backend/app/services/fusion_expansion_models.py": "71aec47b9f21e44493bd23fb7e519e561a7ecc7f4bc1a55ed452b578ac2c6e16",
+    "ocean-ai-platform/backend/app/services/fusion_expansion_reliability.py": "62917866bedb45c6230fe5e7989ac61c1f0e613fbf5f5c42d8ac17ecdbf13e7c",
+    "ocean-ai-platform/backend/app/services/fusion_expansion_workspace.py": "f063dd6ff2aec9a6419d0967c771fd398d11d7c2279ded6f98472816a4c33586",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_benchmark.py": "9b6daa97863fdbe87562fe65423b71fbf38fe60aa0e21317faaac002d7e524f7",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_catalog.py": "12ae59c688944394ca8229a2396e239440ec994c1358fb6c1570db916d675227",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_data.py": "2e08a6208535237cc1e0e273e1985fd2df0fa461ad8cd5ec700e4e8075c47ad8",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_models.py": "becc4640a19d50271227fcb1d0a13eeb3916672cce44022ceebe466111595527",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_reliability.py": "c2d5202cb3380f22d845fccf55d7ca2afe199412ae6c5c199c79b9cae2795c25",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_reliability_projection.py": "ec7a8f7f42646a0494d803c8f1ab677d9d8aee920bb182e1c1f21b8edb6272c1",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_replay.py": "5f2d5d647687d47953254f53c8c036774d2cc8d286b46060978a5438679df881",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_replay_lifecycle.py": "cd6cd502efff5d2713066a7c4c51ad4efddabdb6157e939e6c14b3720b6781ba",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_replay_publication.py": "5ed1f9c6d2cebaee5a37b9e5ad710520cb6fe021d40fefff41c8d7a440a293e6",
+    "ocean-ai-platform/backend/tests/test_fusion_expansion_routes.py": "099c465907570c3d0df6dee36aba8169e387534701fa01b361cac51f1bc8ad1e",
+    "ocean-ai-platform/backend/tests/test_observe_fusion_expansion.py": "f4d7c1521c2bbb32928d85f8c1a3625bf5760a225de585190ad3057382f599fb",
+    "ocean-ai-platform/backend/tests/test_publication_io.py": "9c8bbcb6aff4791f69b77becf4ba73a662e26cbaabf99efd2fe0cb2397303e4d",
+    "ocean-ai-platform/backend/tests/test_publish_fusion_expansion_progress.py": "32da69d2044c0c761ee83992b5dcefb3ac3519c80e30436b8c9280270b2f53e6",
+    "ocean-ai-platform/frontend/src/components/AllObservationModelWorkspace.tsx": "2cce9d5b563e85664d81d26c393a627678181bdf7ec93a03965ab1aada537a38",
+    "ocean-ai-platform/frontend/src/components/ForecastStudyWorkspace.tsx": "988c4b5f2f3e6e40dfb898dd58cbf7c64dbc32471ea8a449ae586076edca4d2d",
+    "ocean-ai-platform/frontend/src/components/FusionExpansionWorkspace.tsx": "09ed457bb8738c1e4d525c5ccaa702cde4d09a07b40112470bc40160bbe0d299",
+    "ocean-ai-platform/frontend/src/components/FusionModelWorkspace.tsx": "5f80fb9a8a498f710b2826229e68a6ac5c88e0e875e9979e5cc69b3f59d853e4",
+    "ocean-ai-platform/frontend/src/components/LongTermForecastWorkspace.tsx": "892a84032f655629fa9db5085259bb153ef951654442afff5496a4c90386dd3c",
+    "ocean-ai-platform/frontend/src/components/PredictionLabWorkspace.tsx": "bf3e3fadeeecc33e0152a75be56b8cc01aa6949b4a7325cd19268b893135c062",
+    "ocean-ai-platform/frontend/src/data/documentVisibility.ts": "dcc78caf6c81ae0295344049200759f1ab2f074cbda1311644f0d00e8d0f2ffa",
+    "ocean-ai-platform/frontend/src/data/fusionExpansion.ts": "ddf3dc0b630081be4cfab52667c2ca3659c3ebdab893cd635ebd1c02d28b615e",
+    "ocean-ai-platform/frontend/src/data/predictionLab.ts": "69ee1dcdf18664c73ac2d4bb8df77c73dc7354676b8b741719cce6fb89225aa7",
+    "ocean-ai-platform/frontend/src/pages/Forecasting.tsx": "2d2c2d7410cb1bc4cba7096dc436bb13c7f52cfd417288b5c1c1c855cac2fd41",
+    "ocean-ai-platform/frontend/src/styles/fusionExpansion.css": "f6cf7d4c8914a6e2164b28b26197b3de76c77669a95169d52b8f8c386724c0ef",
+    "ocean-ai-platform/frontend/tests/document-visibility.test.mjs": "32361018e14c49d0b78dbb22cf4b2dbba155f132d9887b5a6f8689891a3401ae",
+    "ocean-ai-platform/frontend/tests/fusion-expansion-contract.test.mjs": "af87d20c9db9a51d397f85c8c2f35aa3fb417fbf56d18f39f97496cebbd05510",
+    "ocean-ai-platform/frontend/tests/fusion-expansion-fixtures.mjs": "75ea35ebf2d0be0f323ac8044673156643a6f5b218365a0f19dbedac1646a2b4",
+    "ocean-ai-platform/frontend/tests/fusion-expansion-ui.test.mjs": "06820c89b3289fd46f8418f937b49fbbdc81960bf6ac2f711ec80a30c846d4d6"
+  },
+  "publication_sha256_at_release": {
+    "docs/04_API_SPECIFICATION.md": "e8943cfefe95d945499ba453b6fb7e353aa148120ef70234d0f43f8ba69aa473",
+    "docs/19_MLOPS_VERSION_AND_EVALUATION.md": "bf077c75adba59308c21c49f55c06479a5ba40ba833aa67ce3d46001604b7b79",
+    "docs/48_ALL_OBSERVATION_MODEL_METRICS.csv": "3b8a94fb3847978e04533b73713c78844cc41bfe109fcd6fcd6c8f73b1fa822f",
+    "docs/48_ALL_OBSERVATION_MODEL_PROGRESS.json": "66ea3786bdb8a1ab87d55c00373bb262fe88102ef2f9af9cdbf257720e0eb481",
+    "docs/48_ALL_OBSERVATION_MONTHLY_METRICS_0004.csv": "f2ba86be4443518b53f9529e188d9a1d2d28b59f32b9dacd9be3c6638a3c6695",
+    "docs/48_ALL_OBSERVATION_MONTHLY_METRICS_0005.csv": "57f5adb62b5b20d4cd6e4b496b276aaabc13dd8e4b5adb95e127d5850329c82a",
+    "docs/48_ALL_OBSERVATION_MONTHLY_METRICS_0006.csv": "e62cf18e609274bd0573f4c9585c76794446ef0d917984312ed5eea9b65cf58c",
+    "docs/50_ALL_OBSERVATION_FUSION_EXPANSION.md": "df2701ad1046772fb9a5e77ba5d74d6c21e9e2bf8530337cbc3e9ee04f3f0c03",
+    "docs/50_FUSION_EXPANSION_PREREGISTRATION.json": "bdaeaf09a559736836d156f139426f2fb665a7b19d3d9707a7b1504f69f4cb23",
+    "docs/50_FUSION_EXPANSION_PROGRESS.json": "5f83774f74e4f61018b1f3a95c7575fdf8d81531009157a91c123bf463756930",
+    "docs/50_FUSION_EXPANSION_REPLAY.json": "50f7be501dc1a87a8b0f60ed7cf7ad007b68b3c63533169ecb15da50a2990b4d",
+    "docs/50_FUSION_EXPANSION_TEST_METRICS.csv": "24a9774ab2b5939bad64bfb95acb184a21b0e37c250b3be1e423067d16205606",
+    "docs/50_FUSION_EXPANSION_VALIDATION_METRICS.csv": "87fb6b252175811597fd3f757641207259c469e1b107585305151fe4684ac88d",
+    "docs/README.md": "530ea2c775a0c83b49a897fe08459878aaad1d8eb9bdb2121faed029d98954ef",
+    "docs/current_status.json": "74f13408619d4300dfd0a512fe21fd1bc3e31162413e24f84aef512750a99499"
+  },
+  "publication_hashes_are_checkpoint_not_future_current_state": true,
+  "automated_tests": {
+    "backend-regression.xml": {
+      "receipt": "backend-regression.xml",
+      "sha256": "d04046956cb0970e044ee42403cb17fb26f0533e01348ba9317b86cc922ef880",
+      "tests": 2047,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "api-projection-final-tests.xml": {
+      "receipt": "api-projection-final-tests.xml",
+      "sha256": "de902a41c8676db5db6ba2e190ebfe61c43537a541c3782a9045df7b2bb415e7",
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "data-protocol-tests.xml": {
+      "receipt": "data-protocol-tests.xml",
+      "sha256": "d4dbaaf7802e7185fb86acc4e086e43ab67762b0cffbc412a800fbc1ce7d9367",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "streaming-model-oracles.xml": {
+      "receipt": "streaming-model-oracles.xml",
+      "sha256": "e5c75efc70dbea01d581ae22696c5a26adcb15f3acd20ba3b5109e05f0767755",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "runner-control-final-gates.xml": {
+      "receipt": "runner-control-final-gates.xml",
+      "sha256": "da629b638096a506958378ecb81f649b5c32acc7312d61215d185522b0710925",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "publication-recovery-tests.xml": {
+      "receipt": "publication-recovery-tests.xml",
+      "sha256": "c3e8dd8bc553f3ca2ed2d47eaf067910dd38b979bed2692bb46045d27f9d2ab2",
+      "tests": 65,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "replay-lifecycle-final-tests.xml": {
+      "receipt": "replay-lifecycle-final-tests.xml",
+      "sha256": "55748a74a1a682a4c79d6259fbe8c9c0df79fb4ebc6cae46d13772d3a3f1bc7d",
+      "tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "replay-denominator-final-tests.xml": {
+      "receipt": "replay-denominator-final-tests.xml",
+      "sha256": "a858627e31a34666834daf74e4c865316e3366a68ed51b0b7c551059e01cafac",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "replay-closure-final-tests.xml": {
+      "receipt": "replay-closure-final-tests.xml",
+      "sha256": "57d927161bc075dd5a02cf5ab3bd9905f2edf71b6107510978e4233e2cf7214a",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "replay-concurrent-selector-tests.xml": {
+      "receipt": "replay-concurrent-selector-tests.xml",
+      "sha256": "8cde716ec6560eb10f941a19d2aa085affbfbdddcac7097c83f8f9bb8cf4569d",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "unified-observer-publication-tests.xml": {
+      "receipt": "unified-observer-publication-tests.xml",
+      "sha256": "41df5a27bf7a7bd022b2cbdd01ba87fb48660df5da54a39caf5f85a1ad560862",
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "git-observer-regression-tests.xml": {
+      "receipt": "git-observer-regression-tests.xml",
+      "sha256": "f6916e14fe7dab9cf88b0373bda7af10e9ea66ac8a80f69f3bdf4a9a3fdc3d0c",
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "counts_overlap_do_not_sum_tests": true,
+  "frontend": {
+    "tests": 284,
+    "failures": 0,
+    "build": "PASS",
+    "lint_errors": 0,
+    "existing_lint_warnings": 2,
+    "regression_log_sha256": "1aff42c132be43e43767794e598c125e254e382415a350ad607a7ef6a3daf702",
+    "build_log_sha256": "e63a67cab0054e733f7b057456adef7a75afae3d5dcf51a00bee85e1570ba174",
+    "lint_log_sha256": "0070d736ed8f04dade547e84b8dc7b6cf4a8712e00c88aecc722271243f4e5f7"
+  },
+  "independent_local_receipts": [
+    {
+      "local_receipt": "independent-final-public-metadata-inventory-identity.json",
+      "sha256": "6991b2dd882801daf3086cd0aaf26a7f2733c0c2fa77efb45531c53c0be61c0d",
+      "status": "PASS",
+      "checks": 40801,
+      "full_receipt_retained_locally": true
+    },
+    {
+      "local_receipt": "independent-first-pretest-packet.json",
+      "sha256": "2eab7281dc34d3e51ec1834cac394d1a577ef2c183abd9a8262fe39a192b4bf4",
+      "status": "PASS",
+      "checks": 5637,
+      "full_receipt_retained_locally": true
+    },
+    {
+      "local_receipt": "independent-streaming-model-math.json",
+      "sha256": "4717fcf11601c785ce237cb0da79a62b345bb6542cbf5df9c45e58dc028d8dfe",
+      "status": "PASS",
+      "checks": 84,
+      "full_receipt_retained_locally": true
+    },
+    {
+      "local_receipt": "independent-actual-metadata-http-dom.json",
+      "sha256": "4a66fe05724546ca344df907e5f63ab76c42c80506cb3264ecee26fc65332100",
+      "status": "PASS",
+      "checks": 30,
+      "full_receipt_retained_locally": true
+    },
+    {
+      "local_receipt": "independent-actual-validation-http-dom.json",
+      "sha256": "960945c7d2f8c27821fb434134f0d01ae2da07dc421fb28e2fa74960084a6eb4",
+      "status": "PASS",
+      "checks": 10229,
+      "full_receipt_retained_locally": true
+    },
+    {
+      "local_receipt": "independent-ui-final-source-freeze.json",
+      "sha256": "436fe1c1873a9c6dcc9d9f64f739f2efab5af03e6d5341db2f6de0a749e8d7de",
+      "status": "PASS",
+      "checks": null,
+      "full_receipt_retained_locally": true
+    },
+    {
+      "local_receipt": "windows-inspection-attempt.json",
+      "sha256": "eae5294e884d42d51a9a08f228a952a14f729eb2903713d5556a993047170bb4",
+      "status": "TEXT_OBSERVED_PIXELS_UNAVAILABLE",
+      "checks": null,
+      "full_receipt_retained_locally": true
+    },
+    {
+      "local_receipt": "backend-query-boundary-restart.json",
+      "sha256": "769113bec9e8afa30f481352b5dbbb019db57fd2d301b1591ed90510a15b24c5",
+      "status": "RECORDED",
+      "checks": null,
+      "full_receipt_retained_locally": true
+    },
+    {
+      "local_receipt": "independent-final-unified-observer-public-audit.json",
+      "sha256": "37a6083dda0a1a70e3e9a441aafeec0bf915b166f5143ae4dfcf1addd45f9179",
+      "status": "PASS",
+      "checks": 24973,
+      "full_receipt_retained_locally": true
+    },
+    {
+      "local_receipt": "shared-cache-exposure-current.json",
+      "sha256": "fbcdecffce1f0a0ed27d9b2459dae105eb9e4aecca37951bf17dd9e55a47a31c",
+      "status": "PASS_METADATA_AUDIT",
+      "checks": null,
+      "full_receipt_retained_locally": true
+    }
+  ],
+  "native_pixels_verified": false,
+  "operational_writes": 0,
+  "production_approved": false,
+  "all_items_optimized": false,
+  "whole_expansion_complete": false,
+  "limitations": [
+    "Public metric CSVs contain aggregates only, never observed or predicted rows.",
+    "Synthetic oracle/unit fixtures are not actual model quality results.",
+    "126 items have numeric case declarations; 92 retain semantic/type/period actions.",
+    "TEST and DEEP remain gated until authoritative whole source preparation closes.",
+    "Model selection is VALIDATION-only; the whole project does not claim fresh globally unseen TEST.",
+    "Current implementation/source checks are this release; later verified progress uses active manifests."
+  ]
+}

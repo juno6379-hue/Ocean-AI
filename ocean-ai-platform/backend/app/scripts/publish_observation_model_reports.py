@@ -17,6 +17,7 @@ import numpy as np
 
 from app.services import all_observation_benchmark as benchmark
 from app.services import all_observation_data as data
+from app.core import publication_io
 
 
 VERSION='all-observation-publication-1'
@@ -180,7 +181,7 @@ def write_csv_parts(docs,basename,rows):
         path=Path(docs)/name
         if path.is_symlink() or getattr(path,'is_junction',lambda:False)():raise ValueError('PUBLICATION_CSV_REPARSE_REJECTED')
         block=rows[offset:offset+MAX_CSV_ROWS]
-        with path.open('w',encoding='utf-8-sig',newline='') as stream:
+        with publication_io.text_writer(path,encoding='utf-8-sig',newline='') as stream:
             writer=csv.DictWriter(stream,fieldnames=list(rows[0]),lineterminator='\n')
             writer.writeheader();writer.writerows(block)
         parts.append(dict(name=name,rows=len(block),sha256=sha(path)))
@@ -201,22 +202,22 @@ def write_publication(repo,summary,rows,inventory,calendar=None):
     summary['csv_max_data_rows_per_file']=MAX_CSV_ROWS
     summary['csv_manifest_policy']='ONLY_LISTED_FILES_ARE_CURRENT_UNLINKED_PREVIOUS_FILES_ARE_HISTORICAL'
     text=json.dumps(summary,ensure_ascii=False,indent=2,allow_nan=False)
-    (docs/'48_ALL_OBSERVATION_MODEL_PROGRESS.json').write_text(text,encoding='utf-8')
+    publication_io.write_text(docs/'48_ALL_OBSERVATION_MODEL_PROGRESS.json',text)
     # Keep a previous verified score publication if no new TEST is ready.
     fields=['item_code','label','semantic_type','representation','disposition','scalar_forecast_eligible','channel_count','held_rows','numeric_rows','first','last','reason_codes']
-    with (docs/summary['item_inventory_csv']).open('w',encoding='utf-8-sig',newline='') as stream:
+    with publication_io.text_writer(docs/summary['item_inventory_csv'],encoding='utf-8-sig',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=fields,lineterminator='\n');writer.writeheader()
         for item in inventory['items']:
             record={key:item.get(key) for key in fields};record['reason_codes']=';'.join(item.get('reason_codes',[]))
             if '\ufffd' in str(record.get('label')):record['label']=item['item_code']
             writer.writerow(record)
-    current_path=docs/'current_status.json';current=json.loads(current_path.read_bytes())
+    current_path=docs/'current_status.json';current=json.loads(publication_io.read_bytes(current_path))
     current['as_of']=summary['as_of']
     previous=re.search(r'through docs/(\d+)',str(current.get('scope','')))
     if previous is None or int(previous.group(1))<48:
         current['scope']='repository docs/01 through docs/48 plus operations recovery appendix85'
     current['all_observation_model_search']=summary
-    current_path.write_text(json.dumps(current,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')
+    publication_io.write_text(current_path,json.dumps(current,ensure_ascii=False,indent=2,allow_nan=False))
 
 
 def main():

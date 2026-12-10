@@ -1,6 +1,7 @@
 """Loopback-only actual-data development experiments, with isolated capability tokens."""
 from urllib.parse import urlsplit
 from typing import Literal
+import re
 from fastapi import APIRouter,Depends,HTTPException,Request,Response,Query
 from pydantic import BaseModel,ConfigDict,Field,StrictInt,StrictFloat,field_validator
 from app.core.config import settings
@@ -25,6 +26,8 @@ def enabled(request:Request,response:Response):
             'expected_report_sha256','scope','features','lookback_hours','target_mode',
             'horizon_days','station_code','period','aggregation','limit','offset'
         } if '/long-term-studies/' in request.url.path and request.url.path.endswith('/metrics') else set()
+        if re.fullmatch(r'/api/prediction-lab/fusion-expansion/expansions/fexp-[0-9a-f]{24}',request.url.path):
+            allowed={'case_ids'}
         if set(request.query_params)-allowed or any(len(request.query_params.getlist(key))!=1 for key in request.query_params):
             raise HTTPException(422,dict(code='LAB_QUERY_NOT_SUPPORTED'))
     response.headers['Cache-Control']='no-store'
@@ -141,6 +144,11 @@ class FusionCompareBody(EmptyBody):
     offset:StrictInt=Field(default=0,ge=0)
 
 
+class FusionExpansionCompareBody(FusionCompareBody):
+    expected_pair_population_sha256:str=Field(pattern=r'^[0-9a-f]{64}$')
+    stage:Literal['CLASSICAL','DEEP']
+
+
 def call(function,*args,**kwargs):
     try:return function(*args,**kwargs)
     except lab.LabError as error:
@@ -241,6 +249,48 @@ def post_fusion_compare(lab_id:str,campaign_id:str,body:FusionCompareBody,creden
     def compare():
         lab._session(lab_id,credential)
         return fusion_benchmark.compare(campaign_id,**body.model_dump())
+    return call(compare)
+
+
+@router.get('/fusion-expansion/context')
+def get_fusion_expansion_context():
+    from app.services import fusion_expansion_workspace
+    return call(fusion_expansion_workspace.context)
+
+
+@router.get('/fusion-expansion/expansions')
+def get_fusion_expansion_list():
+    from app.services import fusion_expansion_workspace
+    return call(fusion_expansion_workspace.list_expansions)
+
+
+@router.get('/fusion-expansion/expansions/{expansion_id}')
+def get_fusion_expansion(expansion_id:str,case_ids:str|None=Query(default=None,max_length=1549,pattern=r'^fcase-[0-9a-f]{24}(?:,fcase-[0-9a-f]{24}){0,49}$')):
+    from app.services import fusion_expansion_workspace
+    selected=case_ids.split(',') if case_ids is not None else None
+    if selected is not None and len(set(selected))!=len(selected):
+        raise HTTPException(422,dict(code='FUSION_EXPANSION_DUPLICATE_CASE_SELECTION'))
+    return call(fusion_expansion_workspace.get_expansion,expansion_id,case_ids=selected)
+
+
+@router.get('/fusion-expansion/campaigns/{campaign_id}')
+def get_fusion_expansion_campaign(campaign_id:str):
+    from app.services import fusion_expansion_workspace
+    return call(fusion_expansion_workspace.get_campaign,campaign_id)
+
+
+@router.get('/fusion-expansion/campaigns/{campaign_id}/reliability')
+def get_fusion_expansion_reliability(campaign_id:str):
+    from app.services import fusion_expansion_workspace
+    return call(fusion_expansion_workspace.get_reliability,campaign_id)
+
+
+@router.post('/sessions/{lab_id}/fusion-expansion/{campaign_id}/compare')
+def post_fusion_expansion_compare(lab_id:str,campaign_id:str,body:FusionExpansionCompareBody,credential:str=Depends(token)):
+    from app.services import fusion_expansion_workspace
+    def compare():
+        lab._session(lab_id,credential)
+        return fusion_expansion_workspace.compare(campaign_id,**body.model_dump())
     return call(compare)
 
 

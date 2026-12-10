@@ -11,8 +11,14 @@ import ForecastStudyWorkspace from '../components/ForecastStudyWorkspace';
 import LongTermForecastWorkspace from '../components/LongTermForecastWorkspace';
 import AllObservationModelWorkspace from '../components/AllObservationModelWorkspace';
 import FusionModelWorkspace from '../components/FusionModelWorkspace';
+import FusionExpansionWorkspace from '../components/FusionExpansionWorkspace';
 
-export default function Forecasting(){const [search]=useSearchParams();return search.get('workspace')==='fusion'?<FusionModelWorkspace/>:search.get('workspace')==='all-observations'?<AllObservationModelWorkspace/>:search.get('workspace')==='long-term'?<LongTermForecastWorkspace/>:search.get('workspace')==='seasonal'?<ForecastStudyWorkspace/>:<PredictionLabWorkspace/>;}
+export default function Forecasting(){
+ const [search]=useSearchParams();
+ // Preserve existing observation-scoped bookmarks and their atomic cutoff.
+ const workspace=search.get('workspace')||(['source','station','item'].some(key=>search.has(key))?'lab':'fusion-expansion');
+ return workspace==='fusion-expansion'?<FusionExpansionWorkspace/>:workspace==='fusion'?<FusionModelWorkspace/>:workspace==='all-observations'?<AllObservationModelWorkspace/>:workspace==='long-term'?<LongTermForecastWorkspace/>:workspace==='seasonal'?<ForecastStudyWorkspace/>:<PredictionLabWorkspace/>;
+}
 
 /** Existing raw-linked tide diagnostic retained for its API regression checks. */
 export function LegacyTideBaseline(){

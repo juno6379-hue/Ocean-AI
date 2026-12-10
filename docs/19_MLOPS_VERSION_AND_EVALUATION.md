@@ -1,5 +1,7 @@
 # MLOps 버전·비교·등록·배포
 
+**2026-12-10 전수 확대:** 기본 `/forecasting`과 `/forecasting?workspace=fusion-expansion`에서 218항목·2,127채널·4,674개 비교 과제를 조회한다. 기존 관측 범위 bookmark와 `/forecasting?workspace=lab`, `all-observations`, `fusion`, `long-term`, `seasonal`은 유지한다. 새 전수 흐름은 단일·동기 cohort와 전체 ragged 통합을 구별하며, TRAIN-only 전처리·Validation 고정 선정·동일 origin/target 및 사전 고정 TEST를 사용한다. 실제 준비·후보 처리·독립 fit 호출·저장 artifact·Validation 완료·TEST 완료는 서로 다른 수치다. 전체 CLASSICAL을 넓게 순회한 다음 사전 선언 DEEP 단계로 진행한다. 전수 원천 준비 중에는 공유 캐시 동시 쓰기를 막기 위해 TEST를 닫고 실제 Validation 그래프를 제공한다. 원천에 없는 의미·기간·센서·좌표·승인을 만들어 입력조건을 통과시키지 않는다. [50번 실행·잔여 과제](50_ALL_OBSERVATION_FUSION_EXPANSION.md) · [진행](50_FUSION_EXPANSION_PROGRESS.json) · [독립 replay](50_FUSION_EXPANSION_REPLAY.json).
+
 현행화: 2026-12-09 · 운영 승인 경로는 [상세 릴리스 범위](../ocean-ai-platform/docs/82_SOURCE_CONTRACT_AND_MODEL_EXECUTION_RELEASE.md)를 따른다.
 
 ## 개발용 다중 모델·장기 예측 화면

@@ -1,6 +1,8 @@
 # Ocean-AI 현행 문서 안내
 
-기준일: **2026-12-10**. 이 폴더의 01~49 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 최초48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md), 추가4종·27후보는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
+**12/10 후속 전수 확대:** [50번 전수 실행·검증](50_ALL_OBSERVATION_FUSION_EXPANSION.md)에서 **218항목·2,127채널·138개 현대 원천 코드 / 325개 등록·과거 코드 / 합집합358개**를 보존하고 4,674개 비교 과제를 추적한다. 화면은 `/forecasting?workspace=fusion-expansion`이다. 준비·실제 적합·Validation 선정·TEST·운영 승인을 구분한다. 49번의 3코드·5데이터셋 결과를 전체 완료로 확대 해석하지 않는다. [전수 진행](50_FUSION_EXPANSION_PROGRESS.json)과 [저장 모델 독립 재생](50_FUSION_EXPANSION_REPLAY.json), [검증된 Validation 지표](50_FUSION_EXPANSION_VALIDATION_METRICS.csv)를 확인한다.
+
+기준일: **2026-12-10**. 이 폴더의 01~50 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 최초48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md), 추가4종·27후보는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
 
 ## 현재 확인 결과
 
