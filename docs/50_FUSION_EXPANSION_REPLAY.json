@@ -8,7 +8,7 @@
   "whole_expansion_status": "RUNNING",
   "whole_expansion_phase": "BREADTH_CLASSICAL",
   "whole_expansion_complete": false,
-  "whole_expansion_snapshot_at": "2026-12-10T12:16:14.946920+00:00",
+  "whole_expansion_snapshot_at": "2026-12-10T12:42:35.280631+00:00",
   "whole_inventory_success": false,
   "pending_campaigns_semantics": "ONLY_AVAILABLE_CAMPAIGNS_SKIPPED_BY_BOUND_NOT_WHOLE_QUEUE",
   "bounded_unvisited_available_campaigns": 0,
@@ -17,29 +17,29 @@
     "DEEP": 4674
   },
   "whole_cases": 4674,
-  "verified_campaigns": 519,
+  "verified_campaigns": 528,
   "pending_campaigns": 0,
-  "verified_model_split_evaluations": 3378,
-  "verified_validation_campaigns": 519,
+  "verified_model_split_evaluations": 3451,
+  "verified_validation_campaigns": 528,
   "verified_test_campaigns": 0,
-  "checks": 15125262,
+  "checks": 15479978,
   "test_opened": false,
-  "metric_rows": 10782,
+  "metric_rows": 11073,
   "metrics_split": "SEPARATE_VALIDATION_AND_ALREADY_RELEASED_TEST",
   "artifacts": [
     {
       "file": "50_FUSION_EXPANSION_VALIDATION_METRICS_0001.csv",
       "split": "VALIDATION",
       "rows": 10000,
-      "bytes": 8236015,
-      "sha256": "4c5ceedcbbe1b5c0d118002c8e67a3e135582a844ba36b17f1f690ac8761f2af"
+      "bytes": 8229167,
+      "sha256": "06d9c372efa3581a1444b760241c48b6e4f46e51675691dcfa84f76641b19c7c"
     },
     {
       "file": "50_FUSION_EXPANSION_VALIDATION_METRICS_0002.csv",
       "split": "VALIDATION",
-      "rows": 782,
-      "bytes": 677551,
-      "sha256": "c121db2145da1948181ae2a6913d0773e56ef49db1c518253be148f91c8aca42"
+      "rows": 1073,
+      "bytes": 928971,
+      "sha256": "f19d5572bfafc5e5da674108c5d8f761455af742d46a05a6fb3d2b820b722f0c"
     },
     {
       "file": "50_FUSION_EXPANSION_TEST_METRICS.csv",
