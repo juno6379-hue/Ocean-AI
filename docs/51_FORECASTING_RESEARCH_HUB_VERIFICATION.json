@@ -1,0 +1,217 @@
+{
+  "schema_version": "ocean-ai-forecasting-research-hub-verification-1",
+  "status": "PASS",
+  "checked_at": "2026-12-10T09:04:22.682668+00:00",
+  "reviewed_base_commit": "76b9b187c798094b33f5bad5a3083689727bcaa5",
+  "scope": "FRONTEND_NAVIGATION_COMPARISON_SELECTION_AND_SAVED_EVALUATION_REPLAY",
+  "frontend_regression": {
+    "passed": 323,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "c871c9a2bfaacb8b04cba2b4a27ca49f24cacf588289eab8ab592cadc012fe4a"
+  },
+  "production_build": {
+    "status": "PASS",
+    "log_sha256": "39edfada082809cbfef64a37c77af7624b39d31e7b3ef59879d6b2b63e8a6c8f",
+    "existing_warning": "Large shared application chunk; no new numerical backend dependency"
+  },
+  "lint": {
+    "status": "PASS",
+    "new_file_warnings": 0,
+    "existing_warnings": 2,
+    "log_sha256": "ed23b79be9e4c892b3c07b4bb08aaed18c8129def50b1119a0f8e36d7699fda1"
+  },
+  "browser": {
+    "status": "PASS",
+    "kind": "ISOLATED_PREINSTALLED_HEADLESS_CHROME",
+    "origin": "http://127.0.0.1:5174",
+    "views": [
+      "overview",
+      "comparison",
+      "selection",
+      "training-period",
+      "simulation",
+      "characteristics"
+    ],
+    "source_explorer": {
+      "path": "/data-lake",
+      "view": "source-explorer",
+      "filter": "WATER_TEMP",
+      "rows": 25,
+      "allMatch": true,
+      "unknownLabels": 0,
+      "columns": 5
+    },
+    "context_refetches_during_six_tab_navigation": 0,
+    "mobile": {
+      "view": "simulation",
+      "viewport": 390,
+      "pageWidth": 390,
+      "sidebarRight": 0,
+      "alerts": []
+    },
+    "actual_comparison_create_compare_close_http_200": true,
+    "private_receipt_sha256": "e48b96e53a4f9be52560877dc064451fcd8efbd9f2785f03e657a553b16caa1c",
+    "screenshots_sha256": {
+      "overview-final.png": "352db8284e49f9c4bcdd769300786c58995f3faf09881964c52e9790917d5b27",
+      "comparison-final.png": "7a7ab7783d5ee49bb6b365f28bb5e33682593d828991dec7f2e60074e189980f",
+      "selection-final.png": "187e577feb187ab50d417efb14ed530099411afa42c6bf3356d8102c7b38a824",
+      "training-period-final.png": "3bd027b807e05ac3cdc27f73c1f726b37fddd04ec0efb08044ad7a57631ff148",
+      "simulation-final.png": "6aca92d7892987d176821dbf7297a408ec2509e81650abcb5e14f30dfd96e921",
+      "characteristics-final.png": "c37071fac000e6490c170962e6c98a6312de2368a6e6c517b839846ed6651fae",
+      "source-explorer-final.png": "0e1745a0694901e4eb29f0281c7c462273374110d16f830a81ff734569291dbc",
+      "simulation-mobile-content-final.png": "9712d7053143b3fc5032efdc91e31c81fa1695f31ab4fb011f986b3fd1f9417b",
+      "simulation-test-final.png": "f23b13eb297eb0e071f5fd25ab3fbb311cf093800405fc1e6144a456206c8170",
+      "training-period-lstm.png": "f98d4a91ac1ffb44049c6ac0e5e37648df5ac567b6fb59aedf0c7d38ef4ec736"
+    },
+    "visual_review": "Reference palette, cards, masthead, six tabs and menu placement inspected; fictional metrics and unmeasured diagrams intentionally omitted"
+  },
+  "actual_http_dom": {
+    "status": "PASS",
+    "private_receipt_sha256": "b7f3e7f22dc3723e0c6f008ccae65b2c3048dacc917420fb79252405cbf86cfd",
+    "checks": 6151,
+    "horizon_hours": [
+      1,
+      6,
+      24
+    ],
+    "models": [
+      "Persistence",
+      "Ridge",
+      "LSTM"
+    ],
+    "selected_native_code": "TW_0075",
+    "split": "PREVIOUSLY_RELEASED_TEST",
+    "page_rows": 500,
+    "population_rows": 624,
+    "actual_fits": 0,
+    "new_test_gates_opened": 0
+  },
+  "actual_csv_lineage": {
+    "status": "PASS",
+    "private_receipt_sha256": "d1eeb17e7e87406221543b13073248e80207c25aaf4aa77318f4d157ad734e2f",
+    "checks": 2191,
+    "cases": [
+      {
+        "origin": "EXPANSION",
+        "campaign_id": "fusion-8b48e2a5f6d1c27ab542cb14",
+        "target_type": "SCALAR",
+        "split": "VALIDATION",
+        "rows": 50,
+        "csv_sha256": "3a8afc1eb4101b717d5804d103fe4b118c4e86d8695d52da72228b213e0ffde2"
+      },
+      {
+        "origin": "COMPLETED_FUSION",
+        "campaign_id": "fusion-13dff8e43bf2972e29cb041c",
+        "target_type": "SCALAR",
+        "split": "TEST",
+        "rows": 50,
+        "csv_sha256": "dfa09d3debac61c8b3a6e970e4be8409acf5f70603fcf4865e8b9b9754a19139"
+      },
+      {
+        "origin": "COMPLETED_FUSION",
+        "campaign_id": "fusion-bc3cec6d022d376b5da95748",
+        "target_type": "CIRCULAR",
+        "split": "TEST",
+        "rows": 50,
+        "csv_sha256": "2a7721ecd64aa114d68378d36ee1f3abd57a3fa065f30fe754466c3440c2b801"
+      },
+      {
+        "origin": "COMPLETED_FUSION",
+        "campaign_id": "fusion-b8bb720ecc81174871e4ff8a",
+        "target_type": "VECTOR",
+        "split": "TEST",
+        "rows": 50,
+        "csv_sha256": "8a7be1dfa0e4e6942c1b4a1d4e9c8ad250996275006f2a71ec954f1744ae7446"
+      }
+    ],
+    "raw_rows_in_publication": false
+  },
+  "actual_get_metadata": {
+    "status": "PASS",
+    "private_receipt_sha256": "94b1c00432e68d25b2e1d8c642d08585eb55c42b607555308efb40e9174df3be",
+    "items": 218,
+    "channels": 2127,
+    "modern_native_codes": 138,
+    "declared_cases": 4674,
+    "completed_reference_datasets": 5
+  },
+  "reference_png_sha256": {
+    "관측특성.png": "7fa1341751a949b0f0c341bd21565e0eed52448eed54861e466f2457e8ca0107",
+    "모델비교평가.png": "82a6602568f88ae4a532217a4b1ca38af16c956647e355d8ccd6214430e1e8e7",
+    "예측시뮬레이션.png": "46554667db034bda381288a21e6fc9f3db1c8cc2c06c4da947014b112c065796",
+    "원천탐색.png": "bf1143531adc96d13a8282c658efb7859c3e73b09abda06697b2205e78333087",
+    "종합현황.png": "d1bd5cc7a13490f88b7574f89e94f6c5ca64dd7158f07e7aaf58a1a3d863b6f6",
+    "최적모델선정.png": "d4f8826afcc1a048626ab81710ed723712a57aeeca6bbebc46d321401ddcb25a",
+    "학습기간.png": "722e44fcad28dcc66ede6a94de6545422a5698a1285002f9689942a7efea1aa2"
+  },
+  "implementation_source_sha256": {
+    "ocean-ai-platform/frontend/src/components/Layout.tsx": "9bf9d8d6eea13f5a412fd3359d73e97da36267e6e377fa6e62e79e0b97d12ed2",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastHubConditions.tsx": "b26e20165636040b2deefb6bf66444f73059d554f73e89dab5fa60b30fa8d0cb",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastingEvidencePlots.tsx": "b7d847edc04bf360f7d1661b2303d621c3f1fe27c5d3be172cae01a0f23cc3d9",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastingEvidenceValues.ts": "7f4202bcb6fdc6c79f04fdff259b0b30a13df086a34d95b15f587a2ec9fc77be",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastingHub.tsx": "c1cdcc00980b9d9a2d8323d546b8c4cb09d7dfbc10df236c2c01423c0c132673",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastingModelValues.ts": "413054089701d48011b2a67a67812eb5e94241a3466953ba65e4a6e0724bcc0e",
+    "ocean-ai-platform/frontend/src/components/forecasting/ModelComparisonView.tsx": "ba0fc1a39a906b3cab18b9db7fa22d1ea3a52bda93b4db3f76efe8ed23359312",
+    "ocean-ai-platform/frontend/src/components/forecasting/ModelSelectionView.tsx": "027fb5d12468bcd05eb57ff76af9e07285bc9e8ebdec56d3c1cad2dd3ac01ef4",
+    "ocean-ai-platform/frontend/src/components/forecasting/ObservationCharacteristicsView.tsx": "c7b3f2f46b0b4ec44e21129c565981ea226de688761db637c40d28b323d376ca",
+    "ocean-ai-platform/frontend/src/components/forecasting/OverviewView.tsx": "007f88d26b4e51cd03de84f01d8b1336575fdfaaf34b6476912335f6aabaee1f",
+    "ocean-ai-platform/frontend/src/components/forecasting/PredictionSimulationView.tsx": "e491f3e9c33aca0a2ac51e58bb895639c9ad1cb7a0e91bd36233358e279c7e54",
+    "ocean-ai-platform/frontend/src/components/forecasting/SourceExplorerView.tsx": "31b1bfd1f160b9a66f319c1ec129fcb33846193abf2ff45e2814141adc598d38",
+    "ocean-ai-platform/frontend/src/components/forecasting/TrainingPeriodView.tsx": "70e295cd70a89b0211baecb4b32e04896c9f3cc961d5bf257f8560293fc26d97",
+    "ocean-ai-platform/frontend/src/data/forecastingHub.ts": "4bce69a6fa9bf8f9c4ec30a152974dfea4efad773f614677c67c877706efbc98",
+    "ocean-ai-platform/frontend/src/data/forecastingNavigation.ts": "57582cf69b68ededbdbacaf8fa89a10cd3554c0bed86127f85c9251d81854ad4",
+    "ocean-ai-platform/frontend/src/data/menuPurposes.ts": "d5935ec6097d26e6c8ef7e5568627b91657ada15559c08981daa06714bc0ea20",
+    "ocean-ai-platform/frontend/src/data/useForecastingHub.ts": "b7f6e1f14a55700dd60d5775250571b2876141100334e9fc54f09394b1cc1a5f",
+    "ocean-ai-platform/frontend/src/pages/DataLake.tsx": "d9a03cb70d6ad2007ad95587812fd8e8a9794c81e1c99236393908864e82b7d5",
+    "ocean-ai-platform/frontend/src/pages/Forecasting.tsx": "1cd537a1c08afb23a25db862b76b80e4605e86c19fe03fa3d57a5e970be4a390",
+    "ocean-ai-platform/frontend/src/styles/forecastHub.css": "c16696e32a375ad7fb9e09189cd94ca009e1672287559b0cece0b72654c32cf8"
+  },
+  "changed_frontend_files": [
+    "ocean-ai-platform/frontend/src/components/Layout.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastHubConditions.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastingEvidencePlots.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastingEvidenceValues.ts",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastingHub.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/ForecastingModelValues.ts",
+    "ocean-ai-platform/frontend/src/components/forecasting/ModelComparisonView.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/ModelSelectionView.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/ObservationCharacteristicsView.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/OverviewView.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/PredictionSimulationView.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/SourceExplorerView.tsx",
+    "ocean-ai-platform/frontend/src/components/forecasting/TrainingPeriodView.tsx",
+    "ocean-ai-platform/frontend/src/data/forecastingHub.ts",
+    "ocean-ai-platform/frontend/src/data/forecastingNavigation.ts",
+    "ocean-ai-platform/frontend/src/data/menuPurposes.ts",
+    "ocean-ai-platform/frontend/src/data/useForecastingHub.ts",
+    "ocean-ai-platform/frontend/src/pages/DataLake.tsx",
+    "ocean-ai-platform/frontend/src/pages/Forecasting.tsx",
+    "ocean-ai-platform/frontend/src/styles/forecastHub.css",
+    "ocean-ai-platform/frontend/tests/forecast-hub-comparison-fixtures.mjs",
+    "ocean-ai-platform/frontend/tests/forecast-hub-comparison-ui.test.mjs",
+    "ocean-ai-platform/frontend/tests/forecasting-characteristics.test.mjs",
+    "ocean-ai-platform/frontend/tests/forecasting-evidence-plots.test.mjs",
+    "ocean-ai-platform/frontend/tests/forecasting-hub.test.mjs",
+    "ocean-ai-platform/frontend/tests/forecasting-simulation.test.mjs",
+    "ocean-ai-platform/frontend/tests/forecasting-training-period.test.mjs",
+    "ocean-ai-platform/frontend/tests/forecasting-view-fixtures.mjs",
+    "ocean-ai-platform/frontend/tests/qc-ai-default-sample.test.mjs",
+    "ocean-ai-platform/frontend/tests/qc-sample-workspace.test.mjs"
+  ],
+  "preservation": {
+    "numerical_backend_changed": false,
+    "training_workers_modified": false,
+    "operator_approvals_written": 0,
+    "raw_observation_rows_in_git": 0,
+    "weights_in_git": 0,
+    "capabilities_in_git": 0
+  },
+  "remaining_scientific_features": [
+    "TRAIN_LENGTH_SWEEP",
+    "RAW_MULTIVARIATE_CORRELATION_API",
+    "CONTINUOUS_SPATIAL_FIELD",
+    "NEW_FUTURE_INFERENCE_JOB_IN_HUB",
+    "OPERATIONAL_APPROVAL_AND_DEPLOYMENT"
+  ]
+}

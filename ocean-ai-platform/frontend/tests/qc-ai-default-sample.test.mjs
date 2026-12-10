@@ -77,7 +77,7 @@ test('Actual sidebar moves between both default sample workspaces using distinct
   await mount('/qc');assertSampleOnly();await click(nav('/ai-insights'));assert.equal(route.search,'?source=SAMPLE');assert.equal(control('AI 자료 경로').value,'SAMPLE');assertSampleOnly();
   assert.ok(requests.some(r=>r.url.startsWith('/api/qc-sample/')));assert.ok(requests.some(r=>r.url.startsWith('/api/ai-insights-sample/')));
   await click(nav('/qc'));assert.equal(control('QC 자료 경로').value,'SAMPLE');assert.equal(route.search,'?source=SAMPLE');assertSampleOnly();
-  for(const link of container.querySelectorAll('aside nav a')){const url=new URL(link.getAttribute('href'),'http://localhost');assert.equal(url.search,['/qc','/ai-insights'].includes(url.pathname)?'?source=SAMPLE':'');}
+  for(const link of container.querySelectorAll('aside nav a')){const url=new URL(link.getAttribute('href'),'http://localhost');assert.deepEqual(Object.fromEntries(url.searchParams),['/qc','/ai-insights'].includes(url.pathname)?{source:'SAMPLE'}:url.pathname==='/forecasting'?{view:'overview'}:{});for(const key of ['data_mode','token','session_token','lab_token','access_token','Authorization'])assert.equal(url.searchParams.has(key),false,'Sidebar must not carry live mode or credentials');}
  }finally{await dispose();}
 });
 

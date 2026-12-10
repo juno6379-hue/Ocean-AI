@@ -1,8 +1,8 @@
 {
   "schema_version": "ocean-ai-documentation-status-2",
-  "as_of": "2026-12-10T01:15:12.232879+00:00",
+  "as_of": "2026-12-10T09:04:22.682668+00:00",
   "code_revision": null,
-  "scope": "repository docs/01 through docs/50 plus operations recovery appendix85; whole-catalog training and independent evaluation in progress",
+  "scope": "repository docs/01 through docs/51 plus operations recovery appendix85; forecast research UI verified, whole-catalog training and independent evaluation in progress",
   "verification": {
     "backend_tests": {
       "passed": 1106,
@@ -136513,5 +136513,40 @@
     "numeric_ready_train_validation": 305,
     "numerical_scores_published": false,
     "development_only": true
+  },
+  "forecasting_research_hub": {
+    "status": "FRONTEND_IMPLEMENTED_AND_VERIFIED_DEVELOPMENT_ONLY",
+    "checked_at": "2026-12-10T09:04:22.682668+00:00",
+    "document": "51_FORECASTING_RESEARCH_HUB_UI.md",
+    "verification_file": "51_FORECASTING_RESEARCH_HUB_VERIFICATION.json",
+    "verification_sha256": "4427ee093101fe12c19d3fa6a31b986f50a38f4e1636ad920f3fa3c8143353cf",
+    "default_route": "/forecasting?view=overview",
+    "source_explorer_route": "/data-lake?view=source-explorer",
+    "views": [
+      "overview",
+      "comparison",
+      "selection",
+      "training-period",
+      "simulation",
+      "characteristics"
+    ],
+    "frontend_tests_passed": 323,
+    "frontend_tests_failed": 0,
+    "build": "PASS",
+    "lint_new_warnings": 0,
+    "lint_existing_warnings": 2,
+    "actual_http_dom_checks": 6151,
+    "actual_csv_lineage_checks": 2191,
+    "saved_evaluation_replay": true,
+    "new_future_inference_in_hub": false,
+    "numerical_backend_changed": false,
+    "training_workers_modified": false,
+    "remaining_scientific_features": [
+      "TRAIN_LENGTH_SWEEP",
+      "RAW_MULTIVARIATE_CORRELATION_API",
+      "CONTINUOUS_SPATIAL_FIELD",
+      "NEW_FUTURE_INFERENCE_JOB_IN_HUB",
+      "OPERATIONAL_APPROVAL_AND_DEPLOYMENT"
+    ]
   }
 }

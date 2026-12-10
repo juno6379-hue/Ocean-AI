@@ -12,9 +12,11 @@ import LongTermForecastWorkspace from '../components/LongTermForecastWorkspace';
 import AllObservationModelWorkspace from '../components/AllObservationModelWorkspace';
 import FusionModelWorkspace from '../components/FusionModelWorkspace';
 import FusionExpansionWorkspace from '../components/FusionExpansionWorkspace';
+import ForecastingHub from '../components/forecasting/ForecastingHub';
 
 export default function Forecasting(){
  const [search]=useSearchParams();
+ if(search.has('view')||!search.has('workspace')&&!['source','station','item'].some(key=>search.has(key)))return <ForecastingHub/>;
  // Preserve existing observation-scoped bookmarks and their atomic cutoff.
  const workspace=search.get('workspace')||(['source','station','item'].some(key=>search.has(key))?'lab':'fusion-expansion');
  return workspace==='fusion-expansion'?<FusionExpansionWorkspace/>:workspace==='fusion'?<FusionModelWorkspace/>:workspace==='all-observations'?<AllObservationModelWorkspace/>:workspace==='long-term'?<LongTermForecastWorkspace/>:workspace==='seasonal'?<ForecastStudyWorkspace/>:<PredictionLabWorkspace/>;

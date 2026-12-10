@@ -14,8 +14,10 @@ import { menuPurposeFor } from '../data/menuPurposes';
 import { workspaceDataMode,workspaceMenuQuery } from '../data/workspaceMode';
 import PlatformMasthead from './PlatformMasthead';
 import OceanBrand from './OceanBrand';
+import {forecastHubHref,forecastHubViews,isForecastHubView,sourceExplorerHref} from '../data/forecastingNavigation';
 import '../styles/observations.css';
 import '../styles/platform.css';
+import '../styles/forecastHub.css';
 
 const Layout: React.FC = () => {
   const location = useLocation();
@@ -38,7 +40,7 @@ const Layout: React.FC = () => {
     { name: '서비스 모니터링', path: '/service-monitoring', icon: Activity },
     { name: '보고서 & 문서', path: '/reports', icon: FileText },
     { name: '모델 관리 (MLOps)', path: '/mlops', icon: Cpu },
-    { name: 'Data Lake & AI 계획', path: '/data-lake', icon: Database },
+    { name: 'Data Lake & AI 계층', path: '/data-lake', icon: Database },
     { name: '해양 예측 모델', path: '/forecasting', icon: Waves },
     { name: '알림 & 이슈', path: '/alerts', icon: AlertTriangle },
     { name: '시스템 관리', path: '/system', icon: Monitor },
@@ -79,9 +81,8 @@ const Layout: React.FC = () => {
             const Icon = item.icon;
             const isActive = path === item.path || (path.startsWith(item.path) && item.path !== '/') || (item.path==='/qc'&&path==='/copilot');
             return (
-              <Link
-                key={item.name}
-                to={item.path + workspaceMenuQuery(path,search,item.path)}
+              <React.Fragment key={item.name}><Link
+                to={item.path==='/forecasting'?forecastHubHref('overview',path==='/forecasting'?search:new URLSearchParams(workspaceMenuQuery(path,search,item.path))):item.path + workspaceMenuQuery(path,search,item.path)}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => setIsMobileMenuOpen(false)}
                 title={`${item.name} · ${menuPurposeFor(item.path)?.purpose || ''}`}
@@ -92,6 +93,9 @@ const Layout: React.FC = () => {
                 <Icon className={`w-5 h-5 shrink-0 ${isActive ? 'text-white' : 'text-slate-400'}`} />
                 {!isSidebarCollapsed && <span className="truncate whitespace-nowrap">{item.name}</span>}
               </Link>
+              {!isSidebarCollapsed&&item.path==='/forecasting'&&path==='/forecasting'&&<div className="platform-forecast-submenu" role="group" aria-label="해양 예측 세부 메뉴">{forecastHubViews.map((view,index)=>{const chosen=isForecastHubView(search.get('view'))?search.get('view'):'overview';return <Link key={view.id} to={forecastHubHref(view.id,search)} aria-current={!search.has('workspace')&&chosen===view.id?'page':undefined} onClick={()=>setIsMobileMenuOpen(false)}><span>{index+1}</span><span>{view.label}</span></Link>;})}</div>}
+              {!isSidebarCollapsed&&item.path==='/data-lake'&&path==='/data-lake'&&<div className="platform-forecast-submenu platform-data-submenu" role="group" aria-label="자료 관리 세부 메뉴"><Link to="/data-lake" aria-current={!search.has('view')?'page':undefined} onClick={()=>setIsMobileMenuOpen(false)}>자료 계보·적재 현황</Link><Link to={sourceExplorerHref(search)} aria-current={search.get('view')==='source-explorer'?'page':undefined} onClick={()=>setIsMobileMenuOpen(false)}>원천 탐색</Link></div>}
+              </React.Fragment>
             );
           })}
         </nav>

@@ -1,8 +1,10 @@
 # Ocean-AI 현행 문서 안내
 
+**12/10 해양 예측 모델 UI 개편:** [51번 구현·검증·미연결 기능](51_FORECASTING_RESEARCH_HUB_UI.md)에서 참조 이미지 7개의 디자인과 6개 세부 메뉴, Data Lake 원천 탐색 분리를 확인한다. 기본 진입은 `/forecasting?view=overview`이며 완료 기준 실험과 전수 진행·실측/예측/잔차를 연결한다. 20년은 연구 목표이고 학습기간 sweep·새 미래 추론·공간 보간은 별도 후속이다. [최종 검증 JSON](51_FORECASTING_RESEARCH_HUB_VERIFICATION.json)에 전체 프런트엔드 323시험·실제 API/브라우저 검증과 소스/증빙 해시를 기록했다.
+
 **12/10 후속 전수 확대:** [50번 전수 실행·검증](50_ALL_OBSERVATION_FUSION_EXPANSION.md)에서 **218항목·2,127채널·138개 현대 원천 코드 / 325개 등록·과거 코드 / 합집합358개**를 보존하고 4,674개 비교 과제를 추적한다. 화면은 `/forecasting?workspace=fusion-expansion`이다. 준비·실제 적합·Validation 선정·TEST·운영 승인을 구분한다. 49번의 3코드·5데이터셋 결과를 전체 완료로 확대 해석하지 않는다. [전수 진행](50_FUSION_EXPANSION_PROGRESS.json)과 [저장 모델 독립 재생](50_FUSION_EXPANSION_REPLAY.json), [검증된 Validation 지표](50_FUSION_EXPANSION_VALIDATION_METRICS.csv)를 확인한다.
 
-기준일: **2026-12-10**. 이 폴더의 01~50 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 최초48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md), 추가4종·27후보는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
+기준일: **2026-12-10**. 이 폴더의 01~51 문서는 QC·AI·Fusion·승인 gate, 7월 현황·월간보고서 대조, 개발용 학습·시험 배포, 관측현황·실측 그래프·운영 진단과 샘플 품질 시험을 반영한다. 참조 화면·공식 사진은 [42](42_REFERENCE_UI_EXECUTION.md), 새 다중 모델 실험실은 [43](43_MULTIMODEL_PREDICTION_LAB.md), 최초48개 후보의 평가·선정은 [44](44_PREDICTION_MODEL_EVALUATION.md), 추가4종·27후보는 [45](45_PREDICTION_EXTENSION_IMPLEMENTATION.md)에 기록한다. 구현 검증, 개발 실험, 제한된 운영 정책, 실제 원천·QC·학습 승인을 구분한다. 기계 판독 결과는 [current_status.json](current_status.json)이다.
 
 ## 현재 확인 결과
 
@@ -87,6 +89,8 @@
 | 47 | [전체 관측소 장기 예측](47_ALL_STATION_LONG_TERM_FORECAST.md) | 실제 10년 조건·12계열·독립/통합·다변량·Lookback·실측/예측 UI·진행 상태 |
 | 48 | [전체 관측 항목 모델 탐색](48_ALL_OBSERVATION_MODEL_SEARCH.md) | 218항목·2,127채널·18계열·실제 학습/6개월 TEST·모델 재로드·실측/예측/잔차·지속 게시 |
 | 49 | [다변량·통합·방향·벡터·공간 비교](49_FUSION_TYPED_SPATIAL_MODEL_COMPARISON.md) | 같은 원천·시각의 LOCAL/POOLED·단/다변량·3seed·그래프 대조·독립 TEST·paired block 신뢰구간·입력 보완 |
+| 50 | [전수 융합 비교 실행](50_ALL_OBSERVATION_FUSION_EXPANSION.md) | 218항목·2,127채널·4,674과제, 고전/심화·VAL/TEST 분모와 독립 재생 |
+| 51 | [해양 예측 모델 연구 허브 UI](51_FORECASTING_RESEARCH_HUB_UI.md) | 참조 7화면·6하위 메뉴·원천 탐색 분리·실제 모델 비교/선정/재현·최종 검증과 미연결 기능 |
 | 85 | [운영·문서 복구](85_OPERATIONS_RECOVERY_REVIEW.md) | backup·resume·dry-run 승격·보호된 rollback |
 
 관측현황의 기본 관측기간은 **2026년7월 단일 월**이다. QC 운영 대시보드는 backend 오늘 기준을 기본으로 구현·검증했고 명시된 과거 native cutoff도 유지한다. [36](36_QC_OPERATIONAL_DASHBOARD_EXECUTION.md)에 역할·19개 요구사항·11개 시험·실제 입력과 성능 한계를 기록했다. 보고서 국가망140개(공개120·제한20),선택 원천 보유코드,과거 누적 보유를 구분한다. 7월Parquet146개 전체hash·행정산은 통과했으나 월말 원천 부족,HF자료 미확인,2차QC통계 차이가 남았다. 판정은 [27](27_JULY_REPORT_PARQUET_MATCH.md)을 따른다.

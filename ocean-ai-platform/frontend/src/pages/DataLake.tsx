@@ -3,6 +3,7 @@ import {Link,useSearchParams} from 'react-router-dom';
 import {Database,ShieldCheck,FileCheck2,Files,Layers3,Hash,BrainCircuit,Network,RefreshCw,ArrowRight,BookOpen,Clock3,Boxes} from 'lucide-react';
 import {API_BASE_URL,apiClient} from '../api/client';
 import FoundationLake from '../components/FoundationLake';
+import SourceExplorerView from '../components/forecasting/SourceExplorerView';
 import {OceanPageHeader,OceanStatCard,OceanPanel,OceanEmptyState} from '../components/OceanWorkspace';
 import {observationContext,observationPeriod,selectObservationSource} from '../data/observationPeriod';
 import '../styles/mlopsLakeSupport.css';
@@ -12,6 +13,11 @@ const empty:Packets={lake:null,mapping:null,mlops:null,legacy:null};
 const amount=(value:unknown)=>typeof value==='number'&&Number.isFinite(value)?value.toLocaleString('ko-KR'):'—';
 
 export default function DataLake(){
+ const [search]=useSearchParams();
+ return search.get('view')==='source-explorer'?<SourceExplorerView/>:<DataLakeOverview/>;
+}
+
+function DataLakeOverview(){
  const [search,setSearch]=useSearchParams(),period=observationPeriod(search),context=observationContext(search);
  const [packets,setPackets]=useState<Packets>(empty),[errors,setErrors]=useState<string[]>([]),[busy,setBusy]=useState(true),[revision,setRevision]=useState(0);
  const query=(search.get('q')||'').trim().toLowerCase(),contextQuery=context.size?'?'+context.toString():'';
