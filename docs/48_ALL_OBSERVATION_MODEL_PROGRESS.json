@@ -1,6 +1,6 @@
 {
   "schema_version": "all-observation-publication-1",
-  "as_of": "2026-12-10T03:59:26.852232+00:00",
+  "as_of": "2026-12-10T04:09:50.676067+00:00",
   "campaign_id": "abench-cfd91632443e8f568bea44c9",
   "status": "IN_PROGRESS_NOT_ALL_ITEMS_OPTIMIZED",
   "inventory_sha256": "26b699753a4baf5a9e5940c732f89b7e0570bea4ecc6cb0275b6090ee63849ae",
@@ -99,13 +99,13 @@
   "plan_sha256": "cfd91632443e8f568bea44c9c7ef4e3abd35bdc7b9243cfb4ac6cfbdf9e86ae0",
   "progress": {
     "status": "RUNNING",
-    "phase": "TRAIN_VALIDATION",
+    "phase": "TEST",
     "total_jobs": 2127,
     "completed_jobs": 152,
     "blocked_jobs": 956,
     "failed_jobs": 0,
     "total_candidates": 42540,
-    "completed_candidates": 3058,
+    "completed_candidates": 3060,
     "failed_candidates": 0
   },
   "item_channel_counts": {
