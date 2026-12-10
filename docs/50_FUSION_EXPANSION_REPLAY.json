@@ -8,7 +8,7 @@
   "whole_expansion_status": "RUNNING",
   "whole_expansion_phase": "BREADTH_CLASSICAL",
   "whole_expansion_complete": false,
-  "whole_expansion_snapshot_at": "2026-12-10T05:59:51.121500+00:00",
+  "whole_expansion_snapshot_at": "2026-12-10T06:12:10.197467+00:00",
   "whole_inventory_success": false,
   "pending_campaigns_semantics": "ONLY_AVAILABLE_CAMPAIGNS_SKIPPED_BY_BOUND_NOT_WHOLE_QUEUE",
   "bounded_unvisited_available_campaigns": 0,
@@ -17,22 +17,22 @@
     "DEEP": 4674
   },
   "whole_cases": 4674,
-  "verified_campaigns": 247,
+  "verified_campaigns": 260,
   "pending_campaigns": 0,
-  "verified_model_split_evaluations": 1482,
-  "verified_validation_campaigns": 247,
+  "verified_model_split_evaluations": 1596,
+  "verified_validation_campaigns": 260,
   "verified_test_campaigns": 0,
-  "checks": 6443562,
+  "checks": 7148490,
   "test_opened": false,
-  "metric_rows": 4446,
+  "metric_rows": 4788,
   "metrics_split": "SEPARATE_VALIDATION_AND_ALREADY_RELEASED_TEST",
   "artifacts": [
     {
       "file": "50_FUSION_EXPANSION_VALIDATION_METRICS.csv",
       "split": "VALIDATION",
-      "rows": 4446,
-      "bytes": 3609778,
-      "sha256": "dabdfc94403628bcc6e40df16bf768e59079288117c88c7e9dd1c5a5a3a2cd82"
+      "rows": 4788,
+      "bytes": 3902450,
+      "sha256": "00e8bc3651dfa8b13b33be0eb07ba48af72ee8ffa83c042643014d1796d47aa3"
     },
     {
       "file": "50_FUSION_EXPANSION_TEST_METRICS.csv",
