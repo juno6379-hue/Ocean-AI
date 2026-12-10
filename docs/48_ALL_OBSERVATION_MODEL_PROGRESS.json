@@ -1,6 +1,6 @@
 {
   "schema_version": "all-observation-publication-1",
-  "as_of": "2026-12-10T03:39:17.541091+00:00",
+  "as_of": "2026-12-10T03:49:16.573446+00:00",
   "campaign_id": "abench-cfd91632443e8f568bea44c9",
   "status": "IN_PROGRESS_NOT_ALL_ITEMS_OPTIMIZED",
   "inventory_sha256": "26b699753a4baf5a9e5940c732f89b7e0570bea4ecc6cb0275b6090ee63849ae",
